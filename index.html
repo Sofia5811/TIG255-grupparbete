@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Skyddsrumsappen – prototyp</title>
 <meta name="claude:search" content="Klickbar mobilprototyp av Skyddsrumsappen, en app för att hitta närmaste skyddsrum i Västra Götaland. Startskärm med stora knappar, karta med knappnålar och ett bottenark som sveps upp med sökning, närmaste skyddsrum och sparade platser, samt en sida med frågor och svar. Bygger på MCF:s öppna skyddsrumsregister.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%279%27 fill=%27%23f39200%27/%3E%3Cpath d=%27M20 7.5 34 31.5H6z%27 fill=%27%231f4fa3%27/%3E%3C/svg%3E">
@@ -680,12 +680,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
  --red:light-dark(#c4161c,#ff6b6b);--sea:light-dark(#cfe2f0,#0f2234);--land:light-dark(#f6f4ee,#1b2230);--border:light-dark(#c8c2b4,#3a4558);--frame:light-dark(#dde1e8,#05080d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{position:fixed;inset:0;touch-action:manipulation}
 body{background:var(--frame);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--org);outline-offset:2px}
-#app{position:relative;height:100%;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+#app{position:relative;height:100%;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;overflow:clip}
+.view{overflow:hidden;overflow:clip}
 @media(min-width:600px){body{display:grid;place-items:center}#app{width:400px;height:min(860px,calc(100vh - 24px));border-radius:44px;border:10px solid #111;box-shadow:0 30px 80px #0005}}
 .view{position:absolute;inset:0 0 calc(70px + env(safe-area-inset-bottom)) 0;display:none;flex-direction:column}
 .view.on{display:flex}
@@ -694,7 +696,48 @@ a{color:var(--blue)}
 .top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:var(--bg)}
 .top h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em;flex:1}
 .logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;overflow:hidden}
-.maptop{position:absolute;left:0;right:0;top:0;z-index:860;background:var(--card);box-shadow:0 1px 8px #0002;height:calc(60px + env(safe-area-inset-top));padding-top:calc(10px + env(safe-area-inset-top))}
+.notif{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:1100;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 12px 34px #0005;overflow:hidden;transform:translateY(-140%);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);max-height:calc(100% - 100px);display:flex;flex-direction:column}
+.notif.on{transform:none}
+.nf-head{display:flex;gap:12px;padding:14px 14px 14px;align-items:flex-start;width:100%;text-align:left;color:inherit}
+.nf-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;box-shadow:0 2px 6px #0003}
+.nf-app{font-size:12px;opacity:.85;font-weight:800;letter-spacing:.02em;display:flex;gap:6px}
+.nf-app em{font-style:normal;margin-left:auto;font-weight:600}
+.nf-t{font-weight:900;font-size:21px;line-height:1.15;margin-top:2px}.nf-t small{display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:1px}
+.nf-b{font-size:15px;line-height:1.35;margin-top:6px;font-weight:600}
+.nf-more{display:none;padding:2px 14px 14px;margin:0 8px 8px;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:16px}.notif.open .nf-more{display:block}
+.nf-hint{font-size:12px;font-weight:700;opacity:.8;text-align:center;padding:0 0 8px}.notif.open .nf-hint{display:none}
+.nf-bar{height:6px;transform-origin:left;opacity:.55}
+@keyframes nfbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.notif .wave{color:var(--ink);background:var(--bg)}
+.callbtn{width:46px;height:46px;border-radius:50%;background:#d7261e;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px #d7261e55}
+#nums,#help{position:absolute;inset:0;z-index:1000;background:var(--bg);display:none;flex-direction:column}#nums.on,#help.on{display:flex}
+#help{z-index:1200}
+.hc{background:#fff;color:#0f1722;border-radius:20px;padding:20px;margin-top:14px;border:4px solid #123d7a}
+.hc p{font-size:27px;line-height:1.25;font-weight:800;margin:0 0 14px}.hc p:last-child{margin-bottom:0}
+.hc small{display:block;font-size:17px;font-weight:600;color:#3c4656;margin-top:4px}
+.hc .where{font-size:22px;font-weight:700;border-top:2px solid #e3e6eb;padding-top:14px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lang{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border-radius:12px;background:var(--bg);font-size:17px;font-weight:600;color:var(--ink);text-align:left}
+.lang.on{background:var(--blueBg);color:#fff}
+.swrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.swrow:last-of-type{border-bottom:0}
+.swrow>.ic{width:30px;height:30px;color:var(--blue);flex:none}
+.swrow b{display:block;font-size:17px}.swrow small{display:block;font-size:14px;color:var(--mut);margin-top:2px;line-height:1.35}
+.sw{width:52px;height:32px;border-radius:16px;background:light-dark(#c9ced6,#3a4558);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.swrow[aria-checked=true] .sw{background:#1e8e3e}.swrow[aria-checked=true] .sw::after{transform:translateX(20px)}
+.note{font-size:14px;color:var(--mut);margin:10px 2px 0}
+#flash{position:absolute;inset:0;z-index:1090;pointer-events:none;opacity:0}
+#flash.on{animation:flash 1.8s ease-in-out}
+@keyframes flash{0%,40%,80%{opacity:0}20%,60%{opacity:.75}100%{opacity:0}}
+.bigtext #shBody,.bigtext .scrollv,.bigtext .notif{zoom:1.15}
+[dir=rtl] .li span,[dir=rtl] .lbl,[dir=rtl] .warn,[dir=rtl] .card p,[dir=rtl] .foot,[dir=rtl] .notif,[dir=rtl] .ans{unicode-bidi:plaintext}
+.num-card{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:16px;margin-top:12px;text-decoration:none;color:var(--ink)}
+.num-card b{display:block;font-size:28px;line-height:1.1;letter-spacing:.01em}
+.num-card span{font-size:15px;color:var(--mut)}
+.num-card .c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;margin-left:auto}
+.num-card.sos{background:#d7261e;color:#fff}.num-card.sos span{color:#fff;opacity:.9}.num-card.sos .c{background:#fff;color:#d7261e}
+.maptop{position:absolute;left:0;right:0;top:0;z-index:860;background:var(--card);box-shadow:0 1px 8px #0002;height:calc(60px + env(safe-area-inset-top));padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:7px}
 /* tabbar */
 .tabs{position:absolute;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);z-index:900}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--mut);font-weight:600}
@@ -747,7 +790,7 @@ a{color:var(--blue)}
 /* sheet */
 #sheet{position:absolute;left:0;right:0;top:0;z-index:850;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -4px 20px #0002;display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
 #sheet.drag{transition:none}
-.sh-head{padding:6px 16px 10px;touch-action:none;cursor:grab;position:relative}
+.sh-head{padding:6px 16px 4px;touch-action:none;cursor:grab;position:relative}
 #shToggle{position:absolute;right:10px;top:2px;width:44px;height:28px;display:grid;place-items:center;color:var(--mut)}
 #shToggle svg{transition:transform .2s}
 .grab{width:56px;height:6px;border-radius:3px;background:var(--mut);opacity:.45;margin:4px auto 12px}
@@ -804,7 +847,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 
 <!-- HEM: karta med uppsvepbart ark -->
 <section class="view on" id="v-hem" aria-label="Hem">
- <div class="top maptop"><div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="9" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg></div><h1>Skyddsrumsappen</h1></div>
+ <div class="top maptop"><div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="9" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg></div><h1>Skyddsrumsappen</h1><button id="callBtn" class="callbtn" aria-label="Viktiga telefonnummer"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button></div>
  <div id="map" role="application" aria-label="Karta över skyddsrum"></div>
  <div class="route" id="route"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v5M8 10l4-3 3 3 3 1M12 7l-2 6"/></svg><div style="flex:1"><b id="rTxt"></b><span id="rSub" style="font-size:13px;opacity:.85"></span></div><button class="x" id="rClose" aria-label="Avsluta vägvisning" style="background:#ffffff26;color:#fff"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div id="attr" hidden></div>
@@ -818,7 +861,6 @@ details[open] summary::after{transform:rotate(-135deg)}
  </div>
  <div id="sheet" aria-label="Ark med skyddsrum och sparade platser">
   <div class="sh-head" id="shHead"><div class="grab"></div><button id="shToggle" aria-label="Visa mer"><svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
-   <div class="search"><svg class="ic" viewBox="0 0 24 24" style="width:20px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Sök fastighet, kommun eller nr" autocomplete="off" aria-label="Sök"></div>
   </div>
   <div class="sh-body" id="shBody"></div>
  </div>
@@ -826,43 +868,29 @@ details[open] summary::after{transform:rotate(-135deg)}
 
 <!-- FRÅGOR -->
 <section class="view" id="v-fragor" aria-label="Frågor och svar">
- <div class="top"><h1>Frågor och svar</h1></div>
+ <div class="top"><h1 data-t="qa_title">Frågor och svar</h1></div>
  <div class="scrollv" id="qaList"></div>
 </section>
 
-<!-- OM -->
-<section class="view" id="v-om" aria-label="Om appen">
- <div class="top"><h1>Om appen</h1></div>
- <div class="scrollv">
-  <div class="card"><div class="lbl">Position</div>
-   <p style="margin:6px 0 10px" id="posInfo"></p>
-   <button class="btn pri full" id="useGps">Använd min riktiga position</button>
-   <button class="btn full" id="pickPos" style="margin-top:8px">Välj position på kartan</button>
-   <button class="btn full" id="demoPos" style="margin-top:8px">Återställ demoposition</button>
-  </div>
-  <div class="card"><div class="lbl">Data</div><div id="stats" style="margin-top:6px"></div></div>
-  <div class="card"><div class="lbl">Det här visar appen inte</div>
-   <ul style="margin:8px 0 0;padding-left:20px">
-    <li>Om ett skyddsrum är öppet, stängt eller fullt. Uppgifterna finns inte. Är det fullt eller stängt, välj nästa alternativ.</li>
-    <li>Ingång och gatuadress. Registret anger oftast en fastighetsbeteckning, som visas som den är.</li>
-    <li>Gator, satellitbild och gångväg i claude.ai-länken. Där visar kartan kommungränser. I den fristående HTML-filen finns karta, satellit och vägvisning längs gator, men den kräver internet.</li>
-   </ul></div>
-  <div class="card"><div class="lbl">Kända felkällor (från databasens beskrivning)</div>
-   <p style="margin:6px 0 0;font-size:15px">Kommun bestäms med förenklade kommungränser, så enstaka skyddsrum nära en gräns kan hamna i fel kommun. Uppgifterna är MCF:s registerdata vid hämtningen, och skyddsrummens faktiska skick kan skilja sig från registret.</p></div>
-  <p class="foot">Prototyp i kursen TIG255. Skyddsrum: Myndigheten för civilt försvar (MCF), öppna data. Kommungränser: okfse/sweden-geojson. Kartbibliotek: Leaflet. Sparade platser lagras bara i den här webbläsaren.</p>
- </div>
+<!-- INSTÄLLNINGAR -->
+<section class="view" id="v-om" aria-label="Inställningar">
+ <div class="top"><h1 data-t="set_title">Inställningar</h1></div>
+ <div class="scrollv" id="setBody"></div>
 </section>
 
 <nav class="tabs" role="tablist">
- <button role="tab" aria-selected="true" data-v="hem"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hem</button>
- <button role="tab" aria-selected="false" data-v="fragor"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Frågor</button>
- <button role="tab" aria-selected="false" data-v="om"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Om</button>
+ <button role="tab" aria-selected="true" data-v="hem"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tab_hem">Hem</span></button>
+ <button role="tab" aria-selected="false" data-v="fragor"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span data-t="tab_fragor">Frågor</span></button>
+ <button role="tab" aria-selected="false" data-v="om"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="tab_inst">Inställningar</span></button>
 </nav>
 
-<div id="alarm" role="dialog" aria-label="Larmövning">
- <div class="al-top" id="alTop"></div>
- <div class="scrollv" id="alBody"></div>
+<div id="notif" class="notif" role="alert" aria-live="assertive"></div>
+<div id="nums" role="dialog" aria-label="Viktiga telefonnummer">
+ <div class="al-top" style="background:var(--card);color:var(--ink);box-shadow:0 1px 8px #0002"><h2 style="margin:0" data-t="nums_title">Viktiga nummer</h2><div style="margin-top:6px;font-size:16px;color:var(--mut)" data-t="nums_sub">Tryck för att ringa.</div><button class="x" id="numsX" aria-label="Stäng" style="background:var(--bg);color:var(--mut)"><svg class="ic" viewBox="0 0 24 24" style="width:20px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="scrollv" id="numList"></div>
 </div>
+<div id="help" role="dialog" aria-label="Hjälpkort"></div>
+<div id="flash" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 </div>
 
@@ -884,7 +912,7 @@ let online=false,routeInfo=null,D=null,K=null,map=null,dotLayer=null,pinLayer=nu
 let pos={...DEMO,src:'demo'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let saved=store.get('sr.saved.v1',[]);
-let watchId=null,firstFix=true,acc=null,accC=null;
+let lastIds='',lastR=null,nav=null,watchId=null,firstFix=true,acc=null,accC=null;
 
 const ICON={
  home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -916,27 +944,26 @@ $$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
 // ---------- hem ----------
 function renderHome(){
- $('#posInfo').textContent=(pos.src==='gps'?'Du använder telefonens position: ':pos.src==='manual'?'Du har valt en position på kartan: ':'Demoposition, eftersom platstjänsten inte är tillgänglig här: ')+coord(pos.lat,pos.lon)+'.';
  if(mapReady&&sheetMode.t==='home')renderSheet();
 }
 const farHTML=d=>`<div class="warn"><b>Närmaste skyddsrum ligger ${fmtD(d)} bort.</b><br>Hinner du inte dit: gå till ett annat skyddande utrymme, till exempel en källare, en tunnel eller en tunnelbanestation.</div>`;
-function goNearest(){show('hem');const n=nearest(pos.lat,pos.lon,1)[0];openShelter(n.i,true);startRoute(n.i)}
+function goNearest(){show('hem');const n=nearest(pos.lat,pos.lon,1)[0];openShelter(n.i,'none');startRoute(n.i)}
 const posChip=()=>pos.src==='gps'?`<span class="chip" style="background:light-dark(#e3f4e8,#143022);color:light-dark(#156a32,#8be0a8)">GPS${acc?' ±'+fmtD(acc):''}</span>`:pos.src==='manual'?'<span class="chip">Vald på kartan</span>':'<span class="chip">Demoposition</span>';
 
 // ---------- position ----------
 function setPos(p,src){if(src!=='gps'&&watchId!=null){try{navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null;acc=null}
- pos={lat:p.lat,lon:p.lon,src};renderHome();if(mapReady){placeUser();if(sheetMode.t==='home')renderSheet();refreshPins()}}
+ pos={lat:p.lat,lon:p.lon,src};if(!mapReady){renderHome();return}placeUser();
+ const ids=nearest(pos.lat,pos.lon,3).map(n=>n.i).join();
+ if(src!=='gps'||ids!==lastIds||!lastR||dist(lastR.lat,lastR.lon,pos.lat,pos.lon)>60){lastIds=ids;lastR={...pos};renderHome();if(sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}refreshPins()}
+ if(nav){navUpdate();if(nav.follow)navCenter(false)}}
 // Följer telefonens position löpande. Aktuell position går alltid före sparade platser.
 function tryGps(manual){if(!navigator.geolocation){if(manual)toast('Platstjänsten är inte tillgänglig här');return}
  if(watchId!=null)try{navigator.geolocation.clearWatch(watchId)}catch(e){}
  firstFix=true;
  try{watchId=navigator.geolocation.watchPosition(g=>{const la=g.coords.latitude,lo=g.coords.longitude;if(!firstFix&&pos.src==='gps'&&dist(pos.lat,pos.lon,la,lo)<15)return;acc=g.coords.accuracy;setPos({lat:g.coords.latitude,lon:g.coords.longitude},'gps');
-   if(firstFix&&mapReady){map.setView([pos.lat,pos.lon],acc>300?14:16);if(acc>150)toast('Positionen är ungefärlig (±'+fmtD(acc)+')')}firstFix=false},
+   if(firstFix&&mapReady&&!nav){map.flyTo([pos.lat,pos.lon],acc>300?15:16,{duration:.8});if(acc>150)toast('Positionen är ungefärlig (±'+fmtD(acc)+')')}firstFix=false},
   err=>{if(manual)toast(err.code===1?'Platsdelning är avstängd för den här sidan':'Kunde inte hitta din position')},
   {enableHighAccuracy:true,timeout:20000,maximumAge:5000})}catch(e){if(manual)toast('Platstjänsten är inte tillgänglig här')}}
-$('#useGps').onclick=()=>{tryGps(true);toast('Söker din position …')};
-$('#demoPos').onclick=()=>{setPos(DEMO,'demo');toast('Demoposition återställd')};
-$('#pickPos').onclick=()=>{show('hem');startPick('pos')};
 
 // ---------- karta ----------
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
@@ -958,10 +985,11 @@ function initMap(){if(mapReady)return;if(typeof L==='undefined'){$('#map').inner
  pinLayer=L.layerGroup().addTo(map);showDots();
  map.on('click',e=>{if(pickMode){finishPick(e.latlng);return}});
  map.on('contextmenu',e=>dropPin(e.latlng));
+ map.on('dragstart',()=>{if(nav)nav.follow=false});
  placeUser();refreshPins();renderSheet();
 }
-// Övriga skyddsrum visas först när man zoomat in, så att kartan inte blir rörig
-function showDots(){const z=map.getZoom();if(z>=16){if(!map.hasLayer(dotLayer))dotLayer.addTo(map);dotLayer.eachLayer(m=>m.setRadius(z>=17?10:8))}else dotLayer.remove()}
+// Alla skyddsrum visas som orange prickar; de 3 närmaste som numrerade knappnålar
+function showDots(){const z=map.getZoom();if(z>=11){if(!map.hasLayer(dotLayer))dotLayer.addTo(map);dotLayer.eachLayer(m=>m.setRadius(z>=16?9:z>=14?7:z>=13?5:3.5))}else dotLayer.remove()}
 function placeUser(){if(userMk)userMk.remove();if(accC){accC.remove();accC=null}if(pos.src==='gps'&&acc)accC=L.circle([pos.lat,pos.lon],{radius:acc,color:'#1a73e8',weight:1,opacity:.4,fillColor:'#1a73e8',fillOpacity:.1,interactive:false}).addTo(map);userMk=L.marker([pos.lat,pos.lon],{icon:L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000,keyboard:false}).addTo(map)}
 const pinIcon=(txt,cls)=>L.divIcon({className:'',html:`<div class="pin ${cls||''}"><span></span><i>${txt}</i></div>`,iconSize:[46,56],iconAnchor:[23,62]});
 function refreshPins(){if(!mapReady)return;pinLayer.clearLayers();
@@ -970,26 +998,25 @@ function refreshPins(){if(!mapReady)return;pinLayer.clearLayers();
  saved.forEach(p=>L.marker([p.lat,p.lon],{icon:pinIcon(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),zIndexOffset:400}).on('click',()=>openPlace(p)).addTo(pinLayer));
 }
 $('#fZin').onclick=()=>map.zoomIn();$('#fZout').onclick=()=>map.zoomOut();
-$('#fLoc').onclick=()=>{map.setView([pos.lat,pos.lon],15)};
+$('#fLoc').onclick=()=>{if(nav){nav.follow=true;navCenter(true)}else map.flyTo([pos.lat,pos.lon],16,{duration:.6})};
 $('#fPin').onclick=()=>dropPin(map.getCenter());
 function dropPin(ll){if(dropMk)dropMk.remove();dropMk=L.marker(ll,{icon:pinIcon('','drop'),zIndexOffset:700}).addTo(map);openDrop(ll)}
 
 // ---------- ark (sheet) ----------
 const sheet=$('#sheet');let snaps={},cur='peek';
-function calcSnaps(){const H=$('#v-hem').clientHeight;const T=$('.maptop').offsetHeight;snaps={full:T,half:Math.round(H*0.45),peek:H-178};sheet.style.height=(H-T)+'px'}
+function calcSnaps(){const H=$('#v-hem').clientHeight;const T=$('.maptop').offsetHeight;snaps={full:T,half:Math.round(H*0.45),peek:H-124};sheet.style.height=(H-T)+'px'}
 function setSnap(n){cur=n;sheet.style.transform=`translateY(${snaps[n]}px)`;$('#shBody').style.paddingBottom=(snaps[n]-snaps.full+40)+'px';$('#attr').style.top=(snaps[n]+2)+'px';$('#fab').style.display=n==='full'?'none':'flex';
  const t=$('#shToggle');t.querySelector('svg').style.transform=n==='full'?'rotate(180deg)':'';t.setAttribute('aria-label',n==='full'?'Visa mindre':'Visa mer')}
-$('#shBody').addEventListener('scroll',e=>{if(cur!=='full'&&e.target.scrollTop>30)setSnap('full')},{passive:true});
 $('#shToggle').onclick=()=>setSnap(cur==='peek'?'half':cur==='half'?'full':'peek');
 {let wl=0;$('#shHead').addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-wl<350)return;wl=Date.now();setSnap(e.deltaY<0?(cur==='peek'?'half':'full'):(cur==='full'?'half':'peek'))},{passive:false})}
 {let y0=null,t0=0,start=0,moved=false;const h=$('#shHead');
  h.addEventListener('pointerdown',e=>{if(e.target.closest('#shToggle'))return;if(e.target.closest('input')&&cur==='full')return;y0=e.clientY;start=snaps[cur];moved=false;t0=Date.now();sheet.classList.add('drag');h.setPointerCapture(e.pointerId)});
  h.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>5)moved=true;sheet.style.transform=`translateY(${Math.max(snaps.full,start+dy)}px)`});
  const end=e=>{if(y0==null)return;sheet.classList.remove('drag');const dy=e.clientY-y0,v=dy/Math.max(1,Date.now()-t0);y0=null;
-  if(!moved){if(e.target.closest('input')){setSnap('full');$('#q').focus()}else setSnap(cur==='peek'?'half':cur==='half'?'full':'half');return}
+  if(!moved){setSnap(cur==='peek'?'half':cur==='half'?'full':'half');return}
   const y=start+dy;let best;if(Math.abs(v)>.5)best=v<0?(cur==='peek'?'half':'full'):(cur==='full'?'half':'peek');else best=Object.keys(snaps).sort((a,b)=>Math.abs(snaps[a]-y)-Math.abs(snaps[b]-y))[0];setSnap(best)};
  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
-window.addEventListener('resize',()=>{if(mapReady){calcSnaps();setSnap(cur)}});
+{let rh=0;window.addEventListener('resize',()=>{if(!mapReady)return;const h=$('#v-hem').clientHeight;if(Math.abs(h-rh)<80)return;rh=h;calcSnaps();setSnap(cur)})}
 
 let sheetMode={t:'home'};
 function renderSheet(){const b=$('#shBody');const m=sheetMode;
@@ -1000,20 +1027,20 @@ function savedRow(){const slot=k=>saved.find(p=>p.kind===k);
  const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
  return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Välj på kartan</small></button></div>`}
 function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.lon);
- return `<button class="big" data-go="near" style="margin-top:4px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-4a3 3 0 0 1 6 0v4"/></svg>Hitta närmaste skyddsrum</button>
+ return `<button class="big" data-go="near" style="margin-top:4px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-4a3 3 0 0 1 6 0v4"/></svg>${T('near_btn')}</button>
+ ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
  ${nn[0].d>FAR?farHTML(nn[0].d):''}
- <div class="sec">Närmast dig</div><div class="list">${listRows(nn)}</div>
- <div class="lbl" style="margin:6px 4px 0;font-weight:500">Avstånd fågelvägen. Gångtid uppskattad med 5 km/h.</div>
- <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">Din position · kommun</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')}</div><div class="lbl" style="font-weight:500">${esc(coord(pos.lat,pos.lon))} ${posChip()}</div></div><button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">Ändra</button></div></div>
- <div class="sec">Sparade platser</div>${savedRow()}
- <div class="sec">Bra att veta</div>
+ <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
+ <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')}</div><div class="lbl" style="font-weight:500">${esc(coord(pos.lat,pos.lon))} ${posChip()}</div></div><button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
+ <div class="sec">${T('saved_sec')}</div>${savedRow()}
+ <div class="sec">${T('know_sec')}</div>
  <div class="grid2" style="margin-top:0">
-  <button class="tile" data-q="larm" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>Det går ett larm, vad gör jag?</button>
-  <button class="tile" data-q="signal" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Vad betyder signalen?</button>
-  <button class="tile" data-q="packa" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Vad ska jag packa?</button>
-  <button class="tile" data-q="skylt" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M12 8l5 8H7z"/></svg>Hur känns ett skyddsrum igen?</button>
+  <button class="tile" data-q="larm" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('t_larm')}</button>
+  <button class="tile" data-q="signal" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>${T('t_signal')}</button>
+  <button class="tile" data-q="packa" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>${T('t_packa')}</button>
+  <button class="tile" data-q="skylt" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M12 8l5 8H7z"/></svg>${T('t_skylt')}</button>
  </div>
- <button class="btn full" data-go="alarm" style="margin-top:14px;border:2px solid var(--line);background:var(--card)">Öva: simulera ett larm</button>
+ <button class="big" data-go="alarm" style="margin-top:18px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.</p>`}
 function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSaved=saved.some(p=>p.nr===s.nr);
  const alt=nearest(pos.lat,pos.lon,4,i).slice(0,3);
@@ -1044,7 +1071,7 @@ function searchSheet(q){const t=q.trim().toLowerCase();if(!t)return homeSheet();
  (ks.length?`<div class="sec">Kommuner</div><div class="list">${ks.map(k=>`<button class="li" data-k="${esc(k)}">${ic('pin','color:var(--blue)')}<span style="flex:1"><span class="t" style="display:block">${esc(k)}</span><span class="s">${D.rows.filter(r=>D.kommuner[r[2]]===k).length} skyddsrum</span></span></button>`).join('')}</div>`:'')+
  `<div class="sec">Skyddsrum</div>`+(hits.length?`<div class="list">${hits.map(n=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${esc(s.kom)} · nr ${esc(s.nr)} · ${s.pl} platser</span></span><span class="r">${fmtD(n.d)}</span></button>`}).join('')}</div>`:`<p class="lbl" style="font-weight:500">Inget skyddsrum matchar. Registret innehåller oftast fastighetsbeteckningar, t.ex. ”${esc(D.rows[0][1])}”, inte gatuadresser.</p>`)}
 function bindSheet(){const b=$('#shBody');
- b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>show('om'),alarm:startAlarm})[e.dataset.go]());
+ b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>startPick('pos'),help:showHelp,alarm:startAlarm})[e.dataset.go]());
  b.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>openQA(e.dataset.q));
  b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>openShelter(+e.dataset.i,true));
  b.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const p=saved.find(x=>x.id===e.dataset.p);if(p)openPlace(p)});
@@ -1063,7 +1090,7 @@ function act(a){const m=sheetMode;
 let pinCount=1;const prompt2=()=>'Plats '+(saved.filter(p=>p.kind==='plats').length+1);
 function savePlace(kind,ll,name){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
 function openShelter(i,fly){initMap();if(!mapReady)return;selected=i;clearRoute();refreshPins();sheetMode={t:'shelter',i};renderSheet();$('#shBody').scrollTop=0;
- calcSnaps();setSnap('half');const s=S(i);if(fly)map.fitBounds(L.latLngBounds([[pos.lat,pos.lon],[s.lat,s.lon]]).pad(.4),{paddingBottomRight:[0,$('#v-hem').clientHeight-snaps.half],maxZoom:17});else map.panTo([s.lat,s.lon])}
+ calcSnaps();setSnap('half');const s=S(i);if(fly==='none')return;if(fly)map.flyToBounds(L.latLngBounds([[pos.lat,pos.lon],[s.lat,s.lon]]),{paddingTopLeft:[40,90],paddingBottomRight:[80,$('#v-hem').clientHeight-snaps.half+20],maxZoom:17,duration:.6});else map.panTo([s.lat,s.lon])}
 function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.setView([p.lat,p.lon],15)}
 function openDrop(ll){sheetMode={t:'drop',ll};renderSheet();setSnap('half')}
 // välja plats på kartan
@@ -1078,21 +1105,30 @@ function stepTxt(st){const m=st.maneuver,n=st.name?esc(st.name):'';
  if(m.type==='arrive')return 'Du är framme vid skyddsrummet';
  if(!mod||m.modifier==='straight')return 'Fortsätt rakt fram'+(n?' på '+n:'');
  return 'Sväng '+mod+(n?' in på '+n:'')}
-function showRoute(i,line,d,sub){const s=S(i);routeLine=line.addTo(map);
- $('#rTxt').textContent=routeInfo?`${fmtD(d)} · ca ${mins(d)} min`:`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=sub;
+// Vägvisning: zoomar in på dig, följer din position och visar nästa sväng
+function navCenter(anim){const z=17,H=$('#v-hem').clientHeight,vc=(170+snaps.peek)/2;
+ const c=map.unproject(map.project([pos.lat,pos.lon],z).add([0,H/2-vc]),z);
+ if(anim)map.flyTo(c,z,{duration:1});else map.panTo(c,{animate:true,duration:.5})}
+function navUpdate(){if(!nav)return;const s=S(nav.i);
+ if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
+ const st=nav.steps;
+ while(nav.cur<st.length-1){const l=st[nav.cur].maneuver.location;if(dist(pos.lat,pos.lon,l[1],l[0])<20)nav.cur++;else break}
+ const nx=st[nav.cur],l=nx.maneuver.location,d=dist(pos.lat,pos.lon,l[1],l[0]);
+ const left=d+st.slice(nav.cur).reduce((a,x)=>a+x.distance,0);
+ $('#rTxt').textContent=nx.maneuver.type==='arrive'?(d<25?'Du är framme':'Om '+fmtD(d)+' är du framme'):'Om '+fmtD(d);
+ $('#rSub').textContent=(nx.maneuver.type==='arrive'?'':plain(stepTxt(nx))+' · ')+`${fmtD(left)} kvar, ca ${mins(left)} min`;
+ if(a11y.see&&nav.said!==nav.cur){nav.said=nav.cur;speak(nx.maneuver.type==='arrive'?$('#rTxt').textContent:$('#rTxt').textContent+', '+plain(stepTxt(nx)))}}
+function showRoute(i,line,steps){routeLine=line.addTo(map);nav={i,steps,cur:1,follow:true};
  $('#route').classList.add('on');$('#fab').style.top='calc(158px + env(safe-area-inset-top))';setSnap('peek');
- map.fitBounds(routeLine.getBounds(),{maxZoom:16,paddingTopLeft:[30,170],paddingBottomRight:[80,$('#v-hem').clientHeight-snaps.peek+30]});if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}
+ navUpdate();navCenter(true);if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}
 async function startRoute(i){const s=S(i);clearRoute();
  if(online){try{const u=`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${pos.lon},${pos.lat};${s.lon},${s.lat}?overview=full&geometries=geojson&steps=true`;
   const j=await fetch(u).then(x=>x.json());const r=j.code==='Ok'&&j.routes[0];
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
-   showRoute(i,L.featureGroup([L.geoJSON(r.geometry,{style:{color:'#fff',weight:14,opacity:1}}),L.geoJSON(r.geometry,{style:{color:'#1a73e8',weight:9,opacity:1,lineCap:'round',lineJoin:'round'}})]),r.distance,plain(stepTxt(r.legs[0].steps[1]||r.legs[0].steps[0])));return}}catch(e){}}
- const d=dist(pos.lat,pos.lon,s.lat,s.lon);
- showRoute(i,L.polyline([[pos.lat,pos.lon],[s.lat,s.lon]],{color:'#1a73e8',weight:8,dashArray:'1 16',lineCap:'round'}),d,`ca ${mins(d)} min · fågelvägen`)}
-function clearRoute(){routeInfo=null;if(routeLine){routeLine.remove();routeLine=null}$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
+   showRoute(i,L.featureGroup([L.geoJSON(r.geometry,{style:{color:'#fff',weight:16,opacity:1}}),L.geoJSON(r.geometry,{style:{color:'#1a73e8',weight:10,opacity:1,lineCap:'round',lineJoin:'round'}})]),r.legs[0].steps);return}}catch(e){}}
+ showRoute(i,L.polyline([[pos.lat,pos.lon],[s.lat,s.lon]],{color:'#1a73e8',weight:8,dashArray:'1 16',lineCap:'round'}),null)}
+function clearRoute(){nav=null;routeInfo=null;if(routeLine){routeLine.remove();routeLine=null}$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
 $('#rClose').onclick=()=>{clearRoute();setSnap('half')};
-$('#q').addEventListener('input',e=>{sheetMode={t:'search',q:e.target.value};renderSheet();if(cur!=='full')setSnap('full')});
-$('#q').addEventListener('focus',()=>setSnap('full'));
 
 // ---------- frågor och svar ----------
 const QA=[
@@ -1105,14 +1141,69 @@ const QA=[
  ['turist','I\'m a tourist, am I allowed in?','Ja. Skyddsrummet är en allmän plats. Vem som helst får söka skydd där, oavsett medborgarskap.<br><i>Yes. A shelter is a public place. Anyone may seek shelter there, regardless of citizenship.</i>',''],
  ['mat','Finns det mat i skyddsrummet?','Nej. Där finns vatten, värme, ventilation och toaletter, men ingen mat och inga hygienartiklar. Ta med det du behöver.','packa'],
  ['packa','Vad ska jag packa?','Ta bland annat med:<ul><li>ficklampa och radio</li><li>vatten och mat som inte behöver lagas</li><li>mediciner, hjälpmedel och första hjälpen</li><li>varma kläder och hörselskydd</li><li>värdehandlingar och nycklar</li><li>mobil med laddare</li></ul>',''],
- ['hund','Får jag ta med min hund?','Nej, djur får inte följa med. Spritkök, brännbara vätskor och matlagning är inte heller tillåtet. Varje person har ungefär 0,75 m², så ta bara med det nödvändigaste.',''],
+ ['hund','Får jag ta med mitt husdjur?','Nej, husdjur får inte följa med. Spritkök, brännbara vätskor och matlagning är inte heller tillåtet. Varje person har ungefär 0,75 m², så ta bara med det nödvändigaste.',''],
  ['ut','När får jag gå ut?','Skyddsrummet ska klara minst tre dygn. Du avgör själv när du lämnar, eller väntar på signalen ”faran över”.',''],
+ ['fagelvag','Vad betyder fågelvägen?','Fågelvägen är avståndet i en rak linje, som om du kunde flyga dit. Vägen du går längs gatorna är oftast längre, så det kan ta lite längre tid än det står. Tryck på <b>Visa vägen</b> så visar appen vägen längs gatorna.',''],
  ['skylt','Hur känner jag igen ett skyddsrum?','<span class="sign" aria-hidden="true"></span>Leta efter en orange fyrkant med en blå triangel och texten SKYDDSRUM.','near']];
 function renderQA(){$('#qaList').innerHTML=`<div class="card" style="display:flex;gap:16px;align-items:center;margin-top:4px"><svg viewBox="0 0 40 40" width="84" height="84" style="flex:none" role="img" aria-label="Skyddsrumsskylten"><rect width="40" height="40" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg><div><b style="font-size:18px">Leta efter den här skylten</b><div style="font-size:15px;color:var(--mut)">Orange fyrkant med blå triangel och texten SKYDDSRUM.</div></div></div><p style="margin:14px 2px 4px;color:var(--mut);font-size:15px">Korta svar på enkel svenska. Vilket skyddsrum som ligger närmast visar kartan på Hem.</p>`+
  QA.map(([id,q,a,nx])=>`<details id="qa-${id}"><summary>${esc(q)}</summary><div class="ans">${a}${nx==='near'?'<button class="btn pri full" data-go="near" style="margin-top:12px">Visa närmaste skyddsrum</button>':nx==='packa'?'<button class="btn full" data-go="packa" style="margin-top:12px">Vad ska jag packa?</button>':''}</div></details>`).join('')+
- `<p class="foot">Svaren bygger på MCF:s information om skyddsrum (december 2026). Har du andra frågor: läs mer på <a href="https://www.mcf.se" target="_blank" rel="noopener">mcf.se</a> eller <a href="https://www.krisinformation.se" target="_blank" rel="noopener">krisinformation.se</a>.</p>`;
+ `<p class="foot">Svaren om skyddsrum och larm bygger på MCF:s information (december 2026). Har du andra frågor: läs mer på <a href="https://www.mcf.se" target="_blank" rel="noopener">mcf.se</a> eller <a href="https://www.krisinformation.se" target="_blank" rel="noopener">krisinformation.se</a>.</p>`;
  $$('#qaList [data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='near')goNearest();else openQA('packa')})}
 function openQA(id){show('fragor');$$('#qaList details').forEach(d=>d.open=d.id==='qa-'+id);const e=$('#qa-'+id);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}
+
+// ---------- språk och tillgänglighet ----------
+const LANGS=[['sv','Svenska'],['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pl','Polski'],['fi','Suomi'],['ar','العربية'],['so','Soomaali']];
+const KEYS=['tab_hem','tab_fragor','tab_inst','near_btn','near_sec','pos_lbl','change','saved_sec','know_sec','t_larm','t_signal','t_packa','t_skylt','drill','drill_sub','qa_title','set_title','lang_h','a11y_h','hear','hear_d','see','see_d','wheel','wheel_d','wheel_none','help_btn','err_h','sv_only','nums_title','nums_sub','read','help_top','close'];
+const I18N={
+sv:['Hem','Frågor','Inställningar','Hitta närmaste skyddsrum','Närmast dig','Din position · kommun','Ändra','Sparade platser','Bra att veta','Det går ett larm, vad gör jag?','Vad betyder signalen?','Vad ska jag packa?','Hur känns ett skyddsrum igen?','Öva: simulera ett larm','Se hur de fyra larmen kommer i appen','Frågor och svar','Inställningar','Språk','Tillgänglighet','Jag är döv eller hör dåligt','Larm blinkar på skärmen och vibrerar.','Jag är blind eller ser dåligt','Större text. Larm och vägbeskrivning läses upp.','Jag använder rullstol','Visa bara skyddsrum som är registrerade som rullstolsanpassade.','Skyddsrumsregistret har ännu ingen uppgift om vilka skyddsrum som är rullstolsanpassade. Därför visas fortfarande alla skyddsrum.','Visa hjälpkort','Kända felkällor','','Viktiga nummer','Tryck för att ringa.','Läs upp','Visa den här skärmen för någon i närheten','Stäng'],
+en:['Home','Questions','Settings','Find nearest shelter','Nearest to you','Your position · municipality','Change','Saved places','Good to know','An alarm is sounding, what do I do?','What does the signal mean?','What should I pack?','How do I recognise a shelter?','Practice: simulate an alarm','See how the four alarms appear in the app','Questions and answers','Settings','Language','Accessibility','I am deaf or hard of hearing','Alarms flash on the screen and vibrate.','I am blind or have low vision','Larger text. Alarms and directions are read aloud.','I use a wheelchair','Only show shelters registered as wheelchair accessible.','The shelter register does not yet say which shelters are wheelchair accessible, so all shelters are still shown.','Show help card','Known sources of error','Longer texts in this prototype are only in Swedish.','Important numbers','Tap to call.','Read aloud','Show this screen to someone nearby','Close'],
+de:['Start','Fragen','Einstellungen','Nächsten Schutzraum finden','In deiner Nähe','Dein Standort · Gemeinde','Ändern','Gespeicherte Orte','Gut zu wissen','Ein Alarm ertönt – was tun?','Was bedeutet das Signal?','Was soll ich einpacken?','Wie erkenne ich einen Schutzraum?','Üben: Alarm simulieren','So erscheinen die vier Alarme in der App','Fragen und Antworten','Einstellungen','Sprache','Barrierefreiheit','Ich bin gehörlos oder schwerhörig','Alarme blinken auf dem Bildschirm und vibrieren.','Ich bin blind oder sehbehindert','Größere Schrift. Alarme und Wegbeschreibung werden vorgelesen.','Ich nutze einen Rollstuhl','Nur Schutzräume zeigen, die als rollstuhlgerecht registriert sind.','Das Schutzraumregister enthält noch keine Angabe dazu, welche Schutzräume rollstuhlgerecht sind. Deshalb werden weiterhin alle angezeigt.','Hilfekarte zeigen','Bekannte Fehlerquellen','Längere Texte gibt es in diesem Prototyp nur auf Schwedisch.','Wichtige Nummern','Zum Anrufen tippen.','Vorlesen','Zeige diesen Bildschirm einer Person in der Nähe','Schließen'],
+fr:['Accueil','Questions','Réglages',"Trouver l'abri le plus proche",'Près de vous','Votre position · commune','Modifier','Lieux enregistrés','Bon à savoir','Une alarme retentit, que faire ?','Que signifie le signal ?','Que dois-je emporter ?','Comment reconnaître un abri ?',"S'entraîner : simuler une alarme","Voir comment les quatre alarmes s'affichent",'Questions et réponses','Réglages','Langue','Accessibilité','Je suis sourd ou malentendant',"Les alarmes clignotent à l'écran et vibrent.",'Je suis aveugle ou malvoyant',"Texte plus grand. Les alarmes et l'itinéraire sont lus à voix haute.","J'utilise un fauteuil roulant",'Afficher uniquement les abris enregistrés comme accessibles en fauteuil roulant.',"Le registre des abris n'indique pas encore quels abris sont accessibles en fauteuil roulant. Tous les abris restent donc affichés.","Afficher la carte d'aide",'Sources d’erreur connues','Dans ce prototype, les textes longs sont uniquement en suédois.','Numéros importants','Touchez pour appeler.','Lire à voix haute','Montrez cet écran à une personne à proximité','Fermer'],
+es:['Inicio','Preguntas','Ajustes','Buscar el refugio más cercano','Cerca de ti','Tu ubicación · municipio','Cambiar','Lugares guardados','Bueno saber','Suena una alarma, ¿qué hago?','¿Qué significa la señal?','¿Qué debo llevar?','¿Cómo reconozco un refugio?','Practicar: simular una alarma','Mira cómo aparecen las cuatro alarmas en la app','Preguntas y respuestas','Ajustes','Idioma','Accesibilidad','Soy sordo o tengo pérdida auditiva','Las alarmas parpadean en la pantalla y vibran.','Soy ciego o tengo baja visión','Texto más grande. Las alarmas y la ruta se leen en voz alta.','Uso silla de ruedas','Mostrar solo refugios registrados como accesibles en silla de ruedas.','El registro de refugios aún no indica cuáles son accesibles en silla de ruedas, así que se siguen mostrando todos.','Mostrar tarjeta de ayuda','Fuentes de error conocidas','En este prototipo, los textos largos solo están en sueco.','Números importantes','Toca para llamar.','Leer en voz alta','Muestra esta pantalla a alguien cercano','Cerrar'],
+it:['Home','Domande','Impostazioni','Trova il rifugio più vicino','Vicino a te','La tua posizione · comune','Modifica','Luoghi salvati','Da sapere','Suona un allarme, cosa faccio?','Cosa significa il segnale?','Cosa devo portare?','Come riconosco un rifugio?','Esercitati: simula un allarme',"Guarda come appaiono i quattro allarmi nell'app",'Domande e risposte','Impostazioni','Lingua','Accessibilità','Sono sordo o ipoudente','Gli allarmi lampeggiano sullo schermo e vibrano.','Sono cieco o ipovedente','Testo più grande. Allarmi e percorso vengono letti ad alta voce.','Uso una sedia a rotelle','Mostra solo i rifugi registrati come accessibili in sedia a rotelle.','Il registro dei rifugi non indica ancora quali sono accessibili in sedia a rotelle, quindi vengono mostrati tutti.','Mostra la scheda di aiuto','Fonti di errore note','In questo prototipo i testi lunghi sono solo in svedese.','Numeri importanti','Tocca per chiamare.','Leggi ad alta voce','Mostra questo schermo a qualcuno vicino','Chiudi'],
+pl:['Start','Pytania','Ustawienia','Znajdź najbliższy schron','W pobliżu','Twoja lokalizacja · gmina','Zmień','Zapisane miejsca','Warto wiedzieć','Włączył się alarm, co robić?','Co oznacza sygnał?','Co spakować?','Jak rozpoznać schron?','Ćwiczenie: symuluj alarm','Zobacz, jak cztery alarmy wyglądają w aplikacji','Pytania i odpowiedzi','Ustawienia','Język','Dostępność','Jestem głuchy lub niedosłyszący','Alarmy migają na ekranie i wibrują.','Jestem niewidomy lub słabowidzący','Większy tekst. Alarmy i trasa są czytane na głos.','Poruszam się na wózku','Pokazuj tylko schrony zarejestrowane jako dostępne dla wózków.','Rejestr schronów nie podaje jeszcze, które schrony są dostępne dla wózków, więc nadal pokazywane są wszystkie.','Pokaż kartę pomocy','Znane źródła błędów','W tym prototypie dłuższe teksty są tylko po szwedzku.','Ważne numery','Dotknij, aby zadzwonić.','Czytaj na głos','Pokaż ten ekran komuś w pobliżu','Zamknij'],
+fi:['Koti','Kysymykset','Asetukset','Etsi lähin väestönsuoja','Lähelläsi','Sijaintisi · kunta','Muuta','Tallennetut paikat','Hyvä tietää','Hälytys soi, mitä teen?','Mitä merkki tarkoittaa?','Mitä pakkaan mukaan?','Miten tunnistan väestönsuojan?','Harjoittele: simuloi hälytys','Katso, miten neljä hälytystä näkyy sovelluksessa','Kysymykset ja vastaukset','Asetukset','Kieli','Saavutettavuus','Olen kuuro tai huonokuuloinen','Hälytykset vilkkuvat näytöllä ja värisevät.','Olen sokea tai heikkonäköinen','Suurempi teksti. Hälytykset ja reitti luetaan ääneen.','Käytän pyörätuolia','Näytä vain pyörätuolilla esteettömiksi rekisteröidyt väestönsuojat.','Väestönsuojarekisterissä ei vielä ole tietoa siitä, mitkä suojat ovat esteettömiä pyörätuolilla, joten kaikki näytetään edelleen.','Näytä apukortti','Tunnetut virhelähteet','Tässä prototyypissä pidemmät tekstit ovat vain ruotsiksi.','Tärkeät numerot','Napauta soittaaksesi.','Lue ääneen','Näytä tämä näyttö jollekulle lähelläsi','Sulje']};
+I18N.ar=["الرئيسية", "أسئلة", "الإعدادات", "ابحث عن أقرب ملجأ", "الأقرب إليك", "موقعك · البلدية", "تغيير", "الأماكن المحفوظة", "معلومات مفيدة", "هناك إنذار، ماذا أفعل؟", "ماذا تعني الإشارة؟", "ماذا آخذ معي؟", "كيف أتعرف على الملجأ؟", "تدريب: محاكاة إنذار", "شاهد كيف تظهر الإنذارات الأربعة في التطبيق", "أسئلة وأجوبة", "الإعدادات", "اللغة", "إمكانية الوصول", "أنا أصم أو ضعيف السمع", "تومض الإنذارات على الشاشة ويهتز الهاتف.", "أنا كفيف أو ضعيف البصر", "نص أكبر. تُقرأ الإنذارات والاتجاهات بصوت عالٍ.", "أستخدم كرسيًا متحركًا", "اعرض فقط الملاجئ المسجلة على أنها مناسبة للكراسي المتحركة.", "سجل الملاجئ لا يبيّن بعد أي الملاجئ مناسبة للكراسي المتحركة، لذلك تُعرض جميع الملاجئ.", "اعرض بطاقة المساعدة", "مصادر الخطأ المعروفة", "النصوص الطويلة في هذا النموذج الأولي متوفرة باللغة السويدية فقط.", "أرقام مهمة", "اضغط للاتصال.", "اقرأ بصوت عالٍ", "اعرض هذه الشاشة على شخص قريب منك", "إغلاق"];I18N.so=["Bogga hore", "Su'aalo", "Dejinta", "Hel gabbaadka ugu dhow", "Kuwa kuugu dhow", "Goobtaada · degmada", "Beddel", "Meelaha la keydiyay", "Waxa fiican in la ogaado", "Qeylo-dhaan ayaa dhacaysa, maxaan sameeyaa?", "Maxay calaamaddu ka dhigan tahay?", "Maxaan qaataa?", "Sideen u aqoonsadaa gabbaad?", "Tababar: ku dayasho qeylo-dhaan", "Arag sida afarta qeylo-dhaan uga muuqdaan app-ka", "Su'aalo iyo jawaabo", "Dejinta", "Luqadda", "Fududeynta isticmaalka", "Waxaan ahay dhego la’ ama maqal yar", "Qeylo-dhaanku shaashadda ayuu ka iftiimayaa, taleefankuna wuu gariiraa.", "Waxaan ahay indho la’ ama arag yar", "Qoraal ka weyn. Qeylo-dhaanka iyo tilmaamaha jidka kor ayaa loo akhriyaa.", "Waxaan isticmaalaa kursiga naafada", "Muuji kaliya gabbaadyada loo diiwaangeliyay inay ku habboon yihiin kursiga naafada.", "Diiwaanka gabbaadyadu weli ma sheegayo kuwa ku habboon kursiga naafada, sidaas darteed dhammaan gabbaadyada ayaa weli la muujinayaa.", "Muuji kaarka caawimaadda", "Khaladaadka la yaqaan", "Qoraallada dhaadheer ee tijaabadan waxay ku qoran yihiin af-Iswiidhish oo kaliya.", "Lambarro muhiim ah", "Taabo si aad u wacdo.", "Kor u akhri", "Shaashaddan tus qof kuu dhow", "Xir"];
+let lang=store.get('sr_lang','sv');if(!I18N[lang])lang='sv';
+let a11y=Object.assign({hear:false,see:false,wheel:false},store.get('sr_a11y',{}));
+const T=k=>{const i=KEYS.indexOf(k);return (I18N[lang]||I18N.sv)[i]??I18N.sv[i]};
+const a11yOn=()=>a11y.hear||a11y.see||a11y.wheel;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));renderSettings();if(mapReady&&sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}}
+function applyA11y(){document.documentElement.classList.toggle('bigtext',a11y.see);store.set('sr_a11y',a11y)}
+function speak(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function flash(c){const f=$('#flash');f.style.background=c;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+const SVG=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
+const A11Y=[['hear',SVG('<path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 19.5 8 20 8 18"/><path d="M9 9a3 3 0 0 1 6 0"/>')],
+ ['see',SVG('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')],
+ ['wheel',SVG('<circle cx="11" cy="4" r="1.6"/><path d="M11 7v6h5l3 6"/><path d="M8 10.5a5.5 5.5 0 1 0 7.5 7"/>')]];
+function renderSettings(){
+ const b=$('#setBody');if(!b)return;
+ b.innerHTML=`<div class="card"><div class="lbl">${T('lang_h')}</div><div class="langs" role="radiogroup" aria-label="${T('lang_h')}">${LANGS.map(([c,n])=>`<button class="lang${c===lang?' on':''}" role="radio" aria-checked="${c===lang}" data-lang="${c}" lang="${c}">${n}${c===lang?SVG('<path d="m5 12 5 5 9-10"/>'):''}</button>`).join('')}</div>${lang!=='sv'?`<p class="note">${T('sv_only')}</p>`:''}</div>
+ <div class="card"><div class="lbl">${T('a11y_h')}</div>${A11Y.map(([k,icn])=>`<button class="swrow" role="switch" aria-checked="${a11y[k]}" data-a="${k}">${icn}<span style="flex:1;min-width:0"><b>${T(k)}</b><small>${T(k+'_d')}</small></span><span class="sw"></span></button>`).join('')}
+  ${a11y.wheel?`<div class="warn">${T('wheel_none')}</div>`:''}
+  <button class="btn pri full" data-help style="margin-top:12px">${T('help_btn')}</button></div>
+ <div class="card"><div class="lbl">${T('err_h')}</div>
+  <p style="margin:6px 0 0;font-size:15px">Kommun bestäms med förenklade kommungränser, så enstaka skyddsrum nära en gräns kan hamna i fel kommun. Uppgifterna är MCF:s registerdata vid hämtningen, och skyddsrummens faktiska skick kan skilja sig från registret.</p></div>`;
+ b.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>{lang=e.dataset.lang;store.set('sr_lang',lang);applyLang()});
+ b.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const k=e.dataset.a;a11y[k]=!a11y[k];applyA11y();const y=b.scrollTop;applyLang();$('#setBody').scrollTop=y;if(k==='see'&&a11y.see)speak('Uppläsning är på.')});
+ b.querySelector('[data-help]').onclick=showHelp}
+const HELP={hear:['Jag är döv eller hör dåligt. Skriv till mig eller peka.','I am deaf or hard of hearing. Please write or point.'],
+ see:['Jag ser dåligt. Kan du följa mig till skyddsrummet?','I have low vision. Can you walk me to the shelter?'],
+ wheel:['Jag använder rullstol. Kan du hjälpa mig in i skyddsrummet?','I use a wheelchair. Can you help me into the shelter?'],
+ none:['Jag behöver hjälp att hitta till närmaste skyddsrum.','I need help finding the nearest shelter.']};
+function showHelp(){const n=nearest(pos.lat,pos.lon,1)[0],s=S(n.i),k=s.kom;
+ const ks=['hear','see','wheel'].filter(x=>a11y[x]),lines=(ks.length?ks:['none']).map(x=>HELP[x]);
+ const en=lang!=='sv';
+ const h=$('#help');
+ h.innerHTML=`<div class="al-top" style="background:var(--blueBg);padding-right:60px"><div style="font-size:16px;font-weight:600;opacity:.9">${T('help_top')}</div><h2>Hjälp mig, tack</h2><button class="x" id="helpX" aria-label="${T('close')}"><svg class="ic" viewBox="0 0 24 24" style="width:20px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="scrollv"><div class="hc" lang="sv">${lines.map(([sv,e])=>`<p>${sv}${en?`<small lang="en">${e}</small>`:''}</p>`).join('')}
+  <p class="where">Närmaste skyddsrum: ${esc(s.adr)}${k?', '+esc(k):''}. ${fmtD(n.d)} härifrån, ca ${mins(n.d)} min.<small>Skylten är en orange fyrkant med en blå triangel.</small></p></div>
+  <div class="grid2"><button class="btn" id="helpRead">${T('read')}</button><button class="btn pri" id="helpGo">${ic('walk')}${T('near_btn')}</button></div></div>`;
+ h.classList.add('on');
+ $('#helpX').onclick=()=>{h.classList.remove('on');try{speechSynthesis.cancel()}catch(e){}};
+ $('#helpRead').onclick=()=>speak(lines.map(l=>l[0]).join(' ')+` Närmaste skyddsrum: ${s.adr}, ${fmtD(n.d)} härifrån.`);
+ $('#helpGo').onclick=()=>{h.classList.remove('on');goNearest()};
+ if(a11y.see)speak(lines.map(l=>l[0]).join(' '))}
 
 // ---------- larmövning ----------
 // Sveriges fyra utomhussignaler. Ljudbeskrivning och råd enligt MCF (tidigare MSB).
@@ -1127,32 +1218,43 @@ const SIG=[
  {id:'over',namn:'Faran över',lang:'Faran för det som larmades är över',bg:'#1e8e3e',fg:'#fff',ljud:'En lång obruten signal i 30 sekunder.',wave:[[30,1]],
   gor:['Du kan lämna skyddsrummet.','Lyssna på Sveriges Radio P4 för mer information.']}];
 const waveHTML=w=>`<div class="wave">${w.map(([t,on])=>`<i style="flex:${t};${on?'':'background:transparent'}"></i>`).join('')}</div>`;
-const closeAlarm=()=>$('#alarm').classList.remove('on');
-function startAlarm(){
- $('#alTop').style.cssText='background:var(--blueBg);color:#fff';
- $('#alTop').innerHTML=`<span class="chip" style="background:#fff;color:var(--blue)">ÖVNING</span><h2>Vilket larm vill du öva på?</h2><div style="margin-top:6px;font-size:16px">Sveriges fyra larmsignaler utomhus.</div><button class="x" data-x aria-label="Avsluta övningen">${ic('x','width:20px')}</button>`;
- $('#alBody').innerHTML=SIG.map(g=>`<button class="sig" data-sig="${g.id}" style="background:${g.bg};color:${g.fg}"><span style="flex:1">${g.namn}<small>${g.lang}</small></span><svg class="ic" viewBox="0 0 24 24" style="opacity:.8"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')+
-  `<p class="foot">Signalerna och råden följer MCF:s (tidigare MSB) beskrivning.</p><button class="btn full" data-x style="color:var(--mut)">Avsluta övningen</button>`;
- $('#alarm').classList.add('on');bindAlarm()}
-function showSignal(id){const g=SIG.find(x=>x.id===id);
- $('#alTop').style.cssText=`background:${g.bg};color:${g.fg}`;
- $('#alTop').innerHTML=`<span class="chip" style="background:${g.fg};color:${g.bg}">ÖVNING</span><h2>${g.namn}</h2><div style="margin-top:6px;font-size:17px;font-weight:600">${g.lang}</div>${waveHTML(g.wave)}<div style="font-size:14px;margin-top:6px">${g.ljud}</div><button class="x" data-x aria-label="Avsluta övningen">${ic('x','width:20px')}</button>`;
- let body=`<div class="card"><div class="lbl">Gör så här</div><ol class="do">${g.gor.map(t=>`<li>${t}</li>`).join('')}</ol></div>`;
- if(id==='flyg'||id==='beredskap'){const nn=nearest(pos.lat,pos.lon,3),s=S(nn[0].i);
-  body+=`<div class="card"><div class="lbl">Ditt närmaste skyddsrum</div><div class="pc-title" style="margin-top:4px">${esc(s.adr)}</div><div class="pc-sub">${esc(s.kom)} · ${s.pl} platser · ${fmtD(nn[0].d)}, ca ${mins(nn[0].d)} min</div></div>
-  ${nn[0].d>FAR?farHTML(nn[0].d):''}<button class="big" data-go="${nn[0].i}" style="${id==='flyg'?'':'background:var(--blueBg);box-shadow:none'}">${ic('walk')}Visa vägen dit</button>
-  ${id==='flyg'?`<div class="sec">Fullt eller stängt? Gå till nästa</div><div class="list">${listRows(nn.slice(1),true)}</div>`:''}`}
- if(id==='over')body+=`<button class="btn full" data-qa="ut" style="margin-top:14px">När får jag gå ut?</button>`;
- if(id==='flyg')body+=`<button class="btn full" data-qa="hund" style="margin-top:14px">Vad gäller i skyddsrummet?</button>`;
- body+=`<button class="btn full" data-back style="margin-top:10px">Öva på ett annat larm</button><button class="btn full" data-x style="margin-top:8px;color:var(--mut)">Avsluta övningen</button>`;
- $('#alBody').innerHTML=body;$('#alBody').scrollTop=0;bindAlarm()}
-function bindAlarm(){const a=$('#alarm');
- a.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeAlarm);
- a.querySelectorAll('[data-sig]').forEach(b=>b.onclick=()=>showSignal(b.dataset.sig));
- a.querySelectorAll('[data-back]').forEach(b=>b.onclick=startAlarm);
- a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAlarm();show('hem');openShelter(+b.dataset.go,true);startRoute(+b.dataset.go)});
- a.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeAlarm();show('hem');openShelter(+b.dataset.i,true);startRoute(+b.dataset.i)});
- a.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{closeAlarm();openQA(b.dataset.qa)})}
+// Övning: de fyra larmen kommer som notiser uppifrån, ett i taget, som om de vore riktiga
+const DRILL_MS=9000;let drill=null;
+const nfIcon=g=>`<span class="nf-ic" style="background:#fff;color:${g.id==='vma'?'#1a1a1a':g.bg}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span>`;
+function drillBody(g){if(g.id!=='flyg')return g.gor.slice(0,g.id==='vma'?3:1).join(' ');const n=nearest(pos.lat,pos.lon,1)[0],s=S(n.i);return `Närmaste skyddsrum: ${esc(s.adr)}, ${fmtD(n.d)} bort, ca ${mins(n.d)} min.`}
+function startAlarm(){stopDrill(true);drill={k:0,t:null};show('hem');$('#shBody').scrollTop=0;setSnap('peek');setTimeout(showNotif,400)}
+function stopDrill(quiet){if(!drill)return;clearTimeout(drill.t);drill=null;$('#notif').classList.remove('on','open');if(!quiet)toast('Övningen är avslutad')}
+function showNotif(){if(!drill)return;const g=SIG[drill.k],nf=$('#notif'),near=nearest(pos.lat,pos.lon,1)[0];
+ nf.style.background=g.bg;nf.style.color=g.fg;
+ nf.innerHTML=`<button class="nf-head" aria-expanded="false">${nfIcon(g)}<span style="flex:1;min-width:0"><span class="nf-app">SKYDDSRUMSAPPEN · ÖVNING</span><span class="nf-t" style="display:block">${g.namn.toUpperCase()}<small>${g.lang}</small></span><span class="nf-b" style="display:block">${drillBody(g)}</span></span></button>
+ <div class="nf-more">${waveHTML(g.wave)}<div class="lbl" style="font-weight:500;margin-top:6px">Signalen: ${g.ljud}</div>
+  <ol class="do" style="font-size:17px">${g.gor.map(t=>`<li>${t}</li>`).join('')}</ol>
+  ${g.id==='flyg'||g.id==='beredskap'?`<button class="big" data-nf="route" style="min-height:60px;font-size:19px;${g.id==='flyg'?'':'background:var(--blueBg);box-shadow:none'}">${ic('walk')}Visa vägen till närmaste skyddsrum</button>`:''}
+  ${g.id==='over'?`<button class="btn full" data-nf="qa" style="margin-top:12px">När får jag gå ut?</button>`:''}
+  <div class="grid2"><button class="btn" data-nf="next">${drill.k<SIG.length-1?'Nästa larm':'Avsluta'}</button><button class="btn" data-nf="stop" style="color:var(--red)">Avsluta övningen</button></div></div>
+ <div class="nf-bar" style="background:${g.fg};animation:nfbar ${DRILL_MS}ms linear forwards"></div>`;
+ nf.classList.remove('open');requestAnimationFrame(()=>nf.classList.add('on'));
+ if(navigator.vibrate)try{navigator.vibrate(a11y.hear?[600,200,600,200,600]:g.id==='flyg'?[300,150,300,150,300]:[400])}catch(e){}
+ if(a11y.hear)flash(g.bg);if(a11y.see)speak(`Övning. ${g.namn}. ${g.lang}. ${plain(drillBody(g))}`)
+ nf.querySelector('.nf-head').onclick=()=>{const o=nf.classList.toggle('open');nf.querySelector('.nf-head').setAttribute('aria-expanded',o);clearTimeout(drill.t);const bar=nf.querySelector('.nf-bar');if(o)bar.style.display='none';else{bar.style.display='';bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`nfbar ${DRILL_MS}ms linear forwards`;drill.t=setTimeout(nextNotif,DRILL_MS)}};
+ nf.querySelectorAll('[data-nf]').forEach(b=>b.onclick=()=>{const a=b.dataset.nf;
+  if(a==='next')nextNotif();if(a==='stop')stopDrill();
+  if(a==='qa'){stopDrill(true);openQA('ut')}
+  if(a==='route'){nf.classList.remove('open');clearTimeout(drill.t);show('hem');openShelter(near.i,'none');startRoute(near.i);drill.t=setTimeout(nextNotif,DRILL_MS+6000)}});
+ drill.t=setTimeout(nextNotif,DRILL_MS)}
+function nextNotif(){if(!drill)return;clearTimeout(drill.t);$('#notif').classList.remove('on','open');drill.k++;
+ if(drill.k>=SIG.length){drill=null;toast('Övningen är klar');return}
+ drill.t=setTimeout(showNotif,1100)}
+
+// ---------- viktiga nummer ----------
+const NUMS=[
+ ['112','112','Nödnummer. När det är akut och liv, hälsa, egendom eller miljö är i fara.',1],
+ ['11414','114 14','Polisen, när det inte är akut. Till exempel för att lämna tips eller anmäla brott.',0],
+ ['1177','1177','Sjukvårdsrådgivning dygnet runt.',0],
+ ['11313','113 13','Information vid olyckor och kriser. När du vill veta mer men det inte är akut.',0]];
+$('#numList').innerHTML=NUMS.map(([t,v,d,sos])=>`<a class="num-card${sos?' sos':''}" href="tel:${t}"><div style="flex:1"><b>${v}</b><span>${d}</span></div><span class="c" style="${sos?'':'background:#1e8e3e'}"><svg class="ic" viewBox="0 0 24 24"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/></svg></span></a>`).join('')+'<p class="foot">Samtalet startas i telefonens egen telefonapp.</p>';
+$('#callBtn').onclick=()=>$('#nums').classList.add('on');
+$('#numsX').onclick=()=>$('#nums').classList.remove('on');
 
 // ---------- start ----------
 const dv=()=>{const v=D.version[0];return v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6)};
@@ -1160,8 +1262,7 @@ const getJSON=(u,inl)=>inl?Promise.resolve(inl):fetch(u).then(r=>r.json());
 Promise.all([getJSON('data/skyddsrum.json',window.SR_DATA),getJSON('data/kommuner.json',window.SR_KOM)]).then(([d,k])=>{D=d;K=k;
  $$('.dv').forEach(e=>e.textContent=dv());
  const tot=D.rows.reduce((a,r)=>a+r[3],0),begr=D.rows.filter(r=>r[4]).length;
- $('#stats').innerHTML=`<b style="font-size:22px">${D.rows.length.toLocaleString('sv-SE')}</b> skyddsrum med <b>${tot.toLocaleString('sv-SE')}</b> platser i ${D.kommuner.length} kommuner i Västra Götaland.<br><span class="lbl" style="font-weight:500">${begr} av dem har registerstatus ”Tillfällig begränsning” (grå på kartan). Källa: MCF:s öppna skyddsrumsregister, dataversion ${dv()}.</span>`;
- renderHome();renderQA();initMap();requestAnimationFrame(()=>{if(mapReady){map.invalidateSize();calcSnaps();setSnap('peek')}});
+ applyLang();applyA11y();renderHome();renderQA();initMap();requestAnimationFrame(()=>{if(mapReady){map.invalidateSize();calcSnaps();setSnap('peek')}});
  tryGps(false);
 }).catch(()=>{$('#shBody').innerHTML='<p style="padding:20px">Kunde inte läsa skyddsrumsdata.</p>'});
 }
