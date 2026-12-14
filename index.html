@@ -374,8 +374,8 @@ function bboxOf(coords){let a=[180,90,-180,-90];const w=c=>{if(typeof c[0]==='nu
 function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#map').innerHTML='<p style="padding:80px 24px;text-align:center">Kartan kunde inte laddas. Listan med närmaste skyddsrum finns på Hem.</p>';return}
  try{
  const pts=FC(D.rows.map((r,i)=>({type:'Feature',id:i,properties:{i,b:r[4]},geometry:{type:'Point',coordinates:[r[7],r[6]]}})));
- map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15,minZoom:6,maxZoom:19,maxPitch:60,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
-  style:{version:8,sources:{kom:{type:'geojson',data:K},sr:{type:'geojson',data:pts},route:{type:'geojson',data:EMPTY},acc:{type:'geojson',data:EMPTY}},
+ map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15.5,pitch:45,minZoom:6,maxZoom:19,maxPitch:60,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
+  style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{kom:{type:'geojson',data:K},sr:{type:'geojson',data:pts},route:{type:'geojson',data:EMPTY},acc:{type:'geojson',data:EMPTY}},
    layers:[{id:'bg',type:'background',paint:{'background-color':css('--sea')}},
     {id:'kom-fill',type:'fill',source:'kom',paint:{'fill-color':css('--land')}},
     {id:'kom-line',type:'line',source:'kom',paint:{'line-color':css('--border'),'line-width':1}},
@@ -389,15 +389,28 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  mapReady=true;map.once('load',()=>{styleReady=true});
  map.dragRotate.disable();map.keyboard.disableRotation();
  // Kartbilder och satellit laddas bara där sidan får hämta bilder från nätet (inte i claude.ai-länken)
- const tiles={karta:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',satellit:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'};
- const attrTxt={karta:'Karta: Esri, HERE, Garmin, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Skyddsrum: MCF'};
+ // Förenklad 3D-karta (OpenFreeMap, vektordata från OpenStreetMap) och satellit. Hämtas bara där sidan får nå nätet.
+ const OFM='https://tiles.openfreemap.org/planet',SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+ const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Skyddsrum: MCF'};
+ const road=['motorway','trunk','primary','secondary','tertiary','minor','service'];
+ const VL=[
+  {id:'v-park',type:'fill',source:'v',"source-layer":'park',paint:{'fill-color':'#e3eedc'}},
+  {id:'v-green',type:'fill',source:'v',"source-layer":'landcover',filter:['in',['get','class'],['literal',['grass','wood']]],paint:{'fill-color':'#e3eedc'}},
+  {id:'v-water',type:'fill',source:'v',"source-layer":'water',paint:{'fill-color':'#cde3f2'}},
+  {id:'v-path',type:'line',source:'v',"source-layer":'transportation',minzoom:14,filter:['in',['get','class'],['literal',['path','track']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],14,1,18,4]}},
+  {id:'v-road-case',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d9dce1','line-width':['interpolate',['linear'],['zoom'],10,1,14,6,18,26]}},
+  {id:'v-road',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,.5,14,4,18,22]}},
+  {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#eceef1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
+  {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
- const useLayer=n=>{Object.keys(tiles).forEach(k=>map.getLayer('t-'+k)&&map.setLayoutProperty('t-'+k,'visibility',k===n?'visible':'none'));layer=n;$('#attr').textContent=attrTxt[n]};
- const probe=new Image();probe.onload=()=>{online=true;whenStyle(()=>{
-   Object.entries(tiles).forEach(([k,u])=>{map.addSource('t-'+k,{type:'raster',tiles:[u],tileSize:256,maxzoom:k==='karta'?16:19});map.addLayer({id:'t-'+k,type:'raster',source:'t-'+k,layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc')});
+ const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'?'visible':'none'));if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
+ fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
+   map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
+   map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
+   VL.forEach(l=>map.addLayer(l,l.type==='symbol'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
+   map.setPaintProperty('bg','background-color','#f3f2ef');
    map.setLayoutProperty('kom-fill','visibility','none');map.setLayoutProperty('kom-line','visibility','none');useLayer(layer)});
-  $('#fLayer').hidden=false;$('#attr').hidden=false};
- probe.src='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/7/37/68';
+  $('#fLayer').hidden=false;$('#attr').hidden=false}).catch(()=>{});
  $('#fLayer').onclick=()=>{useLayer(layer==='karta'?'satellit':'karta');toast(layer==='karta'?'Karta':'Satellit')};
  // kommunnamn när man zoomat ut
  const komLabels=()=>{const show=map.getZoom()<=10;if(show&&!komMk.length)komMk=K.features.map(f=>{const b=bboxOf(f.geometry.coordinates),e=document.createElement('div');e.className='ulabel';e.textContent=f.properties.namn;return new maplibregl.Marker({element:e}).setLngLat([(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2]).addTo(map)});else if(!show&&komMk.length){komMk.forEach(m=>m.remove());komMk=[]}};
@@ -408,7 +421,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  map.on('contextmenu',e=>dropPin(e.lngLat));
  map.on('dragstart',()=>{if(nav)nav.follow=false});
  // om kartbilderna inte går att hämta: visa kommunkartan igen
- let tileErr=0;map.on('error',e=>{if(e&&e.sourceId&&e.sourceId.startsWith('t-')&&++tileErr===6&&styleReady){map.setLayoutProperty('kom-fill','visibility','visible');map.setLayoutProperty('kom-line','visibility','visible')}});
+ let tileErr=0;map.on('error',e=>{if(e&&(e.sourceId==='v')&&++tileErr===6&&styleReady){map.setLayoutProperty('kom-fill','visibility','visible');map.setLayoutProperty('kom-line','visibility','visible')}});
  placeUser();refreshPins();renderSheet();
 }
 function mkEl(html,onclick){const e=document.createElement('div');e.innerHTML=html;const c=e.firstElementChild;if(onclick){c.style.cursor='pointer';c.addEventListener('click',ev=>{ev.stopPropagation();onclick()})}return c}
@@ -425,11 +438,10 @@ function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
  // under vägvisning: bara målet, så att knappnålen inte byter plats medan du går
  if(nav){const s=S(nav.i);pins.push(addPin(s.lat,s.lon,pinHTML('','sel')));return}
  saved.forEach(p=>pins.push(addPin(p.lat,p.lon,pinHTML(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),()=>openPlace(p))));
- if(selected!=null&&!nearest(pos.lat,pos.lon,3).some(n=>n.i===selected)){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
- nearest(pos.lat,pos.lon,3).slice().reverse().forEach((n,k)=>{const j=2-k,s=S(n.i);pins.push(addPin(s.lat,s.lon,pinHTML(j+1,selected===n.i?'sel':''),()=>openShelter(n.i,false)))});
+ if(selected!=null){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
 }
 $('#fZin').onclick=()=>map.zoomIn();$('#fZout').onclick=()=>map.zoomOut();
-$('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:0,duration:600})};
+$('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:45,duration:600})};
 $('#fPin').onclick=()=>dropPin(map.getCenter());
 function dropPin(ll){if(dropMk)dropMk.remove();dropMk=addPin(ll.lat,ll.lng,pinHTML('','drop'));openDrop(ll)}
 // Kompass: vilket håll telefonen pekar (iPhone kräver att man tillåter det med ett tryck)
@@ -529,8 +541,8 @@ function act(a){const m=sheetMode;
 let pinCount=1;const prompt2=()=>'Plats '+(saved.filter(p=>p.kind==='plats').length+1);
 function savePlace(kind,ll,name){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
 function openShelter(i,fly){initMap();if(!mapReady)return;selected=i;clearRoute();refreshPins();sheetMode={t:'shelter',i};renderSheet();$('#shBody').scrollTop=0;
- calcSnaps();setSnap('half');const s=S(i);if(fly==='none')return;if(fly)map.fitBounds([[Math.min(pos.lon,s.lon),Math.min(pos.lat,s.lat)],[Math.max(pos.lon,s.lon),Math.max(pos.lat,s.lat)]],{padding:{top:90,left:40,right:80,bottom:$('#v-hem').clientHeight-snaps.half+20},maxZoom:17,bearing:0,pitch:0,duration:600});else map.easeTo({center:[s.lon,s.lat],padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half},duration:400})}
-function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.easeTo({center:[p.lon,p.lat],zoom:15,bearing:0,pitch:0,padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half}})}
+ calcSnaps();setSnap('half');const s=S(i);if(fly==='none')return;if(fly)map.fitBounds([[Math.min(pos.lon,s.lon),Math.min(pos.lat,s.lat)],[Math.max(pos.lon,s.lon),Math.max(pos.lat,s.lat)]],{padding:{top:90,left:40,right:80,bottom:$('#v-hem').clientHeight-snaps.half+20},maxZoom:17,bearing:0,duration:600});else map.easeTo({center:[s.lon,s.lat],padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half},duration:400})}
+function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.easeTo({center:[p.lon,p.lat],zoom:15.5,bearing:0,padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half}})}
 function openDrop(ll){sheetMode={t:'drop',ll};renderSheet();setSnap('half')}
 // välja plats på kartan
 function startPick(kind){pickMode=kind;$('#mode').classList.add('on');$('#modeTxt').textContent=kind==='pos'?'Tryck på kartan där du är':kind==='hem'?'Tryck på kartan där du bor':kind==='jobb'?'Tryck på kartan där du jobbar':'Tryck på kartan för att välja plats';setSnap('peek')}
@@ -576,7 +588,7 @@ async function startRoute(i){askCompass();const s=S(i);clearRoute();
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
    showRoute(i,r.geometry,r.legs[0].steps);return}}catch(e){}}
  showRoute(i,{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]},null)}
-function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:0,padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
+function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:45,padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
 $('#rClose').onclick=()=>{clearRoute();setSnap('half')};
 
 // ---------- frågor och svar ----------
