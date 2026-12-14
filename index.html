@@ -374,7 +374,7 @@ function bboxOf(coords){let a=[180,90,-180,-90];const w=c=>{if(typeof c[0]==='nu
 function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#map').innerHTML='<p style="padding:80px 24px;text-align:center">Kartan kunde inte laddas. Listan med närmaste skyddsrum finns på Hem.</p>';return}
  try{
  const pts=FC(D.rows.map((r,i)=>({type:'Feature',id:i,properties:{i,b:r[4]},geometry:{type:'Point',coordinates:[r[7],r[6]]}})));
- map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15.5,pitch:45,minZoom:6,maxZoom:20,maxPitch:78,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
+ map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15.5,pitch:45,minZoom:6,maxZoom:20,maxPitch:85,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
   style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{kom:{type:'geojson',data:K},sr:{type:'geojson',data:pts},route:{type:'geojson',data:EMPTY},acc:{type:'geojson',data:EMPTY}},
    layers:[{id:'bg',type:'background',paint:{'background-color':css('--sea')}},
     {id:'kom-fill',type:'fill',source:'kom',paint:{'fill-color':css('--land')}},
@@ -393,14 +393,18 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  const OFM='https://tiles.openfreemap.org/planet',SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
  const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Hus: © OpenStreetMap · Skyddsrum: MCF'};
  const road=['motorway','trunk','primary','secondary','tertiary','minor','service'];
+ const POI={place_of_worship:'#7b4fb0',hospital:'#d7261e',school:'#d08a12',college:'#d08a12',railway:'#1f5fbf'};
  const VL=[
-  {id:'v-park',type:'fill',source:'v',"source-layer":'park',paint:{'fill-color':'#e3eedc'}},
-  {id:'v-green',type:'fill',source:'v',"source-layer":'landcover',filter:['in',['get','class'],['literal',['grass','wood']]],paint:{'fill-color':'#e3eedc'}},
-  {id:'v-water',type:'fill',source:'v',"source-layer":'water',paint:{'fill-color':'#cde3f2'}},
+  {id:'v-landuse',type:'fill',source:'v',"source-layer":'landuse',paint:{'fill-color':['match',['get','class'],'residential','#f0ebe1',['commercial','retail'],'#f6e6e3','industrial','#ebe6f2',['school','university','college','kindergarten'],'#f6edd2',['hospital'],'#f7e0e0','cemetery','#d9e8cf','#f3f2ef']}},
+  {id:'v-park',type:'fill',source:'v',"source-layer":'park',paint:{'fill-color':'#cfe6c2'}},
+  {id:'v-green',type:'fill',source:'v',"source-layer":'landcover',filter:['in',['get','class'],['literal',['grass','wood']]],paint:{'fill-color':['match',['get','class'],'wood','#c3dfb4','#d3e9c7']}},
+  {id:'v-water',type:'fill',source:'v',"source-layer":'water',paint:{'fill-color':'#b5d6ef'}},
   {id:'v-path',type:'line',source:'v',"source-layer":'transportation',minzoom:14,filter:['in',['get','class'],['literal',['path','track']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],14,1,18,4]}},
   {id:'v-road-case',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d9dce1','line-width':['interpolate',['linear'],['zoom'],10,1,14,6,18,26]}},
   {id:'v-road',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,.5,14,4,18,22]}},
-  {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#eceef1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
+  {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#ebe7e1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
+  {id:'v-poi',type:'circle',source:'v',"source-layer":'poi',minzoom:14,filter:['in',['get','class'],['literal',Object.keys(POI)]],paint:{'circle-color':['match',['get','class'],...Object.entries(POI).flat(),'#888'],'circle-radius':['interpolate',['linear'],['zoom'],14,4,18,9],'circle-stroke-color':'#fff','circle-stroke-width':2,'circle-pitch-alignment':'viewport'}},
+  {id:'v-poi-name',type:'symbol',source:'v',"source-layer":'poi',minzoom:15.5,filter:['in',['get','class'],['literal',Object.keys(POI)]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,1.1],'text-anchor':'top','text-max-width':8},paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':1.5}},
   {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
  const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.id==='v-building'?'visible':'none'));
@@ -409,7 +413,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
-   VL.forEach(l=>map.addLayer(l,l.type==='symbol'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
+   VL.forEach(l=>map.addLayer(l,l.type==='symbol'||l.id==='v-poi'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
    map.setPaintProperty('bg','background-color','#f3f2ef');try{map.setSky({'sky-color':'#cfe3f5','horizon-color':'#eef3f8','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-color':'#f3f2ef','fog-ground-blend':.4})}catch(e){}
    map.setLayoutProperty('kom-fill','visibility','none');map.setLayoutProperty('kom-line','visibility','none');useLayer(layer)});
   $('#fLayer').hidden=false;$('#attr').hidden=false}).catch(()=>{});
@@ -429,7 +433,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
 function mkEl(html,onclick){const e=document.createElement('div');e.innerHTML=html;const c=e.firstElementChild;if(onclick){c.style.cursor='pointer';c.addEventListener('click',ev=>{ev.stopPropagation();onclick()})}return c}
 function circlePoly(lat,lon,r){const c=[],n=48,dl=r/111320,dn=r/(111320*Math.cos(lat*Math.PI/180));for(let k=0;k<=n;k++){const a=k/n*2*Math.PI;c.push([lon+dn*Math.cos(a),lat+dl*Math.sin(a)])}return {type:'Feature',geometry:{type:'Polygon',coordinates:[c]}}}
 function placeUser(){if(!mapReady)return;
- if(!userMk)userMk=new maplibregl.Marker({element:mkEl('<div class="me"><div class="cone"></div><div class="dot"></div></div>'),rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([pos.lon,pos.lat]).addTo(map);
+ if(!userMk)userMk=new maplibregl.Marker({element:mkEl('<div class="me"><div class="cone"></div><div class="dot"></div></div>'),rotationAlignment:'map',pitchAlignment:'viewport'}).setLngLat([pos.lon,pos.lat]).addTo(map);
  else userMk.setLngLat([pos.lon,pos.lat]);
  const el=userMk.getElement();el.classList.toggle('hd',userBearing!=null);if(userBearing!=null)userMk.setRotation(userBearing);
  setSrc('acc',pos.src==='gps'&&acc?FC([circlePoly(pos.lat,pos.lon,acc)]):EMPTY)}
@@ -569,7 +573,7 @@ function brg(a1,o1,a2,o2){const r=Math.PI/180,y=Math.sin((o2-o1)*r)*Math.cos(a2*
 function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.peek,vis=H-top-bot;
  let b=(compassOn&&userBearing!=null)?userBearing:routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
  // gatuvy: kameran lågt bakom dig, så att du ser gatan framför dig
- const o={center:[pos.lon,pos.lat],zoom:18.6,bearing:b,pitch:72,padding:{top:top+vis*0.62,bottom:bot,left:0,right:0}};
+ const o={center:[pos.lon,pos.lat],zoom:19.2,bearing:b,pitch:80,padding:{top:top+vis*0.7,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
