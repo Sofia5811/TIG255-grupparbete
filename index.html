@@ -390,7 +390,8 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  const sign=(bg)=>{const n=64,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
   g.fillStyle='#fff';g.fillRect(0,0,n,n);g.fillStyle=bg;g.fillRect(5,5,n-10,n-10);g.fillStyle='#1f4fa3';g.beginPath();g.moveTo(n/2,14);g.lineTo(n-14,n-15);g.lineTo(14,n-15);g.closePath();g.fill();
   return g.getImageData(0,0,n,n)};
- map.on('styleimagemissing',e=>{if(e.id==='sr-ico'&&!map.hasImage('sr-ico'))map.addImage('sr-ico',sign('#f39200'),{pixelRatio:2});if(e.id==='sr-gra'&&!map.hasImage('sr-gra'))map.addImage('sr-gra',sign('#9aa0a8'),{pixelRatio:2})});
+ const dotImg=col=>{const n=40,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(n/2,n/2,n/2-1,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(n/2,n/2,n/2-6,0,7);g.fill();return g.getImageData(0,0,n,n)};
+ map.on('styleimagemissing',e=>{if(e.id.startsWith('poi-')&&!map.hasImage(e.id)){const k=e.id.slice(4);map.addImage(e.id,dotImg(POI[k]||'#888'),{pixelRatio:2});return}if(e.id==='sr-ico'&&!map.hasImage('sr-ico'))map.addImage('sr-ico',sign('#f39200'),{pixelRatio:2});if(e.id==='sr-gra'&&!map.hasImage('sr-gra'))map.addImage('sr-gra',sign('#9aa0a8'),{pixelRatio:2})});
  map.dragRotate.disable();map.keyboard.disableRotation();
  // Kartbilder och satellit laddas bara där sidan får hämta bilder från nätet (inte i claude.ai-länken)
  // Förenklad 3D-karta (OpenFreeMap, vektordata från OpenStreetMap) och satellit. Hämtas bara där sidan får nå nätet.
@@ -407,8 +408,10 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
   {id:'v-road-case',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d9dce1','line-width':['interpolate',['linear'],['zoom'],10,1,14,6,18,26]}},
   {id:'v-road',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,.5,14,4,18,22]}},
   {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#ebe7e1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
-  {id:'v-poi',type:'circle',source:'v',"source-layer":'poi',minzoom:11,filter:['in',['get','class'],['literal',Object.keys(POI)]],paint:{'circle-color':['match',['get','class'],...Object.entries(POI).flat(),'#888'],'circle-radius':['interpolate',['linear'],['zoom'],11,5,14,8,18,13],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],11,1.5,16,3],'circle-pitch-alignment':'viewport'}},
-  {id:'v-poi-name',type:'symbol',source:'v',"source-layer":'poi',minzoom:12.5,filter:['in',['get','class'],['literal',Object.keys(POI)]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12.5,11,17,14],'text-offset':[0,1.2],'text-anchor':'top','text-max-width':8},paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':2}},
+  {id:'v-poi',type:'symbol',source:'v',"source-layer":'poi',minzoom:11,filter:['in',['get','class'],['literal',Object.keys(POI)]],
+   layout:{'icon-image':['concat','poi-',['get','class']],'icon-size':['interpolate',['linear'],['zoom'],11,.7,14,1,18,1.3],'icon-padding':14,'symbol-sort-key':['coalesce',['get','rank'],99],
+    'text-field':['step',['zoom'],'',12.5,['get','name']],'text-optional':true,'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12.5,11,17,14],'text-offset':[0,1.3],'text-anchor':'top','text-max-width':8,'text-padding':6},
+   paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':2}},
   {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
  const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.id==='v-building'?'visible':'none'));
@@ -417,7 +420,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
-   VL.forEach(l=>map.addLayer(l,l.type==='symbol'||l.id==='v-poi'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
+   VL.forEach(l=>map.addLayer(l,l.type==='symbol'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
    map.setPaintProperty('bg','background-color','#f3f2ef');try{map.setSky({'sky-color':'#cfe3f5','horizon-color':'#eef3f8','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-color':'#f3f2ef','fog-ground-blend':.4})}catch(e){}
    map.setLayoutProperty('kom-fill','visibility','none');map.setLayoutProperty('kom-line','visibility','none');useLayer(layer)});
   $('#fLayer').hidden=false;$('#attr').hidden=false}).catch(()=>{});
