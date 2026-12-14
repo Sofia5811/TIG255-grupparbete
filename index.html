@@ -130,6 +130,7 @@ a{color:var(--blue)}
 .pin span{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--org);border:3px solid #fff;box-shadow:0 2px 6px #0005}
 .pin i{position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:20px}
 .pin.drop span{background:#d93025}.pin.sav span{background:var(--blueBg)}.pin.sel span{background:#b45309;transform:rotate(-45deg) scale(1.15)}
+.maplibregl-marker.pin.nav{z-index:5}.pin.nav span{background:#d93025;border-width:4px;transform:translateY(-13px) rotate(-45deg) scale(1.4);box-shadow:0 3px 10px #0007}.pin.nav i{transform:translateY(-13px)}.pin.nav i::after{content:'';width:14px;height:14px;border-radius:50%;background:#fff}.pin.nav::before{content:'';position:absolute;left:3px;top:-10px;width:40px;height:40px;border-radius:50%;background:#d9302566;animation:navp 1.6s ease-out infinite}@keyframes navp{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 /* sheet */
 #sheet{position:absolute;left:0;right:0;top:0;z-index:850;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -4px 20px #0002;display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
 #sheet.drag{transition:none}
@@ -451,7 +452,7 @@ const addPin=(lat,lon,html,cb)=>new maplibregl.Marker({element:mkEl(html,cb),anc
 let pins=[];
 function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
  // under vägvisning: bara målet, så att knappnålen inte byter plats medan du går
- if(nav){const s=S(nav.i);pins.push(addPin(s.lat,s.lon,pinHTML('','sel')));return}
+ if(nav){const s=S(nav.i);pins.push(addPin(s.lat,s.lon,pinHTML('','sel nav')));return}
  saved.forEach(p=>pins.push(addPin(p.lat,p.lon,pinHTML(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),()=>openPlace(p))));
  if(selected!=null){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
 }
