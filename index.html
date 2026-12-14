@@ -196,6 +196,8 @@ details[open] summary::after{transform:rotate(-135deg)}
  <div id="attr" hidden></div>
  <div class="mode" id="mode"><span id="modeTxt"></span><button id="modeX">Avbryt</button></div>
  <div class="fab" id="fab" style="top:calc(74px + env(safe-area-inset-top))">
+  <button id="fZin" aria-label="Zooma in"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="fZout" aria-label="Zooma ut"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="fLoc" aria-label="Visa min position"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></button>
   <button id="fLayer" aria-label="Byt kartlager" hidden><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
   <button id="fPin" aria-label="Släpp knappnål i kartans mitt"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg></button>
@@ -444,6 +446,7 @@ function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
  saved.forEach(p=>pins.push(addPin(p.lat,p.lon,pinHTML(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),()=>openPlace(p))));
  if(selected!=null){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
 }
+$('#fZin').onclick=()=>map.zoomIn();$('#fZout').onclick=()=>map.zoomOut();
 $('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:45,duration:600})};
 $('#fPin').onclick=()=>dropPin(map.getCenter());
 function dropPin(ll){if(dropMk)dropMk.remove();dropMk=addPin(ll.lat,ll.lng,pinHTML('','drop'));openDrop(ll)}
@@ -569,8 +572,8 @@ function brg(a1,o1,a2,o2){const r=Math.PI/180,y=Math.sin((o2-o1)*r)*Math.cos(a2*
 // Vägvisning: zoomar in på dig, vrider kartan så att vägen pekar uppåt och följer din position
 function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.peek,vis=H-top-bot;
  let b=(compassOn&&userBearing!=null)?userBearing:routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
- // gatuvy: kameran lågt bakom dig, så att du ser gatan framför dig
- const o={center:[pos.lon,pos.lat],zoom:19.2,bearing:b,pitch:80,padding:{top:top+vis*0.7,bottom:bot,left:0,right:0}};
+ // vägvisning: lagom inzoomat och lätt lutat, så att man ser vägen framåt utan att hamna bland husen
+ const o={center:[pos.lon,pos.lat],zoom:17,bearing:b,pitch:45,padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
