@@ -367,7 +367,8 @@ function tryGps(manual){if(!navigator.geolocation){if(manual)toast('Platstjänst
 function css(v){const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
 const FC=f=>({type:'FeatureCollection',features:f});
 const EMPTY=FC([]);
-let userBearing=null,komMk=[],styleReady=false;
+let userBearing=null,komMk=[],styleReady=false,mapLayer='karta';
+const camPitch=()=>mapLayer==='satellit'?0:45;
 function whenStyle(fn){if(styleReady)fn();else map.once('load',fn)}
 function setSrc(id,data){whenStyle(()=>{const x=map.getSource(id);if(x)x.setData(data)})}
 function bboxOf(coords){let a=[180,90,-180,-90];const w=c=>{if(typeof c[0]==='number'){a[0]=Math.min(a[0],c[0]);a[1]=Math.min(a[1],c[1]);a[2]=Math.max(a[2],c[0]);a[3]=Math.max(a[3],c[1])}else c.forEach(w)};w(coords);return [[a[0],a[1]],[a[2],a[3]]]}
@@ -396,7 +397,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  // Kartbilder och satellit laddas bara där sidan får hämta bilder från nätet (inte i claude.ai-länken)
  // Förenklad 3D-karta (OpenFreeMap, vektordata från OpenStreetMap) och satellit. Hämtas bara där sidan får nå nätet.
  const OFM='https://tiles.openfreemap.org/planet',SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
- const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Hus: © OpenStreetMap · Skyddsrum: MCF'};
+ const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Namn: © OpenStreetMap · Skyddsrum: MCF'};
  const road=['motorway','trunk','primary','secondary','tertiary','minor','service'];
  const POI={place_of_worship:'#7b4fb0',hospital:'#d7261e',school:'#d08a12',college:'#d08a12',railway:'#1f5fbf'};
  const VL=[
@@ -414,9 +415,10 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
    paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':2}},
   {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
- const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.id==='v-building'?'visible':'none'));
-  // satellit i 3D: husen står kvar som halvgenomskinliga block
-  if(map.getLayer('v-building'))map.setPaintProperty('v-building','fill-extrusion-opacity',n==='satellit'?.55:.85);if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
+ const useLayer=n=>{const ch=n!==mapLayer;mapLayer=n;
+  // satellit: platt bild utan 3D, men med landmärken och gatunamn
+  VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.type==='symbol'?'visible':'none'));
+  if(ch)map.easeTo({pitch:camPitch(),duration:500});if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
  fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
@@ -454,7 +456,7 @@ function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
  if(selected!=null){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
 }
 $('#fZin').onclick=()=>map.zoomIn();$('#fZout').onclick=()=>map.zoomOut();
-$('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:45,duration:600})};
+$('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:camPitch(),duration:600})};
 $('#fPin').onclick=()=>dropPin(map.getCenter());
 function dropPin(ll){if(dropMk)dropMk.remove();dropMk=addPin(ll.lat,ll.lng,pinHTML('','drop'));openDrop(ll)}
 // Kompass: vilket håll telefonen pekar (iPhone kräver att man tillåter det med ett tryck)
@@ -580,7 +582,7 @@ function brg(a1,o1,a2,o2){const r=Math.PI/180,y=Math.sin((o2-o1)*r)*Math.cos(a2*
 function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.peek,vis=H-top-bot;
  let b=(compassOn&&userBearing!=null)?userBearing:routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
  // vägvisning: lagom inzoomat och lätt lutat, så att man ser vägen framåt utan att hamna bland husen
- const o={center:[pos.lon,pos.lat],zoom:17,bearing:b,pitch:45,padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
+ const o={center:[pos.lon,pos.lat],zoom:17,bearing:b,pitch:camPitch(),padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
@@ -602,7 +604,7 @@ async function startRoute(i){askCompass();const s=S(i);clearRoute();
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
    showRoute(i,r.geometry,r.legs[0].steps);return}}catch(e){}}
  showRoute(i,{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]},null)}
-function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:45,padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
+function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
 $('#rClose').onclick=()=>{clearRoute();setSnap('half')};
 
 // ---------- frågor och svar ----------
