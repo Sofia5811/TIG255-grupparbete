@@ -583,7 +583,7 @@ function stepTxt(st){const m=st.maneuver,n=st.name?esc(st.name):'';
  return 'Sväng '+mod+(n?' in på '+n:'')}
 // Vägvisning: zoomar in på dig, följer din position och visar nästa sväng
 // närmaste punkt på rutten (bara framåt, så att man inte hoppar bakåt)
-function routeCi(){const c=nav&&nav.coords;if(!c)return 0;let bi=nav.ci||0,bd=1e9;for(let k=Math.max(0,bi-3);k<Math.min(c.length,bi+80);k++){const d=dist(pos.lat,pos.lon,c[k][1],c[k][0]);if(d<bd){bd=d;bi=k}}return nav.ci=bi}
+function routeCi(){const c=nav&&nav.coords;if(!c)return 0;let bi=nav.ci||0,bd=1e9;for(let k=Math.max(0,bi-3);k<Math.min(c.length,bi+80);k++){const d=dist(pos.lat,pos.lon,c[k][1],c[k][0]);if(d<bd){bd=d;bi=k}}nav.off=bd;return nav.ci=bi}
 function routeBearing(){if(!nav||!nav.coords)return nav&&nav.i!=null?brg(pos.lat,pos.lon,S(nav.i).lat,S(nav.i).lon):0;
  const c=nav.coords,bi=routeCi();
  let t=c[c.length-1];for(let k=bi;k<c.length;k++){if(dist(pos.lat,pos.lon,c[k][1],c[k][0])>=25){t=c[k];break}}return brg(pos.lat,pos.lon,t[1],t[0])}
@@ -598,6 +598,8 @@ function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
  const st=nav.steps;
  routeCi();
+ // gått fel: mer än 35 m från vägen → räkna ut en ny väg härifrån (högst var 15:e sekund)
+ if(nav.off>35&&!(acc>50)&&!nav.rr&&Date.now()-(nav.rt||0)>15000){reroute(nav.i);return}
  while(nav.cur<st.length-1){const l=st[nav.cur].maneuver.location;if(dist(pos.lat,pos.lon,l[1],l[0])<20||(nav.si&&nav.si[nav.cur]<nav.ci))nav.cur++;else break}
  const nx=st[nav.cur],l=nx.maneuver.location,d=dist(pos.lat,pos.lon,l[1],l[0]);
  const left=d+st.slice(nav.cur).reduce((a,x)=>a+x.distance,0);
@@ -614,6 +616,13 @@ async function startRoute(i){askCompass();const s=S(i);clearRoute();
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
    showRoute(i,r.geometry,r.legs[0].steps);return}}catch(e){}}
  showRoute(i,{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]},null)}
+async function reroute(i){const s=S(i);nav.rr=true;nav.rt=Date.now();$('#rTxt').textContent='Du har gått en annan väg';$('#rSub').textContent='Räknar ut en ny väg …';
+ try{const u=`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${pos.lon},${pos.lat};${s.lon},${s.lat}?overview=full&geometries=geojson&steps=true`;
+  const j=await fetch(u).then(x=>x.json());const r=j.code==='Ok'&&j.routes[0];
+  if(r&&nav&&nav.i===i){const st=r.legs[0].steps,c=r.geometry.coordinates;routeInfo={i,steps:st,d:r.distance};setSrc('route',FC([{type:'Feature',properties:{dash:false},geometry:r.geometry}]));
+   Object.assign(nav,{steps:st,coords:c,cur:1,ci:0,off:0,said:null,si:st.map(x=>{const l=x.maneuver.location;let bi=0,bd=1e9;c.forEach((p,k)=>{const d=dist(l[1],l[0],p[1],p[0]);if(d<bd){bd=d;bi=k}});return bi})});
+   if(a11y.see)speak('Ny väg');if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}}catch(e){}
+ if(nav){nav.rr=false;navUpdate()}}
 function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
 $('#rClose').onclick=()=>{clearRoute();setSnap('half')};
 
