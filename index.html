@@ -374,7 +374,7 @@ function bboxOf(coords){let a=[180,90,-180,-90];const w=c=>{if(typeof c[0]==='nu
 function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#map').innerHTML='<p style="padding:80px 24px;text-align:center">Kartan kunde inte laddas. Listan med närmaste skyddsrum finns på Hem.</p>';return}
  try{
  const pts=FC(D.rows.map((r,i)=>({type:'Feature',id:i,properties:{i,b:r[4]},geometry:{type:'Point',coordinates:[r[7],r[6]]}})));
- map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15.5,pitch:45,minZoom:6,maxZoom:19,maxPitch:60,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
+ map=new maplibregl.Map({container:'map',attributionControl:false,center:[pos.lon,pos.lat],zoom:15.5,pitch:45,minZoom:6,maxZoom:20,maxPitch:78,touchPitch:false,pitchWithRotate:false,fadeDuration:0,
   style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{kom:{type:'geojson',data:K},sr:{type:'geojson',data:pts},route:{type:'geojson',data:EMPTY},acc:{type:'geojson',data:EMPTY}},
    layers:[{id:'bg',type:'background',paint:{'background-color':css('--sea')}},
     {id:'kom-fill',type:'fill',source:'kom',paint:{'fill-color':css('--land')}},
@@ -410,7 +410,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
    VL.forEach(l=>map.addLayer(l,l.type==='symbol'?'sr':'acc'));map.setLight({anchor:'viewport',intensity:.15,color:'#ffffff'});
-   map.setPaintProperty('bg','background-color','#f3f2ef');
+   map.setPaintProperty('bg','background-color','#f3f2ef');try{map.setSky({'sky-color':'#cfe3f5','horizon-color':'#eef3f8','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-color':'#f3f2ef','fog-ground-blend':.4})}catch(e){}
    map.setLayoutProperty('kom-fill','visibility','none');map.setLayoutProperty('kom-line','visibility','none');useLayer(layer)});
   $('#fLayer').hidden=false;$('#attr').hidden=false}).catch(()=>{});
  $('#fLayer').onclick=()=>{useLayer(layer==='karta'?'satellit':'karta');toast(layer==='karta'?'Karta':'Satellit')};
@@ -568,7 +568,8 @@ function brg(a1,o1,a2,o2){const r=Math.PI/180,y=Math.sin((o2-o1)*r)*Math.cos(a2*
 // Vägvisning: zoomar in på dig, vrider kartan så att vägen pekar uppåt och följer din position
 function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.peek,vis=H-top-bot;
  let b=(compassOn&&userBearing!=null)?userBearing:routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
- const o={center:[pos.lon,pos.lat],zoom:17.5,bearing:b,pitch:45,padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
+ // gatuvy: kameran lågt bakom dig, så att du ser gatan framför dig
+ const o={center:[pos.lon,pos.lat],zoom:18.6,bearing:b,pitch:72,padding:{top:top+vis*0.62,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
