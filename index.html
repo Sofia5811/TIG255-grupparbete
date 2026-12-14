@@ -115,7 +115,7 @@ a{color:var(--blue)}
 .fab button{width:54px;height:54px;display:grid;place-items:center;color:var(--blue);border-bottom:1px solid var(--line)}
 .fab button:last-child{border-bottom:0}
 .fab button[hidden]{display:none}
-#attr{position:absolute;left:0;top:0;z-index:801;font-size:10px;background:#fffd;color:#333;padding:2px 6px;border-radius:0 6px 0 0;max-width:75%;transform:translateY(-100%);transition:top .28s}
+#attr{display:none!important;position:absolute;left:0;top:0;z-index:801;font-size:10px;background:#fffd;color:#333;padding:2px 6px;border-radius:0 6px 0 0;max-width:75%;transform:translateY(-100%);transition:top .28s}
 #attr[hidden]{display:none}
 .steps{margin:6px 0 0;padding:0;list-style:none;background:var(--bg);border-radius:14px}
 .steps li{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}.steps li:last-child{border-bottom:0}
@@ -418,7 +418,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  const useLayer=n=>{const ch=n!==mapLayer;mapLayer=n;
   // satellit: platt bild utan 3D, men med landmärken och gatunamn
   VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.type==='symbol'?'visible':'none'));
-  if(ch)map.easeTo({pitch:camPitch(),duration:500});if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
+  if(ch)map.easeTo({pitch:camPitch(),duration:500});if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n];if(sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}};
  fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
@@ -507,7 +507,7 @@ function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.
   <button class="tile" data-q="skylt" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M12 8l5 8H7z"/></svg>${T('t_skylt')}</button>
  </div>
  <button class="big" data-go="alarm" style="margin-top:18px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
- <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.</p>`}
+ <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.${online?'<br>'+esc($('#attr').textContent):''}</p>`}
 function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSaved=saved.some(p=>p.nr===s.nr);
  const alt=nearest(pos.lat,pos.lon,4,i).slice(0,3);
  const gmaps=`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking`;
