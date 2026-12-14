@@ -383,10 +383,14 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
     {id:'route-casing',type:'line',source:'route',filter:['!=',['get','dash'],true],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],12,8,17,18]}},
     {id:'route-line',type:'line',source:'route',filter:['!=',['get','dash'],true],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#1a73e8','line-width':['interpolate',['linear'],['zoom'],12,5,17,11]}},
     {id:'route-dash',type:'line',source:'route',filter:['==',['get','dash'],true],layout:{'line-cap':'round'},paint:{'line-color':'#1a73e8','line-width':8,'line-dasharray':[0.1,2]}},
-    {id:'sr',type:'circle',source:'sr',minzoom:10,paint:{'circle-color':['case',['==',['get','b'],1],'#8a8f98','#e8820c'],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],11,1,15,2],
-     'circle-radius':['interpolate',['linear'],['zoom'],10,2.5,13,5,16,9,19,12],'circle-pitch-alignment':'map'}}]}});
+    {id:'sr',type:'symbol',source:'sr',minzoom:10,layout:{'icon-image':['case',['==',['get','b'],1],'sr-gra','sr-ico'],'icon-size':['interpolate',['linear'],['zoom'],10,.4,13,.65,16,1,19,1.25],'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-pitch-alignment':'viewport','symbol-sort-key':['get','b']}}]}});
  }catch(e){$('#map').innerHTML='<p style="padding:80px 24px;text-align:center">Kartan kunde inte visas i den här webbläsaren. Listan med närmaste skyddsrum finns på Hem.<br><small style="color:var(--mut)">'+esc(e&&e.message||e)+'</small></p>';return}
  mapReady=true;map.once('load',()=>{styleReady=true});
+ // skyddsrumsskylten som kartsymbol: orange fyrkant med blå triangel (grå fyrkant = tillfällig begränsning)
+ const sign=(bg)=>{const n=64,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,n,n);g.fillStyle=bg;g.fillRect(5,5,n-10,n-10);g.fillStyle='#1f4fa3';g.beginPath();g.moveTo(n/2,14);g.lineTo(n-14,n-15);g.lineTo(14,n-15);g.closePath();g.fill();
+  return g.getImageData(0,0,n,n)};
+ map.on('styleimagemissing',e=>{if(e.id==='sr-ico'&&!map.hasImage('sr-ico'))map.addImage('sr-ico',sign('#f39200'),{pixelRatio:2});if(e.id==='sr-gra'&&!map.hasImage('sr-gra'))map.addImage('sr-gra',sign('#9aa0a8'),{pixelRatio:2})});
  map.dragRotate.disable();map.keyboard.disableRotation();
  // Kartbilder och satellit laddas bara där sidan får hämta bilder från nätet (inte i claude.ai-länken)
  // Förenklad 3D-karta (OpenFreeMap, vektordata från OpenStreetMap) och satellit. Hämtas bara där sidan får nå nätet.
