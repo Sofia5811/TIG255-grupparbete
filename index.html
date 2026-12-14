@@ -196,8 +196,6 @@ details[open] summary::after{transform:rotate(-135deg)}
  <div id="attr" hidden></div>
  <div class="mode" id="mode"><span id="modeTxt"></span><button id="modeX">Avbryt</button></div>
  <div class="fab" id="fab" style="top:calc(74px + env(safe-area-inset-top))">
-  <button id="fZin" aria-label="Zooma in"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button id="fZout" aria-label="Zooma ut"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="fLoc" aria-label="Visa min position"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></button>
   <button id="fLayer" aria-label="Byt kartlager" hidden><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
   <button id="fPin" aria-label="Släpp knappnål i kartans mitt"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg></button>
@@ -403,8 +401,8 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
   {id:'v-road-case',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d9dce1','line-width':['interpolate',['linear'],['zoom'],10,1,14,6,18,26]}},
   {id:'v-road',type:'line',source:'v',"source-layer":'transportation',filter:['in',['get','class'],['literal',road]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,.5,14,4,18,22]}},
   {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#ebe7e1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
-  {id:'v-poi',type:'circle',source:'v',"source-layer":'poi',minzoom:14,filter:['in',['get','class'],['literal',Object.keys(POI)]],paint:{'circle-color':['match',['get','class'],...Object.entries(POI).flat(),'#888'],'circle-radius':['interpolate',['linear'],['zoom'],14,4,18,9],'circle-stroke-color':'#fff','circle-stroke-width':2,'circle-pitch-alignment':'viewport'}},
-  {id:'v-poi-name',type:'symbol',source:'v',"source-layer":'poi',minzoom:15.5,filter:['in',['get','class'],['literal',Object.keys(POI)]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,1.1],'text-anchor':'top','text-max-width':8},paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':1.5}},
+  {id:'v-poi',type:'circle',source:'v',"source-layer":'poi',minzoom:11,filter:['in',['get','class'],['literal',Object.keys(POI)]],paint:{'circle-color':['match',['get','class'],...Object.entries(POI).flat(),'#888'],'circle-radius':['interpolate',['linear'],['zoom'],11,5,14,8,18,13],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],11,1.5,16,3],'circle-pitch-alignment':'viewport'}},
+  {id:'v-poi-name',type:'symbol',source:'v',"source-layer":'poi',minzoom:12.5,filter:['in',['get','class'],['literal',Object.keys(POI)]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12.5,11,17,14],'text-offset':[0,1.2],'text-anchor':'top','text-max-width':8},paint:{'text-color':['match',['get','class'],...Object.entries(POI).flat(),'#666'],'text-halo-color':'#ffffff','text-halo-width':2}},
   {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
  const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.id==='v-building'?'visible':'none'));
@@ -446,7 +444,6 @@ function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
  saved.forEach(p=>pins.push(addPin(p.lat,p.lon,pinHTML(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),()=>openPlace(p))));
  if(selected!=null){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
 }
-$('#fZin').onclick=()=>map.zoomIn();$('#fZout').onclick=()=>map.zoomOut();
 $('#fLoc').onclick=()=>{askCompass();if(nav){nav.follow=true;navCenter(true)}else map.flyTo({center:[pos.lon,pos.lat],zoom:16,bearing:0,pitch:45,duration:600})};
 $('#fPin').onclick=()=>dropPin(map.getCenter());
 function dropPin(ll){if(dropMk)dropMk.remove();dropMk=addPin(ll.lat,ll.lng,pinHTML('','drop'));openDrop(ll)}
