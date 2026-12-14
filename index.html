@@ -493,7 +493,7 @@ function savedRow(){const slot=k=>saved.find(p=>p.kind===k);
  const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
  return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Välj på kartan</small></button></div>`}
 function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.lon);
- return `<button class="big" data-go="near" style="margin-top:4px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-4a3 3 0 0 1 6 0v4"/></svg>${T('near_btn')}</button>
+ return `<button class="big" data-go="near" style="margin-top:4px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="6" fill="#fff"/><rect x="5" y="5" width="54" height="54" rx="3" fill="#f39200"/><path d="M32 14 50 49H14z" fill="#1f4fa3"/></svg>${T('near_btn')}</button>
  ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
  ${nn[0].d>FAR?farHTML(nn[0].d):''}
  <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
