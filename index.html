@@ -123,7 +123,7 @@ a{color:var(--blue)}
 .route{position:absolute;left:12px;right:12px;top:calc(72px + env(safe-area-inset-top));z-index:800;background:var(--blueBg);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 4px 14px #0004}
 .route.on{display:flex}.route b{font-size:18px;display:block}
 .me{width:64px;height:64px;position:relative;pointer-events:none}
-.me .cone{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-16px;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:32px solid #1a73e855;display:none}.me.hd .cone{display:block}
+.me .cone{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-20px;border-left:20px solid transparent;border-right:20px solid transparent;border-top:32px solid #1a73e866;display:none}.me.hd .cone{display:block}
 .dot{position:absolute;left:19px;top:19px;width:26px;height:26px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 8px #1a73e840,0 2px 6px #0005}
 .pin{position:relative;width:46px;height:56px}
 .pin span{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--org);border:3px solid #fff;box-shadow:0 2px 6px #0005}
@@ -432,7 +432,9 @@ function dropPin(ll){if(dropMk)dropMk.remove();dropMk=addPin(ll.lat,ll.lng,pinHT
 // Kompass: vilket håll telefonen pekar (iPhone kräver att man tillåter det med ett tryck)
 let compassOn=false;
 function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')h=(360-e.alpha)%360;
- if(h==null)return;if(userBearing==null||Math.abs(((h-userBearing+540)%360)-180)>4){userBearing=h;if(userMk){userMk.getElement().classList.add('hd');userMk.setRotation(h)}}}
+ if(h==null)return;if(userBearing==null||Math.abs(((h-userBearing+540)%360)-180)>4){userBearing=h;if(userMk){userMk.getElement().classList.add('hd');userMk.setRotation(h)}}
+ // under vägvisning vrids kartan efter hur du håller telefonen, som i Apple Kartor
+ if(nav&&nav.follow&&mapReady&&Date.now()-(nav.rt||0)>350&&Math.abs(((h-map.getBearing()+540)%360)-180)>8){nav.rt=Date.now();nav.b=h;map.rotateTo(h,{duration:300,easing:t=>t})}}
 function askCompass(){if(compassOn)return;const go=()=>{compassOn=true;window.addEventListener('deviceorientationabsolute',onOrient,true);window.addEventListener('deviceorientation',onOrient,true)};
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{});else go()}catch(e){}}
 
@@ -548,7 +550,7 @@ function routeBearing(){if(!nav||!nav.coords)return nav&&nav.i!=null?brg(pos.lat
 function brg(a1,o1,a2,o2){const r=Math.PI/180,y=Math.sin((o2-o1)*r)*Math.cos(a2*r),x=Math.cos(a1*r)*Math.sin(a2*r)-Math.sin(a1*r)*Math.cos(a2*r)*Math.cos((o2-o1)*r);return (Math.atan2(y,x)/r+360)%360}
 // Vägvisning: zoomar in på dig, vrider kartan så att vägen pekar uppåt och följer din position
 function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.peek,vis=H-top-bot;
- let b=routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
+ let b=(compassOn&&userBearing!=null)?userBearing:routeBearing();if(nav.b!=null&&Math.abs(((b-nav.b+540)%360)-180)<10)b=nav.b;nav.b=b;
  const o={center:[pos.lon,pos.lat],zoom:17.5,bearing:b,pitch:45,padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
