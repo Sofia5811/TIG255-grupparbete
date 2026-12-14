@@ -391,7 +391,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  // Kartbilder och satellit laddas bara där sidan får hämta bilder från nätet (inte i claude.ai-länken)
  // Förenklad 3D-karta (OpenFreeMap, vektordata från OpenStreetMap) och satellit. Hämtas bara där sidan får nå nätet.
  const OFM='https://tiles.openfreemap.org/planet',SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
- const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Skyddsrum: MCF'};
+ const attrTxt={karta:'Karta: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-bidragsgivare · Skyddsrum: MCF',satellit:'Satellitbild: Esri, Maxar, Earthstar Geographics · Hus: © OpenStreetMap · Skyddsrum: MCF'};
  const road=['motorway','trunk','primary','secondary','tertiary','minor','service'];
  const VL=[
   {id:'v-park',type:'fill',source:'v',"source-layer":'park',paint:{'fill-color':'#e3eedc'}},
@@ -403,7 +403,9 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
   {id:'v-building',type:'fill-extrusion',source:'v',"source-layer":'building',minzoom:14,paint:{'fill-extrusion-color':'#eceef1','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},
   {id:'v-name',type:'symbol',source:'v',"source-layer":'transportation_name',minzoom:15,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#7b8390','text-halo-color':'#ffffff','text-halo-width':1.5}}];
  let layer='karta';
- const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'?'visible':'none'));if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
+ const useLayer=n=>{VL.forEach(l=>map.getLayer(l.id)&&map.setLayoutProperty(l.id,'visibility',n==='karta'||l.id==='v-building'?'visible':'none'));
+  // satellit i 3D: husen står kvar som halvgenomskinliga block
+  if(map.getLayer('v-building'))map.setPaintProperty('v-building','fill-extrusion-opacity',n==='satellit'?.55:.85);if(map.getLayer('t-sat'))map.setLayoutProperty('t-sat','visibility',n==='satellit'?'visible':'none');layer=n;$('#attr').textContent=attrTxt[n]};
  fetch(OFM).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{online=true;whenStyle(()=>{
    map.addSource('v',{type:'vector',url:OFM});map.addSource('t-sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19});
    map.addLayer({id:'t-sat',type:'raster',source:'t-sat',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},'acc');
