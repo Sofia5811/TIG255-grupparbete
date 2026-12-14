@@ -126,6 +126,7 @@ a{color:var(--blue)}
 .me .cone{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-20px;border-left:20px solid transparent;border-right:20px solid transparent;border-top:32px solid #1a73e866;display:none}.me.hd .cone{display:block}
 .dot{position:absolute;left:19px;top:19px;width:26px;height:26px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 8px #1a73e840,0 2px 6px #0005}
 .pin{position:relative;width:46px;height:56px}
+.maplibregl-marker.pin,.maplibregl-marker.me,.maplibregl-marker.ulabel{position:absolute;top:0;left:0}
 .pin span{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--org);border:3px solid #fff;box-shadow:0 2px 6px #0005}
 .pin i{position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:20px}
 .pin.drop span{background:#d93025}.pin.sav span{background:var(--blueBg)}.pin.sel span{background:#b45309;transform:rotate(-45deg) scale(1.15)}
@@ -421,6 +422,8 @@ const pinHTML=(txt,cls)=>`<div class="pin ${cls||''}"><span></span><i>${txt}</i>
 const addPin=(lat,lon,html,cb)=>new maplibregl.Marker({element:mkEl(html,cb),anchor:'bottom',offset:[0,-6]}).setLngLat([lon,lat]).addTo(map);
 let pins=[];
 function refreshPins(){if(!mapReady)return;pins.forEach(m=>m.remove());pins=[];
+ // under vägvisning: bara målet, så att knappnålen inte byter plats medan du går
+ if(nav){const s=S(nav.i);pins.push(addPin(s.lat,s.lon,pinHTML('','sel')));return}
  saved.forEach(p=>pins.push(addPin(p.lat,p.lon,pinHTML(p.kind==='hem'?'H':p.kind==='jobb'?'J':'★','sav'),()=>openPlace(p))));
  if(selected!=null&&!nearest(pos.lat,pos.lon,3).some(n=>n.i===selected)){const s=S(selected);pins.push(addPin(s.lat,s.lon,pinHTML('',' sel')))}
  nearest(pos.lat,pos.lon,3).slice().reverse().forEach((n,k)=>{const j=2-k,s=S(n.i);pins.push(addPin(s.lat,s.lon,pinHTML(j+1,selected===n.i?'sel':''),()=>openShelter(n.i,false)))});
@@ -563,7 +566,7 @@ function navUpdate(){if(!nav)return;const s=S(nav.i);
  $('#rTxt').textContent=nx.maneuver.type==='arrive'?(d<25?'Du är framme':'Om '+fmtD(d)+' är du framme'):'Om '+fmtD(d);
  $('#rSub').textContent=(nx.maneuver.type==='arrive'?'':plain(stepTxt(nx))+' · ')+`${fmtD(left)} kvar, ca ${mins(left)} min`;
  if(a11y.see&&nav.said!==nav.cur){nav.said=nav.cur;speak(nx.maneuver.type==='arrive'?$('#rTxt').textContent:$('#rTxt').textContent+', '+plain(stepTxt(nx)))}}
-function showRoute(i,geom,steps){routeLine=true;setSrc('route',FC([{type:'Feature',properties:{dash:!steps},geometry:geom}]));nav={i,steps,cur:1,follow:true,coords:steps?geom.coordinates:null};
+function showRoute(i,geom,steps){routeLine=true;setSrc('route',FC([{type:'Feature',properties:{dash:!steps},geometry:geom}]));nav={i,steps,cur:1,follow:true,coords:steps?geom.coordinates:null};refreshPins();
  if(steps){const c=geom.coordinates;nav.si=steps.map(st=>{const l=st.maneuver.location;let bi=0,bd=1e9;c.forEach((p,k)=>{const d=dist(l[1],l[0],p[1],p[0]);if(d<bd){bd=d;bi=k}});return bi})}
  $('#route').classList.add('on');$('#fab').style.top='calc(158px + env(safe-area-inset-top))';setSnap('peek');
  navUpdate();navCenter(true);if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}
@@ -573,7 +576,7 @@ async function startRoute(i){askCompass();const s=S(i);clearRoute();
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
    showRoute(i,r.geometry,r.legs[0].steps);return}}catch(e){}}
  showRoute(i,{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]},null)}
-function clearRoute(){const had=!!nav;nav=null;routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:0,padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
+function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:0,padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
 $('#rClose').onclick=()=>{clearRoute();setSnap('half')};
 
 // ---------- frågor och svar ----------
