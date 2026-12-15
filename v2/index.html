@@ -409,10 +409,11 @@ function inHouse(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon);if(d>800)re
  if(b===undefined)return d<=25?{how:'near',d}:null;
  if(b&&bldD(s.lon,s.lat,b.sure)<=BLD_SR)return {how:'bld',d};
  if(b&&b.maybe.some(p=>bldD(s.lon,s.lat,p)<=BLD_SR))return {how:'likely',d};
- const a=myArea();if(a&&bldD(s.lon,s.lat,a)<=BLD_SR)return {how:'area',d};
+ const a=myArea();if(a&&bldD(s.lon,s.lat,a)<=BLD_SR)return {how:'area',d,in:!!b};
  return null}
-// I samma hus visas råd i stället för gångväg. På samma område visas gångvägen, med inomhusråd som val.
-const inside=h=>h&&(h.how==='bld'||h.how==='likely'||h.how==='near');
+// Är du inne i ett hus (samma hus, eller ett annat hus på samma skol-/campusområde) visas inomhusläget i stället för
+// gatuvägen. Gatuvägen finns kvar som ett val. Står du utomhus på området visas gatuvägen.
+const inside=h=>h&&(h.how==='bld'||h.how==='likely'||h.how==='near'||(h.how==='area'&&h.in));
 // närmaste skyddsrum, men de som finns i huset du står i kommer först
 function nearestMine(n){const nn=nearest(pos.lat,pos.lon,Math.max(n,10));const rank=x=>{const h=inHouse(x.i);return !h?9:h.how==='bld'?0:h.how==='likely'?1:h.how==='area'?2:9};const mine=nn.filter(x=>rank(x)<9).sort((a,b)=>rank(a)-rank(b)||a.d-b.d);return [...mine,...nn.filter(x=>!mine.includes(x))].slice(0,n)}
 const coord=(a,b)=>a.toFixed(4).replace('.',',')+'° N, '+b.toFixed(4).replace('.',',')+'° Ö';
@@ -641,7 +642,7 @@ function indoorHTML(s,h){
   <li><span><b>4. Titta på planritningen</b>Utrymningsplanen eller orienteringstavlan vid trappor och entréer visar ibland var skyddsrummet är.</span></li>
   <li><span><b>5. Visa numret</b>Skyddsrum nr ${esc(s.nr)}, fastighet ${esc(s.adr)}. Det hjälper personalen att veta vilket skyddsrum du menar.</span></li></ol>
  <p class="lbl" style="font-weight:500;margin:8px 0 0">Stora hus kan ha flera skyddsrum och flera ingångar. Kommer du inte in, välj ett annat skyddsrum längre ner.</p>
- <button class="btn full" data-act="routeout" style="margin-top:10px;background:var(--card)">${ic('walk')}${h.how==='area'||h.how==='self'?'Visa gatuvägen':'Jag är inte i huset · visa gatuvägen'}</button></div>`}
+ <button class="btn full" data-act="routeout" style="margin-top:10px;background:var(--card)">${ic('walk')}${h.how==='self'?'Visa gatuvägen':h.how==='area'?'Gå utomhus i stället · visa gatuvägen':'Jag är inte i huset · visa gatuvägen'}</button></div>`}
 function dropSheet(ll){const k=kommunAt(ll.lat,ll.lng),nn=nearest(ll.lat,ll.lng,3);
  return `<div class="row" style="margin-top:4px"><div style="flex:1"><div class="pc-title">Släppt knappnål</div><div class="pc-sub">${esc(k||'Utanför Västra Götaland')} · ${esc(coord(ll.lat,ll.lng))}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
  <div class="grid2" style="margin-top:12px"><button class="btn pri" data-act="savepin">${ic('star')}Spara plats</button><button class="btn" data-act="mepin">${ic('pin')}Jag är här</button></div>
@@ -748,8 +749,7 @@ function showIndoor(i,h){clearRoute();indoor={i,...h};selected=i;refreshPins();s
  const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon);
  $('#rTxt').textContent=h.how==='bld'?'Skyddsrummet finns i huset du är i':h.how==='likely'?'Skyddsrummet finns troligen i ditt hus':h.how==='near'?'Skyddsrummet är alldeles intill dig':h.how==='area'?'Inomhusväg på området':'Hitta skyddsrummet inomhus';
  $('#rSub').textContent=h.how==='near'?'Troligen i ditt hus eller huset bredvid. Leta efter skylten SKYDDSRUM.':h.how==='area'||h.how==='self'?`Åt ${bearing(pos.lat,pos.lon,s.lat,s.lon)}, ${fmtD(d)} fågelvägen. Fråga personal om vägen inomhus.`:'Gå inte ut. Leta efter skylten SKYDDSRUM, oftast i källaren.';
- // streckad linje = bara riktningen, ingen riktig inomhusväg
- routeLine=true;setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));
+ // ingen linje på kartan: appen vet inte vägen inomhus, bara var skyddsrummet ligger (röd nål)
  if(mapReady){if(d<30)map.easeTo({center:[pos.lon,pos.lat],zoom:18,bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:600});
   else map.fitBounds([[Math.min(pos.lon,s.lon),Math.min(pos.lat,s.lat)],[Math.max(pos.lon,s.lon),Math.max(pos.lat,s.lat)]],{padding:{top:170,left:50,right:80,bottom:$('#v-hem').clientHeight-snaps.half+30},maxZoom:18,bearing:0,pitch:camPitch(),duration:600})}
  sheetMode={t:'shelter',i};renderSheet();$('#shBody').scrollTop=0;setSnap('half');
