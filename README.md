@@ -23,4 +23,3 @@ Länken ovan till roten (ORIGINAL) är samma som version 1 tills vidare.
 | `ai-server/worker.js` | Koden för servern (samma som ligger i Cloudflare). |
 | [`ai-server/LÄSMIG.md`](ai-server/L%C3%84SMIG.md) | Steg för steg: så sätts servern upp, och vad man gör om något krånglar. |
 
-Ser du inte AI-chatten? Ladda om sidan en gång, eftersom appen sparar en kopia i telefonen för att fungera utan nät.
