@@ -378,11 +378,11 @@ function tileBuildings(lat,lon){if(!mapReady||!online||!map.getSource('v'))retur
   const c=polys[0][0][0];if(dist(lat,lon,c[1],c[0])>600)return;const id=f.id!=null?'i'+f.id:'k'+k;if(!out.has(id))out.set(id,[]);out.get(id).push(...polys)});
  return [...out.values()]}
 // huset du står i: null = du står inte i något hus, undefined = kartdata saknas
-let myB={k:null,b:undefined,t:0};
-function myBuilding(){const k=pos.lat.toFixed(5)+','+pos.lon.toFixed(5);if(myB.k===k)return myB.b;
+let myB={k:null,b:undefined};
+function myBuilding(){const k=pos.lat.toFixed(5)+','+pos.lon.toFixed(5);if(myB.k===k&&myB.b!==undefined)return myB.b;
  const bs=tileBuildings(pos.lat,pos.lon);let b;
  if(bs.length){b=null;let bd=1e9;const tol=pos.src==='gps'?Math.min(BLD_ME,Math.max(5,acc||BLD_ME)):3;bs.forEach(p=>{const d=bldD(pos.lon,pos.lat,p);if(d<bd){bd=d;b=p}});if(bd>tol)b=null}
- myB={k,b,t:Date.now()};return b}
+ myB={k,b};return b}
 // {how:'bld'} = samma hus enligt kartan, {how:'near'} = ingen kartdata men bara några meter bort
 function inHouse(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon);if(d>500)return null;const b=myBuilding();
  if(b===undefined)return d<=25?{how:'near',d}:null;
@@ -498,7 +498,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  map.on('contextmenu',e=>dropPin(e.lngLat));
  map.on('dragstart',()=>{if(nav)nav.follow=false});
  // när husen i kartan har laddats: kolla igen om du står i ett hus med skyddsrum
- map.on('idle',()=>{if(myB.b||Date.now()-myB.t<3000)return;const was=myB.b;myB.k=null;if(myBuilding()&&was!==myB.b&&(sheetMode.t==='home'||sheetMode.t==='shelter')&&!nav&&!indoor){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}});
+ map.on('idle',()=>{if(myB.b)return;myB.k=null;if(myBuilding()&&(sheetMode.t==='home'||sheetMode.t==='shelter')&&!nav&&!indoor){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}});
  // om kartbilderna inte går att hämta: visa kommunkartan igen
  let tileErr=0;map.on('error',e=>{if(e&&(e.sourceId==='v')&&++tileErr===6&&styleReady){map.setLayoutProperty('kom-fill','visibility','visible');map.setLayoutProperty('kom-line','visibility','visible')}});
  placeUser();refreshPins();renderSheet();
@@ -593,7 +593,7 @@ function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSave
  <div class="acts"><button class="btn pri" data-act="route">${ic('walk')}Visa vägen</button><button class="btn" data-act="save">${ic('star',isSaved?'fill:currentColor':'')}${isSaved?'Sparad':'Spara'}</button></div>
  ${h?indoorHTML(s,h):''}
  <a class="btn full" style="margin-top:8px" href="${gmaps}" target="_blank" rel="noopener">${ic('ext','width:20px')}Gångväg i telefonens kartapp</a>
- ${!h&&d<300?`<button class="linkbtn" data-act="inside">Är du redan i huset? Så hittar du skyddsrummet inomhus</button>`:''}
+ ${!h&&d<150?`<button class="linkbtn" data-act="inside">Är du redan i huset? Så hittar du skyddsrummet inomhus</button>`:''}
  ${routeInfo&&routeInfo.i===i?`<div class="sec">Vägbeskrivning · ${fmtD(routeInfo.d)}, ca ${mins(routeInfo.d)} min</div><ol class="steps">${routeInfo.steps.map(st=>`<li><span>${stepTxt(st)}</span>${st.distance>0?`<small>${fmtD(st.distance)}</small>`:''}</li>`).join('')}</ol><div class="lbl" style="font-weight:500;margin-top:6px">Rutt: OpenStreetMap-data via FOSSGIS gångrutter. Kontrollera alltid vägen på plats.</div>`:''}
  <div class="info"><div><b>Riktning</b>Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)}, ${fmtD(d)} fågelvägen</div><div><b>Ingång</b>Finns inte i registret. Leta efter skylten: orange fyrkant med blå triangel och texten SKYDDSRUM.</div><div><b>Fastighet</b>${esc(s.adr)}</div><div><b>Skyddsrumsnummer</b>${esc(s.nr)}</div>${s.spec?'<div><b>Typ</b>Special</div>':''}</div>
  <div class="sec">Fullt eller stängt? Gå till nästa</div><div class="list">${listRows(alt,true)}</div>
