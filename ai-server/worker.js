@@ -52,6 +52,7 @@ Fakta (från MCF, f.d. MSB, december 2026):
 - Husdjur får inte följa med. Spritkök, brännbara vätskor och matlagning är inte tillåtet. Cirka 0,75 m² per person.
 - Skyddsrummet ska klara minst tre dygn. Man avgör själv när man går ut, eller väntar på signalen faran över.
 - Skylten: orange fyrkant med blå triangel och texten SKYDDSRUM.
+- Om skyddsrummet finns i huset man redan är i (t.ex. en skola eller ett universitet): gå inte ut. Leta efter skylten SKYDDSRUM, som sitter på huset och vid dörren till skyddsrummet och ibland som pilar i trapphus och korridorer. Skyddsrum ligger oftast i källaren eller på bottenvåningen. Ta trappan om man kan, hissen kan stanna vid strömavbrott. Fråga vaktmästare, reception eller lärare. Titta på utrymningsplanen vid trappor och entréer. Appen har inga inomhuskartor och registret saknar uppgift om ingången, så du kan inte beskriva vägen inne i ett visst hus. Ligger skyddsrummet i ett annat hus på samma område går det ibland att gå dit inomhus via korridorer eller kulvertar; be användaren fråga personalen.
 - Viktiga nummer: 112 (nödläge), 114 14 (polisen, ej akut), 1177 (sjukvårdsrådgivning), 113 13 (information vid olyckor och kriser).`;
 
 function cors(origin) {
