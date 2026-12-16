@@ -204,6 +204,8 @@ details[open] summary::after{transform:rotate(-135deg)}
 .al-top h2{margin:6px 0 0;font-size:30px;line-height:1.1}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#111d;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:1100;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px}.toast.act.on{pointer-events:auto}.toast:not(.on){pointer-events:none}
+.toast button{background:#fff2;color:#8fc1ff;font-weight:700;border-radius:99px;padding:8px 14px;font-size:14px}
 .mode{position:absolute;left:12px;right:70px;top:calc(72px + env(safe-area-inset-top));z-index:800;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:none;gap:8px;align-items:center}
 .mode.on{display:flex}.mode button{margin-left:auto;color:var(--bg);text-decoration:underline;min-height:32px}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}}
@@ -340,6 +342,8 @@ const FAR=1000;                             // prototypval: över 1 km fågelvä
 const WALK=83;                              // meter per minut (5 km/h)
 let online=false,routeInfo=null,D=null,K=null,map=null,dotLayer=null,pinLayer=null,routeLine=null,userMk=null,dropMk=null,selected=null,pickMode=null,mapReady=false;
 let pos={...DEMO,src:'demo'};
+// Tidigare positioner, så att en manuellt vald plats går att ångra.
+let posHist=[];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let saved=store.get('sr.saved.v1',[]);
 let lastIds='',lastR=null,nav=null,watchId=null,firstFix=true,acc=null,accC=null;
@@ -365,7 +369,9 @@ function kommunAt(lat,lon){for(const f of K.features)for(const poly of f.geometr
 const S=i=>{const r=D.rows[i];return{i,nr:r[0],adr:r[1],kom:D.kommuner[r[2]],pl:r[3],begr:r[4],spec:r[5],lat:r[6],lon:r[7]}};
 const coord=(a,b)=>a.toFixed(4).replace('.',',')+'° N, '+b.toFixed(4).replace('.',',')+'° Ö';
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function toast(t,act){const e=$('#toast');e.textContent=t;e.classList.toggle('act',!!act);
+ if(act){const b=document.createElement('button');b.textContent=act.label;b.onclick=()=>{e.classList.remove('on');clearTimeout(e._t);act.fn()};e.append(b)}
+ e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),act?5000:2200)}
 
 // ---------- flikar ----------
 function show(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
@@ -386,6 +392,16 @@ function setPos(p,src){if(src!=='gps'&&watchId!=null){try{navigator.geolocation.
  const ids=nearest(pos.lat,pos.lon,3).map(n=>n.i).join();
  if(src!=='gps'||ids!==lastIds||!lastR||dist(lastR.lat,lastR.lon,pos.lat,pos.lon)>60){lastIds=ids;lastR={...pos};renderHome();if(sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}refreshPins()}
  if(nav){navUpdate();if(nav.follow)navCenter(false)}}
+const UNDO={sv:'Ångra',en:'Undo',de:'Rückgängig',fr:'Annuler',es:'Deshacer',it:'Annulla',pl:'Cofnij',fi:'Kumoa',ar:'تراجع',so:'Ka noqo'};
+const undoLbl=()=>UNDO[lang]||UNDO.sv;
+// Manuellt vald position: sparar den förra så att den går att ångra.
+function setManualPos(ll){posHist.push({lat:pos.lat,lon:pos.lon,src:pos.src});if(posHist.length>10)posHist.shift();
+ setPos(ll,'manual');sheetMode={t:'home'};renderSheet();toast('Din position är ändrad',{label:undoLbl(),fn:undoPos})}
+// Går tillbaka till förra positionen. Var den förra från GPS följer appen telefonen igen.
+function undoPos(){const p=posHist.pop();if(!p)return;
+ if(p.src==='gps'){posHist=[];setPos(p,'gps');tryGps(true);toast('Tillbaka till din GPS-position')}
+ else{setPos(p,p.src);toast(p.src==='manual'?'Förra positionen är tillbaka':'Positionen är återställd')}
+ if(sheetMode.t==='home')renderSheet();if(mapReady&&!nav)map.easeTo({center:[pos.lon,pos.lat],duration:600})}
 // Följer telefonens position löpande. Aktuell position går alltid före sparade platser.
 function tryGps(manual){if(!navigator.geolocation){if(manual)toast('Platstjänsten är inte tillgänglig här');return}
  if(watchId!=null)try{navigator.geolocation.clearWatch(watchId)}catch(e){}
@@ -544,7 +560,7 @@ function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.
  ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
  ${nn[0].d>FAR?farHTML(nn[0].d):''}
  <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
- <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')} ${posChip()}</div></div><button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
+ <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')} ${posChip()}</div></div>${pos.src==='manual'&&posHist.length?`<button class="btn" data-go="undopos" style="min-height:40px;padding:0 12px;background:var(--card)">${undoLbl()}</button>`:''}<button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
  <div class="sec">${T('saved_sec')}</div>${savedRow()}
  <button class="big" data-go="alarm" style="margin-top:22px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.${online?'<br>'+esc($('#attr').textContent):''}</p>`}
@@ -577,7 +593,7 @@ function searchSheet(q){const t=q.trim().toLowerCase();if(!t)return homeSheet();
  (ks.length?`<div class="sec">Kommuner</div><div class="list">${ks.map(k=>`<button class="li" data-k="${esc(k)}">${ic('pin','color:var(--blue)')}<span style="flex:1"><span class="t" style="display:block">${esc(k)}</span><span class="s">${D.rows.filter(r=>D.kommuner[r[2]]===k).length} skyddsrum</span></span></button>`).join('')}</div>`:'')+
  `<div class="sec">Skyddsrum</div>`+(hits.length?`<div class="list">${hits.map(n=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${esc(s.kom)} · nr ${esc(s.nr)} · ${s.pl} platser</span></span><span class="r">${fmtD(n.d)}</span></button>`}).join('')}</div>`:`<p class="lbl" style="font-weight:500">Inget skyddsrum matchar. Registret innehåller oftast fastighetsbeteckningar, t.ex. ”${esc(D.rows[0][1])}”, inte gatuadresser.</p>`)}
 function bindSheet(){const b=$('#shBody');
- b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>startPick('pos'),help:showHelp,alarm:startAlarm})[e.dataset.go]());
+ b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>startPick('pos'),undopos:undoPos,help:showHelp,alarm:startAlarm})[e.dataset.go]());
  b.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>openQA(e.dataset.q));
  b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>openShelter(+e.dataset.i,true));
  b.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const p=saved.find(x=>x.id===e.dataset.p);if(p)openPlace(p)});
@@ -590,8 +606,8 @@ function act(a){const m=sheetMode;
  if(a==='route')startRoute(m.i);
  if(a==='save'){const s=S(m.i);const k=saved.findIndex(p=>p.nr===s.nr);if(k>=0)saved.splice(k,1);else saved.push({id:'s'+Date.now(),kind:'skyddsrum',name:s.adr,nr:s.nr,lat:s.lat,lon:s.lon});store.set('sr.saved.v1',saved);refreshPins();renderSheet();toast(k>=0?'Borttaget från sparade':'Sparat')}
  if(a==='savepin'){const n=prompt2('Namn på platsen');savePlace('plats',m.ll,n)}
- if(a==='mepin'){setPos({lat:m.ll.lat,lon:m.ll.lng},'manual');if(dropMk){dropMk.remove();dropMk=null}sheetMode={t:'home'};renderSheet();toast('Din position är ändrad')}
- if(a==='mepl'){setPos({lat:m.p.lat,lon:m.p.lon},'manual');sheetMode={t:'home'};renderSheet();map.easeTo({center:[pos.lon,pos.lat],zoom:15});toast('Din position är ändrad')}
+ if(a==='mepin'){if(dropMk){dropMk.remove();dropMk=null}setManualPos({lat:m.ll.lat,lon:m.ll.lng})}
+ if(a==='mepl'){setManualPos({lat:m.p.lat,lon:m.p.lon});map.easeTo({center:[pos.lon,pos.lat],zoom:15})}
  if(a==='delpl'){saved=saved.filter(p=>p.id!==m.p.id);store.set('sr.saved.v1',saved);refreshPins();sheetMode={t:'home'};renderSheet();toast('Platsen är borttagen')}}
 let pinCount=1;const prompt2=()=>'Plats '+(saved.filter(p=>p.kind==='plats').length+1);
 function savePlace(kind,ll,name){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
@@ -601,7 +617,7 @@ function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.
 function openDrop(ll){sheetMode={t:'drop',ll};renderSheet();setSnap('half')}
 // välja plats på kartan
 function startPick(kind){pickMode=kind;$('#mode').classList.add('on');$('#modeTxt').textContent=kind==='pos'?'Tryck på kartan där du är':kind==='hem'?'Tryck på kartan där du bor':kind==='jobb'?'Tryck på kartan där du jobbar':'Tryck på kartan för att välja plats';setSnap('peek')}
-function finishPick(ll){const k=pickMode;pickMode=null;$('#mode').classList.remove('on');if(k==='pos'){setPos({lat:ll.lat,lon:ll.lng},'manual');sheetMode={t:'home'};renderSheet();setSnap('half');toast('Din position är ändrad')}else savePlace(k,ll,k==='plats'?prompt2():null)}
+function finishPick(ll){const k=pickMode;pickMode=null;$('#mode').classList.remove('on');if(k==='pos'){setManualPos({lat:ll.lat,lon:ll.lng});setSnap('half')}else savePlace(k,ll,k==='plats'?prompt2():null)}
 $('#modeX').onclick=()=>{pickMode=null;$('#mode').classList.remove('on');setSnap('half')};
 // vägvisning (rak linje, ingen gatudata)
 const plain=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
