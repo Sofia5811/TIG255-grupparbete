@@ -392,10 +392,9 @@ function renderHome(){
 const farHTML=d=>`<div class="warn"><b>Närmaste skyddsrum ligger ${fmtD(d)} bort.</b><br>Hinner du inte dit: gå till ett annat skyddande utrymme, till exempel en källare, en tunnel eller en tunnelbanestation.</div>`;
 function goNearest(){show('hem');routeNearest()}
 // Vägen visas alltid till närmaste skyddsrum utan tillfällig begränsning.
-// Är det allra närmaste begränsat visas det i en banderoll överst i stället.
-function routeNearest(){const all=nearest(pos.lat,pos.lon,1)[0],n=nearest(pos.lat,pos.lon,1,null,true)[0];
- openShelter(n.i,'none');startRoute(n.i);
- if(all.i!==n.i){const b=S(all.i);showBegr(`MCF:s register anger <b>Tillfällig begränsning</b> för det närmaste skyddsrummet (${esc(b.adr)}, ${fmtD(all.d)}). Vägen visas därför till närmaste skyddsrum utan begränsning.`)}}
+// Banderollen om tillfällig begränsning visas bara när man själv trycker på ett sådant skyddsrum.
+function routeNearest(){const n=nearest(pos.lat,pos.lon,1,null,true)[0];
+ openShelter(n.i,'none');startRoute(n.i)}
 const BEGR_TXT='MCF:s register anger <b>Tillfällig begränsning</b> för det här skyddsrummet. Välj gärna ett av alternativen nedan.';
 function showBegr(h){$('#begrTxt').innerHTML=h;$('#begr').classList.add('on')}
 function hideBegr(){$('#begr').classList.remove('on')}
