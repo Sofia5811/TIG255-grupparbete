@@ -449,6 +449,7 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
     {id:'route-casing',type:'line',source:'route',filter:['!=',['get','dash'],true],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],12,8,17,18]}},
     {id:'route-line',type:'line',source:'route',filter:['!=',['get','dash'],true],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#1a73e8','line-width':['interpolate',['linear'],['zoom'],12,5,17,11]}},
     {id:'route-dash',type:'line',source:'route',filter:['==',['get','dash'],true],layout:{'line-cap':'round'},paint:{'line-color':'#1a73e8','line-width':8,'line-dasharray':[0.1,2]}},
+    {id:'sr-dot',type:'circle',source:'sr',maxzoom:10,paint:{'circle-color':['case',['==',['get','b'],1],'#9aa0a8','#f39200'],'circle-radius':['interpolate',['linear'],['zoom'],6,1.8,8,2.6,10,4],'circle-stroke-color':'#1f4fa3','circle-stroke-width':['interpolate',['linear'],['zoom'],6,.4,10,1]}},
     {id:'sr',type:'symbol',source:'sr',minzoom:10,layout:{'icon-image':['case',['==',['get','b'],1],'sr-gra','sr-ico'],'icon-size':['interpolate',['linear'],['zoom'],10,.4,13,.65,16,1,19,1.25],'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-pitch-alignment':'viewport','symbol-sort-key':['get','b']}}]}});
  }catch(e){$('#map').innerHTML='<p style="padding:80px 24px;text-align:center">Kartan kunde inte visas i den här webbläsaren. Listan med närmaste skyddsrum finns på Hem.<br><small style="color:var(--mut)">'+esc(e&&e.message||e)+'</small></p>';return}
  mapReady=true;map.once('load',()=>{styleReady=true});
@@ -499,6 +500,9 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  map.on('zoomend',komLabels);
  map.on('click','sr',e=>{if(pickMode)return;const f=e.features&&e.features[0];if(f)openShelter(f.properties.i,false)});
  map.on('mouseenter','sr',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','sr',()=>map.getCanvas().style.cursor='');
+ // utzoomat (hela länet) visas skyddsrummen som prickar; tryck flyger in till skyddsrummet
+ map.on('click','sr-dot',e=>{if(pickMode)return;const f=e.features&&e.features[0];if(f)openShelter(f.properties.i,true)});
+ map.on('mouseenter','sr-dot',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','sr-dot',()=>map.getCanvas().style.cursor='');
  map.on('click',e=>{if(pickMode)finishPick(e.lngLat)});
  map.on('contextmenu',e=>dropPin(e.lngLat));
  map.on('dragstart',()=>{if(nav)nav.follow=false});
