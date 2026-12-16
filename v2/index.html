@@ -92,17 +92,22 @@ a{color:var(--blue)}
 /* cards */
 .card{background:var(--card);border-radius:16px;padding:16px;margin-top:12px}
 /* AI-chatt (tillägg i version 2) */
-#ai h2{margin:0;font-size:18px}
-#aiLog{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+#aiLog{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
 #aiLog:empty{display:none}
-.bub{padding:10px 12px;border-radius:14px;font-size:16px;line-height:1.45;max-width:92%;white-space:pre-wrap;overflow-wrap:break-word}
+.bub{padding:10px 12px;border-radius:14px;font-size:16px;line-height:1.45;max-width:88%;white-space:pre-wrap;overflow-wrap:break-word}
 .bub.aiMe{align-self:flex-end;background:var(--blueBg);color:#fff;border-bottom-right-radius:4px}
-.bub.aiBot{align-self:flex-start;background:var(--bg);color:var(--ink);border-bottom-left-radius:4px}
+.bub.aiBot{align-self:flex-start;background:var(--card);color:var(--ink);border-bottom-left-radius:4px}
 .bub.aiErr{align-self:stretch;background:none;color:var(--mut);font-size:14px;padding:2px}
-#aiForm{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-#aiQ{width:100%;box-sizing:border-box;border:1.5px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;resize:vertical;min-height:56px}
-#aiQ:focus{outline:2px solid var(--blueBg);border-color:transparent}
-#aiForm button[disabled]{opacity:.6}
+.tips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
+.tips[hidden]{display:none}
+.tips button{background:var(--card);color:var(--blue);border-radius:99px;padding:9px 14px;font-size:15px;font-weight:600;text-align:left}
+#aiForm{display:flex;align-items:flex-end;gap:8px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+#aiForm[hidden]{display:none}
+#aiQ{flex:1;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.35;padding:10px 14px;resize:none;max-height:120px;min-height:44px}
+#aiQ:focus{outline:none;border-color:var(--blueBg)}
+#aiSend{width:44px;height:44px;border-radius:50%;background:var(--blueBg);color:#fff;display:grid;place-items:center;flex:none}
+#aiSend[disabled]{opacity:.5}
+#aiNew[hidden]{display:none}
 
 .lbl{font-size:14px;color:var(--mut);font-weight:600}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:72px;border-radius:18px;background:var(--org);color:var(--orgInk);font-size:21px;font-weight:700;margin-top:14px;box-shadow:0 4px 14px #e8820c55}
@@ -112,8 +117,6 @@ a{color:var(--blue)}
 .row{display:flex;align-items:center;gap:12px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:light-dark(#fff1df,#3a2a14);color:light-dark(#8a4a00,#ffc27a)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{background:var(--card);border-radius:16px;padding:14px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
-.tile .ic{color:var(--blue)}
 .list{background:var(--card);border-radius:16px;overflow:hidden;margin-top:8px}
 .li{display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line);min-height:72px}
 .li:last-child{border-bottom:0}
@@ -238,8 +241,9 @@ details[open] summary::after{transform:rotate(-135deg)}
 
 <!-- CHATT (AI) -->
 <section class="view" id="v-chatt" aria-label="Chatt">
- <div class="top"><h1>Chatt</h1></div>
+ <div class="top"><h1>Chatt</h1><button class="btn" id="aiNew" hidden style="min-height:40px;padding:0 14px;background:var(--card)">Ny chatt</button></div>
  <div class="scrollv" id="chatBody"></div>
+ <form id="aiForm"><textarea id="aiQ" rows="1" maxlength="500" aria-label="Din fråga" placeholder="Fråga om skyddsrum eller larm"></textarea><button id="aiSend" aria-label="Skicka"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
 </section>
 
 <!-- INSTÄLLNINGAR -->
@@ -531,7 +535,7 @@ let sheetMode={t:'home'};
 function renderSheet(){const b=$('#shBody');const m=sheetMode;
  if(m.t==='home')b.innerHTML=homeSheet();else if(m.t==='shelter')b.innerHTML=shelterSheet(m.i);else if(m.t==='drop')b.innerHTML=dropSheet(m.ll);else if(m.t==='place')b.innerHTML=placeSheet(m.p);else if(m.t==='search')b.innerHTML=searchSheet(m.q);
  bindSheet()}
-function listRows(nn,from){return nn.map((n,j)=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span class="num${from?' g':''}">${j+1}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${s.pl} platser · nr ${esc(s.nr)}</span></span><span class="r">${fmtD(n.d)}<small>ca ${mins(n.d)} min</small></span></button>`}).join('')}
+function listRows(nn,from){return nn.map((n,j)=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span class="num${from?' g':''}">${j+1}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${s.pl} platser</span></span><span class="r">${fmtD(n.d)}<small>ca ${mins(n.d)} min</small></span></button>`}).join('')}
 function savedRow(){const slot=k=>saved.find(p=>p.kind===k);
  const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
  return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Välj på kartan</small></button></div>`}
@@ -540,16 +544,9 @@ function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.
  ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
  ${nn[0].d>FAR?farHTML(nn[0].d):''}
  <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
- <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')}</div><div class="lbl" style="font-weight:500">${esc(coord(pos.lat,pos.lon))} ${posChip()}</div></div><button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
+ <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')} ${posChip()}</div></div><button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
  <div class="sec">${T('saved_sec')}</div>${savedRow()}
- <div class="sec">${T('know_sec')}</div>
- <div class="grid2" style="margin-top:0">
-  <button class="tile" data-q="larm" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('t_larm')}</button>
-  <button class="tile" data-q="signal" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>${T('t_signal')}</button>
-  <button class="tile" data-q="packa" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>${T('t_packa')}</button>
-  <button class="tile" data-q="skylt" style="background:var(--bg)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M12 8l5 8H7z"/></svg>${T('t_skylt')}</button>
- </div>
- <button class="big" data-go="alarm" style="margin-top:18px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
+ <button class="big" data-go="alarm" style="margin-top:22px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.${online?'<br>'+esc($('#attr').textContent):''}</p>`}
 function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSaved=saved.some(p=>p.nr===s.nr);
  const alt=nearest(pos.lat,pos.lon,4,i).slice(0,3);
@@ -675,45 +672,50 @@ const QA=[
  ['fagelvag','Vad betyder fågelvägen?','Fågelvägen är avståndet i en rak linje, som om du kunde flyga dit. Vägen du går längs gatorna är oftast längre, så det kan ta lite längre tid än det står. Tryck på <b>Visa vägen</b> så visar appen vägen längs gatorna.',''],
  ['skylt','Hur känner jag igen ett skyddsrum?','<span class="sign" aria-hidden="true"></span>Leta efter en orange fyrkant med en blå triangel och texten SKYDDSRUM.','near'],
  ['inne','Skyddsrummet finns i huset jag är i. Hur hittar jag det?','Du behöver inte gå ut. Appen har ingen karta över husen inifrån, men så här brukar du hitta det:<ul><li><b>Leta efter skylten</b> SKYDDSRUM (orange fyrkant med blå triangel). Den sitter på huset och vid dörren till skyddsrummet, ibland med pilar i trapphus och korridorer.</li><li><b>Gå neråt.</b> Skyddsrum ligger oftast i källaren eller på bottenvåningen. Ta trappan om du kan, hissen kan stanna om strömmen går.</li><li><b>Fråga någon som jobbar där</b>, till exempel vaktmästare, reception eller lärare.</li><li><b>Titta på utrymningsplanen</b> vid trappor och entréer. Ibland är skyddsrummet utmärkt där.</li></ul>Ligger skyddsrummet i ett annat hus på samma skola eller campus går det ibland att ta sig dit inomhus genom korridorer eller kulvertar. Fråga personalen. Kommer du inte in: gå till nästa skyddsrum.','near']];
-function renderQA(){$('#qaList').innerHTML=`<div class="card" style="display:flex;gap:16px;align-items:center;margin-top:4px"><svg viewBox="0 0 40 40" width="84" height="84" style="flex:none" role="img" aria-label="Skyddsrumsskylten"><rect width="40" height="40" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg><div><b style="font-size:18px">Leta efter den här skylten</b><div style="font-size:15px;color:var(--mut)">Orange fyrkant med blå triangel och texten SKYDDSRUM.</div></div></div><p style="margin:14px 2px 4px;color:var(--mut);font-size:15px">Korta svar på enkel svenska. Vilket skyddsrum som ligger närmast visar kartan på Hem.</p>`+
+function renderQA(){$('#qaList').innerHTML=`<div class="card" style="display:flex;gap:16px;align-items:center;margin-top:4px"><svg viewBox="0 0 40 40" width="84" height="84" style="flex:none" role="img" aria-label="Skyddsrumsskylten"><rect width="40" height="40" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg><div><b style="font-size:18px">Leta efter den här skylten</b><div style="font-size:15px;color:var(--mut)">Orange fyrkant med blå triangel och texten SKYDDSRUM.</div></div></div>`+
  QA.map(([id,q,a,nx])=>`<details id="qa-${id}"><summary>${esc(q)}</summary><div class="ans">${a}${nx==='near'?'<button class="btn pri full" data-go="near" style="margin-top:12px">Visa närmaste skyddsrum</button>':nx==='packa'?'<button class="btn full" data-go="packa" style="margin-top:12px">Vad ska jag packa?</button>':''}</div></details>`).join('')+
  `<p class="foot">Svaren om skyddsrum och larm bygger på MCF:s information (december 2026). Har du andra frågor: läs mer på <a href="https://www.mcf.se" target="_blank" rel="noopener">mcf.se</a> eller <a href="https://www.krisinformation.se" target="_blank" rel="noopener">krisinformation.se</a>.</p>`;
  $$('#qaList [data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='near')goNearest();else openQA('packa')})}
 // ---------- AI-chatt (tillägg i version 2) ----------
 // Frågan och de närmaste skyddsrummen skickas till vår egen server (adressen står i ai-config.js),
 // som skickar vidare till Claude. Ingen API-nyckel finns i appen. Utan nät döljs chatten.
-let aiHist=[],aiBusy=false;
+let aiHist=[],aiBusy=false,aiGen=0;
 const aiUrl=()=>(window.SR_AI_URL||'').trim();
+const AI_TIPS=['Var ligger närmaste skyddsrum?','Skyddsrummet är låst. Vad gör jag?','Vad ska jag ta med mig?'];
 function aiContext(){const k=kommunAt(pos.lat,pos.lon),nn=nearest(pos.lat,pos.lon,8);
  const src=pos.src==='gps'?'GPS':pos.src==='manual'?'vald på kartan':'exempelposition i centrala Göteborg (ingen GPS)';
  return `Användarens position: ${src}${k?', '+k+' kommun':', utanför Västra Götaland'}.\nNärmaste skyddsrum (avstånd fågelvägen):\n`+
   nn.map((n,j)=>{const s=S(n.i);return `${j+1}. ${s.adr}, ${s.kom}. ${s.pl} platser. ${fmtD(n.d)} åt ${bearing(pos.lat,pos.lon,s.lat,s.lon)}, ca ${mins(n.d)} min gång. Nr ${s.nr}.${s.begr?' MCF anger tillfällig begränsning.':''}`}).join('\n')}
-function aiCard(){return `<div class="card" id="ai"><h2>Fråga AI-assistenten</h2>
- <div class="note" style="margin-top:4px">Prov. Svaren skrivs av AI och kan bli fel. Vid fara: ring 112.</div>
- <div id="aiOff" class="note" hidden></div>
- <div id="aiOn">
- <div id="aiLog" aria-live="polite"></div>
- <form id="aiForm"><label for="aiQ" class="lbl">Din fråga</label><textarea id="aiQ" rows="2" maxlength="500" placeholder="Skriv en fråga om skyddsrum eller larm"></textarea><button class="btn pri full" id="aiSend">Skicka</button></form>
- <div class="note">Din fråga och de 8 närmaste skyddsrummen skickas till AI-tjänsten. Din exakta position skickas inte.</div></div></div>`}
-function aiState(){const off=$('#aiOff'),on=$('#aiOn');if(!off)return;
+function aiState(){const off=$('#aiOff');if(!off)return;
  const msg=!aiUrl()?'AI-chatten är inte påslagen ännu.':!navigator.onLine?'AI-chatten behöver internet. Snabba frågor under fliken Frågor fungerar utan nät.':'';
- off.textContent=msg;off.hidden=!msg;on.hidden=!!msg}
-function aiBub(cls,t){const d=document.createElement('div');d.className='bub '+cls;d.textContent=t;$('#aiLog').appendChild(d);return d}
+ off.textContent=msg;off.hidden=!msg;$('#aiForm').hidden=!!msg;$('#aiTips').hidden=!!msg||$('#aiLog').children.length>0}
+function aiDown(smooth){const c=$('#chatBody');c.scrollTo({top:c.scrollHeight,behavior:smooth?'smooth':'auto'})}
+function aiBub(cls,t){const d=document.createElement('div');d.className='bub '+cls;d.textContent=t;$('#aiLog').appendChild(d);$('#aiTips').hidden=true;$('#aiNew').hidden=false;return d}
+function aiGrow(){const q=$('#aiQ');q.style.height='auto';if(q.value)q.style.height=Math.min(q.scrollHeight+3,120)+'px'}
 async function aiAsk(q){q=q.trim().slice(0,500);if(!q||aiBusy)return;aiState();if(!aiUrl()||!navigator.onLine)return;
- aiBusy=true;const b=$('#aiSend');b.disabled=true;b.textContent='Tänker …';aiBub("aiMe",q);$('#aiQ').value='';
- const wait=aiBub("aiBot","…");wait.scrollIntoView({block:'nearest'});
+ const gen=aiGen,b=$('#aiSend');aiBusy=true;b.disabled=true;aiBub('aiMe',q);$('#aiQ').value='';aiGrow();
+ const wait=aiBub('aiBot','…');aiDown(true);let ok=false,txt;
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),30000);
   const r=await fetch(aiUrl(),{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
    body:JSON.stringify({question:q,context:aiContext(),history:aiHist.slice(-6)})});clearTimeout(to);
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.answer){wait.className="bub aiErr";wait.textContent=j.error||'Det gick inte att få svar just nu. Titta under fliken Frågor.'}
-  else{wait.textContent=j.answer;aiHist.push({role:'user',text:q},{role:'assistant',text:j.answer});if(a11y.see)speak(j.answer)}
- }catch(e){wait.className="bub aiErr";wait.textContent='Ingen kontakt med AI-tjänsten. Titta under fliken Frågor.'}
- aiBusy=false;b.disabled=false;b.textContent='Skicka';wait.scrollIntoView({block:'nearest',behavior:'smooth'})}
-function aiInit(){$('#chatBody').innerHTML=aiCard();aiState();window.addEventListener('online',aiState);window.addEventListener('offline',aiState);
+  if(!r.ok||!j.answer)txt=j.error||'Det gick inte att få svar just nu. Titta under fliken Frågor.';else{ok=true;txt=j.answer}
+ }catch(e){txt='Ingen kontakt med AI-tjänsten. Titta under fliken Frågor.'}
+ if(gen!==aiGen)return;   // chatten har börjat om medan vi väntade
+ wait.textContent=txt;if(ok){aiHist.push({role:'user',text:q},{role:'assistant',text:txt});if(a11y.see)speak(txt)}else wait.className='bub aiErr';
+ aiBusy=false;b.disabled=false;aiDown(true)}
+// Ny chatt: tom historik. Görs med knappen, och automatiskt när appen öppnas igen efter en stund.
+function aiReset(){aiGen++;aiHist=[];aiBusy=false;$('#aiLog').innerHTML='';$('#aiQ').value='';aiGrow();$('#aiSend').disabled=false;$('#aiNew').hidden=true;aiState()}
+const AI_IDLE=5*60*1000;   // 5 minuter i bakgrunden räknas som att appen stängts
+function aiInit(){$('#chatBody').innerHTML=`<p class="note" style="margin-top:0">AI-svar kan bli fel. Vid fara: ring 112. Din fråga och de närmaste skyddsrummen skickas till AI-tjänsten, men inte din exakta position.</p><div id="aiOff" class="note" hidden></div><div id="aiLog" aria-live="polite"></div><div class="tips" id="aiTips">${AI_TIPS.map(t=>`<button type="button">${esc(t)}</button>`).join('')}</div>`;
+ $$('#aiTips button').forEach(e=>e.onclick=()=>aiAsk(e.textContent));
+ aiState();window.addEventListener('online',aiState);window.addEventListener('offline',aiState);
  $('#aiForm').onsubmit=e=>{e.preventDefault();aiAsk($('#aiQ').value)};
+ $('#aiQ').oninput=aiGrow;
  $('#aiQ').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiAsk($('#aiQ').value)}};
- }
+ $('#aiNew').onclick=()=>{aiReset();$('#aiQ').focus()};
+ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>AI_IDLE)aiReset()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)aiReset()})}
 function openQA(id){show('fragor');$$('#qaList details').forEach(d=>d.open=d.id==='qa-'+id);const e=$('#qa-'+id);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}
 
 // ---------- språk och tillgänglighet ----------
