@@ -145,6 +145,11 @@ a{color:var(--blue)}
 .steps small{margin-left:auto;color:var(--mut);white-space:nowrap}
 .route{position:absolute;left:12px;right:12px;top:calc(72px + env(safe-area-inset-top));z-index:800;background:var(--blueBg);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 4px 14px #0004}
 .route.on{display:flex}.route b{font-size:18px;display:block}
+/* banderoll uppifrån: närmaste skyddsrum har tillfällig begränsning */
+.begr{position:absolute;left:12px;right:76px;top:calc(72px + env(safe-area-inset-top));z-index:805;background:light-dark(#fff4e5,#33260f);color:var(--ink);border:1px solid light-dark(#f3c98b,#6b4a12);border-radius:16px;padding:12px 10px 12px 14px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px #0003;display:flex;gap:10px;align-items:flex-start;transform:translateY(-12px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.1),opacity .2s}
+.begr.on{transform:none;opacity:1;pointer-events:auto}.begr .x{width:30px;height:30px;background:#0000000f}
+#route.on~.begr{top:calc(148px + env(safe-area-inset-top))}
+@media(prefers-reduced-motion:reduce){.begr{transition:none}}
 .me{width:64px;height:64px;position:relative;pointer-events:none}
 .me .cone{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-20px;border-left:20px solid transparent;border-right:20px solid transparent;border-top:32px solid #1a73e866;display:none}.me.hd .cone{display:block}
 .dot{position:absolute;left:19px;top:19px;width:26px;height:26px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 8px #1a73e840,0 2px 6px #0005}
@@ -219,6 +224,7 @@ details[open] summary::after{transform:rotate(-135deg)}
  <div class="top maptop"><div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="9" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg></div><h1>Skyddsrumsappen</h1><button id="callBtn" class="callbtn" aria-label="Viktiga telefonnummer"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button></div>
  <div id="map" role="application" aria-label="Karta över skyddsrum"></div>
  <div class="route" id="route"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v5M8 10l4-3 3 3 3 1M12 7l-2 6"/></svg><div style="flex:1"><b id="rTxt"></b><span id="rSub" style="font-size:13px;opacity:.85"></span></div><button class="x" id="rClose" aria-label="Avsluta vägvisning" style="background:#ffffff26;color:#fff"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="begr" id="begr" role="status" aria-live="polite"><div id="begrTxt" style="flex:1"></div><button class="x" id="begrX" aria-label="Stäng meddelandet"><svg class="ic" viewBox="0 0 24 24" style="width:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div id="attr" hidden></div>
  <div class="mode" id="mode"><span id="modeTxt"></span><button id="modeX">Avbryt</button></div>
  <div class="fab" id="fab" style="top:calc(74px + env(safe-area-inset-top))">
@@ -360,7 +366,8 @@ const ic=(n,st='')=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${ICON[n]
 
 // ---------- geometri ----------
 function dist(a,b,c,d){const R=6371000,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*R}
-function nearest(lat,lon,n=3,skip){const out=[];for(let i=0;i<D.rows.length;i++){if(i===skip)continue;const r=D.rows[i];const d=dist(lat,lon,r[6],r[7]);if(out.length<n||d<out[out.length-1].d){out.push({i,d});out.sort((a,b)=>a.d-b.d);if(out.length>n)out.pop()}}return out}
+// open=true: hoppar över skyddsrum med tillfällig begränsning (dit visar appen aldrig vägen)
+function nearest(lat,lon,n=3,skip,open){const out=[];for(let i=0;i<D.rows.length;i++){if(i===skip||(open&&D.rows[i][4]))continue;const r=D.rows[i];const d=dist(lat,lon,r[6],r[7]);if(out.length<n||d<out[out.length-1].d){out.push({i,d});out.sort((a,b)=>a.d-b.d);if(out.length>n)out.pop()}}return out}
 const fmtD=d=>d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',',')+' km';
 const mins=d=>Math.max(1,Math.round(d/WALK));
 function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);const deg=(Math.atan2(y,x)/r+360)%360;return['norr','nordost','öster','sydost','söder','sydväst','väster','nordväst'][Math.round(deg/45)%8]}
@@ -383,7 +390,16 @@ function renderHome(){
  if(mapReady&&sheetMode.t==='home')renderSheet();
 }
 const farHTML=d=>`<div class="warn"><b>Närmaste skyddsrum ligger ${fmtD(d)} bort.</b><br>Hinner du inte dit: gå till ett annat skyddande utrymme, till exempel en källare, en tunnel eller en tunnelbanestation.</div>`;
-function goNearest(){show('hem');const n=nearest(pos.lat,pos.lon,1)[0];openShelter(n.i,'none');startRoute(n.i)}
+function goNearest(){show('hem');routeNearest()}
+// Vägen visas alltid till närmaste skyddsrum utan tillfällig begränsning.
+// Är det allra närmaste begränsat visas det i en banderoll överst i stället.
+function routeNearest(){const all=nearest(pos.lat,pos.lon,1)[0],n=nearest(pos.lat,pos.lon,1,null,true)[0];
+ openShelter(n.i,'none');startRoute(n.i);
+ if(all.i!==n.i){const b=S(all.i);showBegr(`MCF:s register anger <b>Tillfällig begränsning</b> för det närmaste skyddsrummet (${esc(b.adr)}, ${fmtD(all.d)}). Vägen visas därför till närmaste skyddsrum utan begränsning.`)}}
+const BEGR_TXT='MCF:s register anger <b>Tillfällig begränsning</b> för det här skyddsrummet. Välj gärna ett av alternativen nedan.';
+function showBegr(h){$('#begrTxt').innerHTML=h;$('#begr').classList.add('on')}
+function hideBegr(){$('#begr').classList.remove('on')}
+$('#begrX').onclick=hideBegr;
 const posChip=()=>pos.src==='gps'?`<span class="chip" style="background:light-dark(#e3f4e8,#143022);color:light-dark(#156a32,#8be0a8)">GPS${acc?' ±'+fmtD(acc):''}</span>`:pos.src==='manual'?'<span class="chip">Vald på kartan</span>':'<span class="chip">Demoposition</span>';
 
 // ---------- position ----------
@@ -551,30 +567,29 @@ let sheetMode={t:'home'};
 function renderSheet(){const b=$('#shBody');const m=sheetMode;
  if(m.t==='home')b.innerHTML=homeSheet();else if(m.t==='shelter')b.innerHTML=shelterSheet(m.i);else if(m.t==='drop')b.innerHTML=dropSheet(m.ll);else if(m.t==='place')b.innerHTML=placeSheet(m.p);else if(m.t==='search')b.innerHTML=searchSheet(m.q);
  bindSheet()}
-function listRows(nn,from){return nn.map((n,j)=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span class="num${from?' g':''}">${j+1}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${s.pl} platser</span></span><span class="r">${fmtD(n.d)}<small>ca ${mins(n.d)} min</small></span></button>`}).join('')}
+function listRows(nn,from){return nn.map((n,j)=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span class="num${from?' g':''}">${j+1}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${s.begr?'Tillfällig begränsning':s.pl+' platser'}</span></span><span class="r">${fmtD(n.d)}${s.begr?'':`<small>ca ${mins(n.d)} min</small>`}</span></button>`}).join('')}
 function savedRow(){const slot=k=>saved.find(p=>p.kind===k);
- const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
+ const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1,null,true)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
  return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Välj på kartan</small></button></div>`}
 function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.lon);
  return `<button class="big" data-go="near" style="margin-top:4px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="6" fill="#fff"/><rect x="5" y="5" width="54" height="54" rx="3" fill="#f39200"/><path d="M32 14 50 49H14z" fill="#1f4fa3"/></svg>${T('near_btn')}</button>
  ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
- ${nn[0].d>FAR?farHTML(nn[0].d):''}
+ ${(o=>o.d>FAR?farHTML(o.d):'')(nearest(pos.lat,pos.lon,1,null,true)[0])}
  <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
  <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')} ${posChip()}</div></div>${pos.src==='manual'&&posHist.length?`<button class="btn" data-go="undopos" style="min-height:40px;padding:0 12px;background:var(--card)">${undoLbl()}</button>`:''}<button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
  <div class="sec">${T('saved_sec')}</div>${savedRow()}
  <button class="big" data-go="alarm" style="margin-top:22px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.${online?'<br>'+esc($('#attr').textContent):''}</p>`}
 function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSaved=saved.some(p=>p.nr===s.nr);
- const alt=nearest(pos.lat,pos.lon,4,i).slice(0,3);
+ const alt=nearest(pos.lat,pos.lon,3,i,true);
  const gmaps=`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking`;
  return `<div class="row" style="align-items:flex-start;margin-top:4px"><div style="flex:1"><div class="pc-title">${esc(s.adr)}</div><div class="pc-sub">Skyddsrum · ${esc(s.kom)}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
- ${s.begr?'<div class="warn" style="margin-top:10px">MCF:s register anger <b>Tillfällig begränsning</b> för det här skyddsrummet. Välj gärna ett av alternativen nedan.</div>':''}
- <div class="stats"><div><span>Platser</span><b>${s.pl}</b></div><div><span>Avstånd</span><b>${fmtD(d)}</b></div><div><span>Gångtid</span><b>ca ${mins(d)} min</b></div></div>
- <div class="acts"><button class="btn pri" data-act="route">${ic('walk')}Visa vägen</button><button class="btn" data-act="save">${ic('star',isSaved?'fill:currentColor':'')}${isSaved?'Sparad':'Spara'}</button></div>
- <a class="btn full" style="margin-top:8px" href="${gmaps}" target="_blank" rel="noopener">${ic('ext','width:20px')}Gångväg i telefonens kartapp</a>
+  <div class="stats"><div><span>Platser</span><b>${s.pl}</b></div><div><span>Avstånd</span><b>${fmtD(d)}</b></div><div><span>Gångtid</span><b>ca ${mins(d)} min</b></div></div>
+ <div class="acts">${s.begr?`<button class="btn pri" data-act="routeopen">${ic('walk')}Närmaste utan begränsning</button>`:`<button class="btn pri" data-act="route">${ic('walk')}Visa vägen</button>`}<button class="btn" data-act="save">${ic('star',isSaved?'fill:currentColor':'')}${isSaved?'Sparad':'Spara'}</button></div>
+ ${s.begr?'':`<a class="btn full" style="margin-top:8px" href="${gmaps}" target="_blank" rel="noopener">${ic('ext','width:20px')}Gångväg i telefonens kartapp</a>`}
  ${routeInfo&&routeInfo.i===i?`<div class="sec">Vägbeskrivning · ${fmtD(routeInfo.d)}, ca ${mins(routeInfo.d)} min</div><ol class="steps">${routeInfo.steps.map(st=>`<li><span>${stepTxt(st)}</span>${st.distance>0?`<small>${fmtD(st.distance)}</small>`:''}</li>`).join('')}</ol><div class="lbl" style="font-weight:500;margin-top:6px">Rutt: OpenStreetMap-data via FOSSGIS gångrutter. Kontrollera alltid vägen på plats.</div>`:''}
  <div class="info"><div><b>Riktning</b>Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)}, ${fmtD(d)} fågelvägen</div><div><b>Ingång</b>Finns inte i registret. Leta efter skylten: orange fyrkant med blå triangel och texten SKYDDSRUM.</div><div><b>Fastighet</b>${esc(s.adr)}</div><div><b>Skyddsrumsnummer</b>${esc(s.nr)}</div>${s.spec?'<div><b>Typ</b>Special</div>':''}</div>
- <div class="sec">Fullt eller stängt? Gå till nästa</div><div class="list">${listRows(alt,true)}</div>
+ <div class="sec">${s.begr?'Alternativ utan begränsning':'Fullt eller stängt? Gå till nästa'}</div><div class="list">${listRows(alt,true)}</div>
  <p class="foot">Appen visar inte om skyddsrummet är öppet eller fullt. Källa: MCF:s skyddsrumsregister, dataversion <span class="dv"></span>.</p>`}
 function dropSheet(ll){const k=kommunAt(ll.lat,ll.lng),nn=nearest(ll.lat,ll.lng,3);
  return `<div class="row" style="margin-top:4px"><div style="flex:1"><div class="pc-title">Släppt knappnål</div><div class="pc-sub">${esc(k||'Utanför Västra Götaland')} · ${esc(coord(ll.lat,ll.lng))}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
@@ -602,8 +617,9 @@ function bindSheet(){const b=$('#shBody');
  b.querySelectorAll('.dv').forEach(e=>e.textContent=dv());
  b.querySelectorAll('[data-act]').forEach(e=>e.onclick=()=>act(e.dataset.act))}
 function act(a){const m=sheetMode;
- if(a==='back'){if(dropMk&&m.t==='drop'){dropMk.remove();dropMk=null}selected=null;refreshPins();clearRoute();sheetMode={t:'home'};renderSheet();setSnap('half')}
+ if(a==='back'){hideBegr();if(dropMk&&m.t==='drop'){dropMk.remove();dropMk=null}selected=null;refreshPins();clearRoute();sheetMode={t:'home'};renderSheet();setSnap('half')}
  if(a==='route')startRoute(m.i);
+ if(a==='routeopen')routeNearest();
  if(a==='save'){const s=S(m.i);const k=saved.findIndex(p=>p.nr===s.nr);if(k>=0)saved.splice(k,1);else saved.push({id:'s'+Date.now(),kind:'skyddsrum',name:s.adr,nr:s.nr,lat:s.lat,lon:s.lon});store.set('sr.saved.v1',saved);refreshPins();renderSheet();toast(k>=0?'Borttaget från sparade':'Sparat')}
  if(a==='savepin'){const n=prompt2('Namn på platsen');savePlace('plats',m.ll,n)}
  if(a==='mepin'){if(dropMk){dropMk.remove();dropMk=null}setManualPos({lat:m.ll.lat,lon:m.ll.lng})}
@@ -611,7 +627,7 @@ function act(a){const m=sheetMode;
  if(a==='delpl'){saved=saved.filter(p=>p.id!==m.p.id);store.set('sr.saved.v1',saved);refreshPins();sheetMode={t:'home'};renderSheet();toast('Platsen är borttagen')}}
 let pinCount=1;const prompt2=()=>'Plats '+(saved.filter(p=>p.kind==='plats').length+1);
 function savePlace(kind,ll,name){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
-function openShelter(i,fly){initMap();if(!mapReady)return;selected=i;clearRoute();refreshPins();sheetMode={t:'shelter',i};renderSheet();$('#shBody').scrollTop=0;
+function openShelter(i,fly){initMap();if(!mapReady)return;selected=i;clearRoute();refreshPins();sheetMode={t:'shelter',i};renderSheet();if(S(i).begr)showBegr(BEGR_TXT);else hideBegr();$('#shBody').scrollTop=0;
  calcSnaps();setSnap('half');const s=S(i);if(fly==='none')return;if(fly)map.fitBounds([[Math.min(pos.lon,s.lon),Math.min(pos.lat,s.lat)],[Math.max(pos.lon,s.lon),Math.max(pos.lat,s.lat)]],{padding:{top:90,left:40,right:80,bottom:$('#v-hem').clientHeight-snaps.half+20},maxZoom:17,bearing:0,duration:600});else map.easeTo({center:[s.lon,s.lat],padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half},duration:400})}
 function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.easeTo({center:[p.lon,p.lat],zoom:15.5,bearing:0,padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half}})}
 function openDrop(ll){sheetMode={t:'drop',ll};renderSheet();setSnap('half')}
@@ -656,7 +672,8 @@ function showRoute(i,geom,steps){routeLine=true;setSrc('route',FC([{type:'Featur
  if(steps){const c=geom.coordinates;nav.si=steps.map(st=>{const l=st.maneuver.location;let bi=0,bd=1e9;c.forEach((p,k)=>{const d=dist(l[1],l[0],p[1],p[0]);if(d<bd){bd=d;bi=k}});return bi})}
  $('#route').classList.add('on');$('#fab').style.top='calc(158px + env(safe-area-inset-top))';setSnap('peek');
  navUpdate();navCenter(true);if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}
-async function startRoute(i){askCompass();const s=S(i);clearRoute();
+async function startRoute(i){const s=S(i);if(s.begr){showBegr(BEGR_TXT);return}
+ askCompass();clearRoute();
  if(online){try{const u=`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${pos.lon},${pos.lat};${s.lon},${s.lat}?overview=full&geometries=geojson&steps=true`;
   const j=await fetch(u).then(x=>x.json());const r=j.code==='Ok'&&j.routes[0];
   if(r){routeInfo={i,steps:r.legs[0].steps,d:r.distance};
@@ -670,7 +687,7 @@ async function reroute(i){const s=S(i);nav.rr=true;nav.rrt=Date.now();$('#rTxt')
    if(a11y.see)speak('Ny väg');if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}}catch(e){}
  if(nav){nav.rr=false;navUpdate()}}
 function clearRoute(){const had=!!nav;nav=null;if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
-$('#rClose').onclick=()=>{clearRoute();setSnap('half')};
+$('#rClose').onclick=()=>{clearRoute();hideBegr();setSnap('half')};
 
 // ---------- frågor och svar ----------
 const QA=[
@@ -774,7 +791,7 @@ const HELP={hear:['Jag är döv eller hör dåligt. Skriv till mig eller peka.',
  see:['Jag ser dåligt. Kan du följa mig till skyddsrummet?','I have low vision. Can you walk me to the shelter?'],
  wheel:['Jag använder rullstol. Kan du hjälpa mig in i skyddsrummet?','I use a wheelchair. Can you help me into the shelter?'],
  none:['Jag behöver hjälp att hitta till närmaste skyddsrum.','I need help finding the nearest shelter.']};
-function showHelp(){const n=nearest(pos.lat,pos.lon,1)[0],s=S(n.i),k=s.kom;
+function showHelp(){const n=nearest(pos.lat,pos.lon,1,null,true)[0],s=S(n.i),k=s.kom;
  const ks=['hear','see','wheel'].filter(x=>a11y[x]),lines=(ks.length?ks:['none']).map(x=>HELP[x]);
  const en=lang!=='sv';
  const h=$('#help');
@@ -804,10 +821,10 @@ const waveHTML=w=>`<div class="wave">${w.map(([t,on])=>`<i style="flex:${t};${on
 // Övning: de fyra larmen kommer som notiser uppifrån, ett i taget, som om de vore riktiga
 const DRILL_MS=9000;let drill=null;
 const nfIcon=g=>`<span class="nf-ic" style="background:#fff;color:${g.id==='vma'?'#1a1a1a':g.bg}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span>`;
-function drillBody(g){if(g.id!=='flyg')return g.gor.slice(0,g.id==='vma'?3:1).join(' ');const n=nearest(pos.lat,pos.lon,1)[0],s=S(n.i);return `Närmaste skyddsrum: ${esc(s.adr)}, ${fmtD(n.d)} bort, ca ${mins(n.d)} min.`}
+function drillBody(g){if(g.id!=='flyg')return g.gor.slice(0,g.id==='vma'?3:1).join(' ');const n=nearest(pos.lat,pos.lon,1,null,true)[0],s=S(n.i);return `Närmaste skyddsrum: ${esc(s.adr)}, ${fmtD(n.d)} bort, ca ${mins(n.d)} min.`}
 function startAlarm(){stopDrill(true);drill={k:0,t:null};show('hem');$('#shBody').scrollTop=0;setSnap('peek');setTimeout(showNotif,400)}
 function stopDrill(quiet){if(!drill)return;clearTimeout(drill.t);drill=null;$('#notif').classList.remove('on','open');if(!quiet)toast('Övningen är avslutad')}
-function showNotif(){if(!drill)return;const g=SIG[drill.k],nf=$('#notif'),near=nearest(pos.lat,pos.lon,1)[0];
+function showNotif(){if(!drill)return;const g=SIG[drill.k],nf=$('#notif');
  nf.style.background=g.bg;nf.style.color=g.fg;
  nf.innerHTML=`<button class="nf-head" aria-expanded="false">${nfIcon(g)}<span style="flex:1;min-width:0"><span class="nf-app">SKYDDSRUMSAPPEN · ÖVNING</span><span class="nf-t" style="display:block">${g.namn.toUpperCase()}<small>${g.lang}</small></span><span class="nf-b" style="display:block">${drillBody(g)}</span></span></button>
  <div class="nf-more">${waveHTML(g.wave)}<div class="lbl" style="font-weight:500;margin-top:6px">Signalen: ${g.ljud}</div>
@@ -823,7 +840,7 @@ function showNotif(){if(!drill)return;const g=SIG[drill.k],nf=$('#notif'),near=n
  nf.querySelectorAll('[data-nf]').forEach(b=>b.onclick=()=>{const a=b.dataset.nf;
   if(a==='next')nextNotif();if(a==='stop')stopDrill();
   if(a==='qa'){stopDrill(true);openQA('ut')}
-  if(a==='route'){nf.classList.remove('open');clearTimeout(drill.t);show('hem');openShelter(near.i,'none');startRoute(near.i);drill.t=setTimeout(nextNotif,DRILL_MS+6000)}});
+  if(a==='route'){nf.classList.remove('open');clearTimeout(drill.t);show('hem');routeNearest();drill.t=setTimeout(nextNotif,DRILL_MS+6000)}});
  drill.t=setTimeout(nextNotif,DRILL_MS)}
 function nextNotif(){if(!drill)return;clearTimeout(drill.t);$('#notif').classList.remove('on','open');drill.k++;
  if(drill.k>=SIG.length){drill=null;toast('Övningen är klar');return}
