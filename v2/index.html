@@ -202,6 +202,8 @@ details[open] summary::after{transform:rotate(-135deg)}
 .ans{padding:0 16px 16px;font-size:16px}
 .ans ul{margin:6px 0;padding-left:20px}
 .sign{display:inline-block;width:46px;height:46px;background:#f39200;position:relative;vertical-align:middle;margin-right:8px}
+.signrow{display:flex;align-items:center;gap:12px}
+.signrow .sign{flex:none;margin-right:0}
 .sign::after{content:"";position:absolute;left:7px;top:8px;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid #1f4fa3}
 /* alarm */
 #alarm{position:absolute;inset:0;z-index:1000;background:var(--bg);display:none;flex-direction:column}
@@ -778,7 +780,7 @@ const QA=[
  ['hund','Får jag ta med mitt husdjur?','Nej, husdjur får inte följa med. Spritkök, brännbara vätskor och matlagning är inte heller tillåtet. Varje person har ungefär 0,75 m², så ta bara med det nödvändigaste.',''],
  ['ut','När får jag gå ut?','Skyddsrummet ska klara minst tre dygn. Du avgör själv när du lämnar, eller väntar på signalen ”faran över”.',''],
  ['fagelvag','Vad betyder fågelvägen?','Fågelvägen är avståndet i en rak linje, som om du kunde flyga dit. Vägen du går längs gatorna är oftast längre, så det kan ta lite längre tid än det står. Tryck på <b>Visa vägen</b> så visar appen vägen längs gatorna.',''],
- ['skylt','Hur känner jag igen ett skyddsrum?','<span class="sign" aria-hidden="true"></span>Leta efter en orange fyrkant med en blå triangel och texten SKYDDSRUM.','near'],
+ ['skylt','Hur känner jag igen ett skyddsrum?','<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Leta efter en orange fyrkant med en blå triangel och texten SKYDDSRUM.</span></div>','near'],
  ['inne','Skyddsrummet finns i huset jag är i. Hur hittar jag det?','Du behöver inte gå ut. Appen har ingen karta över husen inifrån, men så här brukar du hitta det:<ul><li><b>Leta efter skylten</b> SKYDDSRUM (orange fyrkant med blå triangel). Den sitter på huset och vid dörren till skyddsrummet, ibland med pilar i trapphus och korridorer.</li><li><b>Gå neråt.</b> Skyddsrum ligger oftast i källaren eller på bottenvåningen. Ta trappan om du kan, hissen kan stanna om strömmen går.</li><li><b>Fråga någon som jobbar där</b>, till exempel vaktmästare, reception eller lärare.</li><li><b>Titta på utrymningsplanen</b> vid trappor och entréer. Ibland är skyddsrummet utmärkt där.</li></ul>Ligger skyddsrummet i ett annat hus på samma skola eller campus går det ibland att ta sig dit inomhus genom korridorer eller kulvertar. Fråga personalen. Kommer du inte in: gå till nästa skyddsrum.','near']];
 function renderQA(){$('#qaList').innerHTML=`<div class="card" style="display:flex;gap:16px;align-items:center;margin-top:4px"><svg viewBox="0 0 40 40" width="84" height="84" style="flex:none" role="img" aria-label="Skyddsrumsskylten"><rect width="40" height="40" fill="#f39200"/><path d="M20 7.5 34 31.5H6z" fill="#1f4fa3"/></svg><div><b style="font-size:18px">Leta efter den här skylten</b><div style="font-size:15px;color:var(--mut)">Orange fyrkant med blå triangel och texten SKYDDSRUM.</div></div></div>`+
  QA.map(([id,q,a,nx])=>`<details id="qa-${id}"><summary>${esc(q)}</summary><div class="ans">${a}${nx==='near'?'<button class="btn pri full" data-go="near" style="margin-top:12px">Visa närmaste skyddsrum</button>':nx==='packa'?'<button class="btn full" data-go="packa" style="margin-top:12px">Vad ska jag packa?</button>':''}</div></details>`).join('')+
