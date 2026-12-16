@@ -170,6 +170,8 @@ a{color:var(--blue)}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;height:100%}
 .sh-body{overflow-y:auto;padding:0 16px 32px;flex:1;overscroll-behavior:contain}
 .sec{font-size:15px;font-weight:700;color:var(--mut);margin:16px 2px 6px;display:flex;justify-content:space-between;align-items:center}
+.search.addr{height:56px;margin-top:12px;border:2px solid var(--line)}.search.addr:focus-within{border-color:var(--blue)}.search.addr input{font-size:18px}
+#addrMsg{font-weight:500;margin:10px 2px 0}
 .sec button{color:var(--blue);font-size:13px;font-weight:700;min-height:32px}
 .savrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x mandatory}
 .sav{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;scroll-snap-align:start;text-align:center}
@@ -360,7 +362,7 @@ const ICON={
  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v5M8 10l4-3 3 3 3 1M12 7l-2 6"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v5M8 10l4-3 3 3 3 1M12 7l-2 6"/>',
  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'};
 const ic=(n,st='')=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${ICON[n]}</svg>`;
 
@@ -399,18 +401,18 @@ const BEGR_TXT='MCF:s register anger <b>Tillfällig begränsning</b> för det h�
 function showBegr(h){$('#begrTxt').innerHTML=h;$('#begr').classList.add('on')}
 function hideBegr(){$('#begr').classList.remove('on')}
 $('#begrX').onclick=hideBegr;
-const posChip=()=>pos.src==='gps'?`<span class="chip" style="background:light-dark(#e3f4e8,#143022);color:light-dark(#156a32,#8be0a8)">GPS${acc?' ±'+fmtD(acc):''}</span>`:pos.src==='manual'?'<span class="chip">Vald på kartan</span>':'<span class="chip">Demoposition</span>';
+const posChip=()=>pos.src==='gps'?`<span class="chip" style="background:light-dark(#e3f4e8,#143022);color:light-dark(#156a32,#8be0a8)">GPS${acc?' ±'+fmtD(acc):''}</span>`:pos.src==='manual'?`<span class="chip">${pos.addr?'Vald adress':'Vald på kartan'}</span>`:'<span class="chip">Demoposition</span>';
 
 // ---------- position ----------
 function setPos(p,src){if(src!=='gps'&&watchId!=null){try{navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null;acc=null}
- pos={lat:p.lat,lon:p.lon,src};if(!mapReady){renderHome();return}placeUser();
+ pos={lat:p.lat,lon:p.lon,src,addr:p.addr};if(!mapReady){renderHome();return}placeUser();
  const ids=nearest(pos.lat,pos.lon,3).map(n=>n.i).join();
  if(src!=='gps'||ids!==lastIds||!lastR||dist(lastR.lat,lastR.lon,pos.lat,pos.lon)>60){lastIds=ids;lastR={...pos};renderHome();if(sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}refreshPins()}
  if(nav){navUpdate();if(nav.follow)navCenter(false)}}
 const UNDO={sv:'Ångra',en:'Undo',de:'Rückgängig',fr:'Annuler',es:'Deshacer',it:'Annulla',pl:'Cofnij',fi:'Kumoa',ar:'تراجع',so:'Ka noqo'};
 const undoLbl=()=>UNDO[lang]||UNDO.sv;
 // Manuellt vald position: sparar den förra så att den går att ångra.
-function setManualPos(ll){posHist.push({lat:pos.lat,lon:pos.lon,src:pos.src});if(posHist.length>10)posHist.shift();
+function setManualPos(ll){posHist.push({lat:pos.lat,lon:pos.lon,src:pos.src,addr:pos.addr});if(posHist.length>10)posHist.shift();
  setPos(ll,'manual');sheetMode={t:'home'};renderSheet();toast('Din position är ändrad',{label:undoLbl(),fn:undoPos})}
 // Går tillbaka till förra positionen. Var den förra från GPS följer appen telefonen igen.
 function undoPos(){const p=posHist.pop();if(!p)return;
@@ -568,12 +570,12 @@ $('#shToggle').onclick=()=>setSnap(cur==='peek'?'half':cur==='half'?'full':'peek
 
 let sheetMode={t:'home'};
 function renderSheet(){const b=$('#shBody');const m=sheetMode;
- if(m.t==='home')b.innerHTML=homeSheet();else if(m.t==='shelter')b.innerHTML=shelterSheet(m.i);else if(m.t==='drop')b.innerHTML=dropSheet(m.ll);else if(m.t==='place')b.innerHTML=placeSheet(m.p);else if(m.t==='search')b.innerHTML=searchSheet(m.q);
- bindSheet()}
+ if(m.t==='home')b.innerHTML=homeSheet();else if(m.t==='shelter')b.innerHTML=shelterSheet(m.i);else if(m.t==='drop')b.innerHTML=dropSheet(m.ll);else if(m.t==='place')b.innerHTML=placeSheet(m.p);else if(m.t==='search')b.innerHTML=searchSheet(m.q);else if(m.t==='addr')b.innerHTML=addrSheet(m.kind);
+ bindSheet();if(m.t==='addr')bindAddr()}
 function listRows(nn,from){return nn.map((n,j)=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span class="num${from?' g':''}">${j+1}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${s.begr?'Tillfällig begränsning':s.pl+' platser'}</span></span><span class="r">${fmtD(n.d)}${s.begr?'':`<small>ca ${mins(n.d)} min</small>`}</span></button>`}).join('')}
 function savedRow(){const slot=k=>saved.find(p=>p.kind===k);
  const one=(p,k,lab,icn)=>p?`<button class="sav" data-p="${esc(p.id)}"><span class="c set">${ic(icn)}</span>${esc(lab)}<small>${fmtD(nearest(p.lat,p.lon,1,null,true)[0].d)} till skyddsrum</small></button>`:`<button class="sav" data-add="${k}"><span class="c">${ic(icn)}</span>${esc(lab)}<small>Lägg till</small></button>`;
- return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Välj på kartan</small></button></div>`}
+ return `<div class="savrow">${one(slot('hem'),'hem','Hem','home')}${one(slot('jobb'),'jobb','Jobb','work')}${saved.filter(p=>p.kind==='plats'||p.kind==='skyddsrum').map(p=>one(p,'',p.name,p.kind==='skyddsrum'?'star':'pin')).join('')}<button class="sav" data-add="plats"><span class="c">${ic('plus')}</span>Ny plats<small>Sök eller välj</small></button></div>`}
 function homeSheet(){const nn=nearest(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos.lon);
  return `<button class="big" data-go="near" style="margin-top:4px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="6" fill="#fff"/><rect x="5" y="5" width="54" height="54" rx="3" fill="#f39200"/><path d="M32 14 50 49H14z" fill="#1f4fa3"/></svg>${T('near_btn')}</button>
  ${a11yOn()?`<button class="btn full" data-go="help" style="margin-top:10px;border:2px solid var(--blueBg)">${ic('pin')}${T('help_btn')}</button>`:''}
@@ -599,7 +601,7 @@ function dropSheet(ll){const k=kommunAt(ll.lat,ll.lng),nn=nearest(ll.lat,ll.lng,
  <div class="grid2" style="margin-top:12px"><button class="btn pri" data-act="savepin">${ic('star')}Spara plats</button><button class="btn" data-act="mepin">${ic('pin')}Jag är här</button></div>
  <div class="sec">Närmaste skyddsrum härifrån</div><div class="list">${listRows(nn,true)}</div>${nn[0].d>FAR?farHTML(nn[0].d):''}`}
 function placeSheet(p){const nn=nearest(p.lat,p.lon,3);
- return `<div class="row" style="margin-top:4px"><div style="flex:1"><div class="pc-title">${esc(p.name)}</div><div class="pc-sub">Sparad plats · ${esc(kommunAt(p.lat,p.lon)||'')}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
+ return `<div class="row" style="margin-top:4px"><div style="flex:1"><div class="pc-title">${esc(p.name)}</div><div class="pc-sub">${p.addr?esc(p.addr):'Sparad plats · '+esc(kommunAt(p.lat,p.lon)||'')}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="mepl">${ic('pin')}Jag är här</button><button class="btn" data-act="delpl" style="color:var(--red)">Ta bort</button></div>
  <div class="sec">Närmaste skyddsrum härifrån</div><div class="list">${listRows(nn,true)}</div>
  <p class="foot">Appen utgår alltid från din aktuella position. Sparade platser är en reserv och ett sätt att förbereda sig.</p>`}
@@ -611,29 +613,65 @@ function searchSheet(q){const t=q.trim().toLowerCase();if(!t)return homeSheet();
  (ks.length?`<div class="sec">Kommuner</div><div class="list">${ks.map(k=>`<button class="li" data-k="${esc(k)}">${ic('pin','color:var(--blue)')}<span style="flex:1"><span class="t" style="display:block">${esc(k)}</span><span class="s">${D.rows.filter(r=>D.kommuner[r[2]]===k).length} skyddsrum</span></span></button>`).join('')}</div>`:'')+
  `<div class="sec">Skyddsrum</div>`+(hits.length?`<div class="list">${hits.map(n=>{const s=S(n.i);return `<button class="li" data-i="${n.i}"><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(s.adr)}</span><span class="s">${esc(s.kom)} · nr ${esc(s.nr)} · ${s.pl} platser</span></span><span class="r">${fmtD(n.d)}</span></button>`}).join('')}</div>`:`<p class="lbl" style="font-weight:500">Inget skyddsrum matchar. Registret innehåller oftast fastighetsbeteckningar, t.ex. ”${esc(D.rows[0][1])}”, inte gatuadresser.</p>`)}
 function bindSheet(){const b=$('#shBody');
- b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>startPick('pos'),undopos:undoPos,help:showHelp,alarm:startAlarm})[e.dataset.go]());
+ b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>({near:goNearest,pos:()=>openAddr('pos'),undopos:undoPos,help:showHelp,alarm:startAlarm})[e.dataset.go]());
  b.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>openQA(e.dataset.q));
  b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>openShelter(+e.dataset.i,true));
  b.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const p=saved.find(x=>x.id===e.dataset.p);if(p)openPlace(p)});
- b.querySelectorAll('[data-add]').forEach(e=>e.onclick=()=>startPick(e.dataset.add));
+ b.querySelectorAll('[data-add]').forEach(e=>e.onclick=()=>openAddr(e.dataset.add));
  b.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const f=K.features.find(f=>f.properties.namn===e.dataset.k);if(f){map.fitBounds(bboxOf(f.geometry.coordinates),{padding:40});setSnap('peek')}});
  b.querySelectorAll('.dv').forEach(e=>e.textContent=dv());
  b.querySelectorAll('[data-act]').forEach(e=>e.onclick=()=>act(e.dataset.act))}
 function act(a){const m=sheetMode;
- if(a==='back'){hideBegr();if(dropMk&&m.t==='drop'){dropMk.remove();dropMk=null}selected=null;refreshPins();clearRoute();sheetMode={t:'home'};renderSheet();setSnap('half')}
+ if(a==='back'){abortAddr();hideBegr();if(dropMk&&m.t==='drop'){dropMk.remove();dropMk=null}selected=null;refreshPins();clearRoute();sheetMode={t:'home'};renderSheet();setSnap('half')}
  if(a==='route')startRoute(m.i);
  if(a==='routeopen')routeNearest();
  if(a==='save'){const s=S(m.i);const k=saved.findIndex(p=>p.nr===s.nr);if(k>=0)saved.splice(k,1);else saved.push({id:'s'+Date.now(),kind:'skyddsrum',name:s.adr,nr:s.nr,lat:s.lat,lon:s.lon});store.set('sr.saved.v1',saved);refreshPins();renderSheet();toast(k>=0?'Borttaget från sparade':'Sparat')}
  if(a==='savepin'){const n=prompt2('Namn på platsen');savePlace('plats',m.ll,n)}
  if(a==='mepin'){if(dropMk){dropMk.remove();dropMk=null}setManualPos({lat:m.ll.lat,lon:m.ll.lng})}
  if(a==='mepl'){setManualPos({lat:m.p.lat,lon:m.p.lon});map.easeTo({center:[pos.lon,pos.lat],zoom:15})}
+ if(a==='pickmap'){abortAddr();startPick(m.kind)}
  if(a==='delpl'){saved=saved.filter(p=>p.id!==m.p.id);store.set('sr.saved.v1',saved);refreshPins();sheetMode={t:'home'};renderSheet();toast('Platsen är borttagen')}}
 let pinCount=1;const prompt2=()=>'Plats '+(saved.filter(p=>p.kind==='plats').length+1);
-function savePlace(kind,ll,name){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
+function savePlace(kind,ll,name,addr){saved=saved.filter(p=>!(kind!=='plats'&&p.kind===kind));const p={id:'p'+Date.now(),kind,name:name||(kind==='hem'?'Hem':kind==='jobb'?'Jobb':'Plats'),lat:ll.lat,lon:ll.lng};if(addr)p.addr=addr;saved.push(p);store.set('sr.saved.v1',saved);if(dropMk){dropMk.remove();dropMk=null}refreshPins();openPlace(p);toast(p.name+' är sparad')}
 function openShelter(i,fly){initMap();if(!mapReady)return;selected=i;clearRoute();refreshPins();sheetMode={t:'shelter',i};renderSheet();if(S(i).begr)showBegr(BEGR_TXT);else hideBegr();$('#shBody').scrollTop=0;
  calcSnaps();setSnap('half');const s=S(i);if(fly==='none')return;if(fly)map.fitBounds([[Math.min(pos.lon,s.lon),Math.min(pos.lat,s.lat)],[Math.max(pos.lon,s.lon),Math.max(pos.lat,s.lat)]],{padding:{top:90,left:40,right:80,bottom:$('#v-hem').clientHeight-snaps.half+20},maxZoom:17,bearing:0,duration:600});else map.easeTo({center:[s.lon,s.lat],padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half},duration:400})}
 function openPlace(p){sheetMode={t:'place',p};renderSheet();setSnap('half');map.easeTo({center:[p.lon,p.lat],zoom:15.5,bearing:0,padding:{top:0,left:0,right:0,bottom:$('#v-hem').clientHeight-snaps.half}})}
 function openDrop(ll){sheetMode={t:'drop',ll};renderSheet();setSnap('half')}
+// Söka adress: Hem, Jobb, Ny plats och Din position. Förslag medan man skriver.
+// Photon (komoot) bygger på OpenStreetMap och tillåter sökning medan man skriver, vilket Nominatim inte gör.
+// Begränsat till Västra Götaland med lite marginal, eftersom appen bara har skyddsrum där.
+const GEO='https://photon.komoot.io/api/',VGR_BOX='10.6,57.05,14.9,59.35';
+const ADDR_T={pos:['Var är du?','Sök adressen där du är just nu.'],hem:['Var bor du?','Sök din hemadress.'],jobb:['Var jobbar du?','Sök adressen till jobbet eller skolan.'],plats:['Ny plats','Sök en adress, till exempel där en släkting bor.']};
+let addrCtl=null,addrTmr=null,addrHits=[];
+function abortAddr(){clearTimeout(addrTmr);if(addrCtl){addrCtl.abort();addrCtl=null}}
+function addrSheet(kind){const t=ADDR_T[kind]||ADDR_T.plats;
+ return `<div class="row" style="margin-top:4px"><div style="flex:1"><div class="pc-title">${t[0]}</div><div class="pc-sub">${t[1]}</div></div><button class="x" data-act="back" aria-label="Stäng">${ic('x','width:18px')}</button></div>
+ <form class="search addr" id="addrForm" role="search">${ic('search','width:22px;height:22px')}<input id="addrQ" type="search" enterkeyhint="search" autocomplete="street-address" aria-label="Sök adress" placeholder="Gata och nummer, ort"></form>
+ <div id="addrMsg" class="lbl" aria-live="polite"></div><div class="list" id="addrRes"></div>
+ <button class="btn full" data-act="pickmap" style="margin-top:14px">${ic('pin')}Välj på kartan i stället</button>
+ <p class="foot">Adressökning: Photon och OpenStreetMap. Fungerar bara med nät.</p>`}
+function addrLabel(p){const st=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
+ const main=p.name&&p.name!==st?p.name:st||p.name||'';const ort=p.city||p.town||p.village||p.locality||p.district||p.county||'';
+ const sub=[main===st?'':st,[p.postcode,ort].filter(Boolean).join(' ')].filter(Boolean).join(', ');return {main:main||ort,sub,full:[main||ort,ort&&ort!==main?ort:''].filter(Boolean).join(', ')}}
+function addrMsg(t){const e=$('#addrMsg');if(e)e.textContent=t}
+function addrShow(){const e=$('#addrRes');if(!e)return;
+ e.innerHTML=addrHits.map((h,j)=>`<button class="li" data-ai="${j}">${ic('pin','color:var(--blue);flex:none')}<span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(h.main)}</span><span class="s">${esc(h.sub||kommunAt(h.lat,h.lon)||'')}</span></span>${kommunAt(h.lat,h.lon)?'':'<span class="r" style="font-size:13px;font-weight:600;color:var(--mut)">Utanför VG</span>'}</button>`).join('');
+ e.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>pickAddr(addrHits[+b.dataset.ai]))}
+async function addrSearch(q){abortAddr();const ctl=addrCtl=new AbortController();
+ const u=`${GEO}?q=${encodeURIComponent(q)}&limit=8&bbox=${VGR_BOX}&lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`;
+ addrMsg('Söker …');
+ try{const j=await fetch(u,{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});if(ctl!==addrCtl)return;
+  const seen=new Set();addrHits=(j.features||[]).filter(f=>!f.properties.countrycode||f.properties.countrycode==='SE').map(f=>{const l=addrLabel(f.properties);return {...l,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}}).filter(h=>{const k=h.main+'|'+h.sub;if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
+  addrMsg(addrHits.length?'':'Hittade ingen adress. Prova med ort, till exempel ”Storgatan 5 Alingsås”, eller välj på kartan.');addrShow()}
+ catch(e){if(ctl!==addrCtl)return;addrHits=[];addrShow();addrMsg('Adressökningen svarar inte. Kontrollera nätet eller välj på kartan.')}}
+function bindAddr(){const q=$('#addrQ');if(!q)return;addrHits=[];
+ q.oninput=()=>{clearTimeout(addrTmr);const v=q.value.trim();if(v.length<3){abortAddr();addrHits=[];addrShow();addrMsg(v?'Skriv minst tre tecken.':'');return}addrTmr=setTimeout(()=>addrSearch(v),300)};
+ $('#addrForm').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(addrHits.length)pickAddr(addrHits[0]);else if(v.length>=2)addrSearch(v)}}
+function openAddr(kind){initMap();if(!mapReady)return;abortAddr();sheetMode={t:'addr',kind};renderSheet();setSnap('full');
+ setTimeout(()=>{const q=$('#addrQ');if(q)q.focus()},350)}
+function pickAddr(h){if(!h)return;const k=sheetMode.kind;abortAddr();const q=$('#addrQ');if(q)q.blur();const ll={lat:h.lat,lng:h.lon};
+ if(k==='pos'){setManualPos({lat:h.lat,lon:h.lon,addr:h.full});setSnap('half');map.easeTo({center:[h.lon,h.lat],zoom:15,bearing:0,duration:600})}
+ else savePlace(k,ll,k==='plats'?h.main:null,h.full)}
 // välja plats på kartan
 function startPick(kind){pickMode=kind;$('#mode').classList.add('on');$('#modeTxt').textContent=kind==='pos'?'Tryck på kartan där du är':kind==='hem'?'Tryck på kartan där du bor':kind==='jobb'?'Tryck på kartan där du jobbar':'Tryck på kartan för att välja plats';setSnap('peek')}
 function finishPick(ll){const k=pickMode;pickMode=null;$('#mode').classList.remove('on');if(k==='pos'){setManualPos({lat:ll.lat,lon:ll.lng});setSnap('half')}else savePlace(k,ll,k==='plats'?prompt2():null)}
