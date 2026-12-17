@@ -733,12 +733,23 @@ function navCenter(anim){const H=$('#v-hem').clientHeight,top=170,bot=H-snaps.pe
  // vägvisning: lagom inzoomat och lätt lutat, så att man ser vägen framåt utan att hamna bland husen
  const o={center:[pos.lon,pos.lat],zoom:17,bearing:b,pitch:camPitch(),padding:{top:top+vis*0.45,bottom:bot,left:0,right:0}};
  if(anim)map.flyTo({...o,duration:1200});else map.easeTo({...o,duration:900,easing:t=>t})}
+// den blå linjen krymper medan man går: den börjar där du är på vägen och visar bara det som är kvar
+function routeTrim(){const c=nav&&nav.coords;if(!c||c.length<2)return;const ci=nav.ci||0;
+ const kx=Math.cos(pos.lat*Math.PI/180);let best=null;
+ for(let k=Math.max(0,ci-1);k<=Math.min(c.length-2,ci);k++){const a=c[k],b=c[k+1],dx=(b[0]-a[0])*kx,dy=b[1]-a[1],L=dx*dx+dy*dy;
+  let t=L?(((pos.lon-a[0])*kx*dx+(pos.lat-a[1])*dy)/L):0;t=Math.max(0,Math.min(1,t));
+  const q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],d=dist(pos.lat,pos.lon,q[1],q[0]);if(!best||d<best.d)best={d,q,k}}
+ if(!best)return;
+ // binder ihop din prick med vägen om du står en bit ifrån den
+ const rest=[best.q,...c.slice(best.k+1)];if(best.d>3)rest.unshift([pos.lon,pos.lat]);
+ setSrc('route',FC([{type:'Feature',properties:{dash:false},geometry:{type:'LineString',coordinates:rest}}]))}
 function navUpdate(){if(!nav)return;const s=S(nav.i);
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
  const st=nav.steps;
  routeCi();
  // gått fel: mer än 35 m från vägen → räkna ut en ny väg härifrån (högst var 15:e sekund)
  if(nav.off>35&&!(acc>50)&&!nav.rr&&Date.now()-(nav.rrt||0)>15000){reroute(nav.i);return}
+ routeTrim();
  while(nav.cur<st.length-1){const l=st[nav.cur].maneuver.location;if(dist(pos.lat,pos.lon,l[1],l[0])<20||(nav.si&&nav.si[nav.cur]<nav.ci))nav.cur++;else break}
  const nx=st[nav.cur],l=nx.maneuver.location,d=dist(pos.lat,pos.lon,l[1],l[0]);
  const left=d+st.slice(nav.cur).reduce((a,x)=>a+x.distance,0);
