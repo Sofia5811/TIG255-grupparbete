@@ -1,0 +1,261 @@
+0	ok. {n} min
+1	w linii prostej
+2	Najbliższy schron jest {d} stąd.
+3	Jeśli nie zdążysz tam dotrzeć: idź do innego miejsca ochronnego, na przykład do piwnicy, tunelu lub stacji metra.
+4	Rejestr MCF podaje <b>tymczasowe ograniczenie</b> dla tego schronu. Wybierz lepiej jedną z alternatyw poniżej.
+5	Wybrany adres
+6	Wybrano na mapie
+7	Pozycja demonstracyjna
+8	Twoja pozycja została zmieniona
+9	Z powrotem do pozycji GPS
+10	Poprzednia pozycja wróciła
+11	Pozycja została przywrócona
+12	Usługi lokalizacji są tu niedostępne
+13	Pozycja jest przybliżona (±{d})
+14	Udostępnianie lokalizacji jest wyłączone dla tej strony
+15	Nie udało się ustalić twojej pozycji
+16	Nie udało się wczytać mapy. Lista najbliższych schronów jest w zakładce Start.
+17	Mapy nie można wyświetlić w tej przeglądarce. Lista najbliższych schronów jest w zakładce Start.
+18	 (przystanek)
+19	Mapa
+20	Satelita
+21	Mapa nie podąża już za twoją pozycją. Dotknij strzałki, aby znów podążała.
+22	Kompas nie dostał pozwolenia. Zamknij aplikację całkowicie i otwórz ją ponownie, a telefon zapyta jeszcze raz.
+23	Prosto
+24	Idź na {dir}
+25	Kompas. Idź na {dir}.
+26	Telefon wskazuje na {dir}.
+27	Idziesz w dobrym kierunku.
+28	Dotknij tutaj
+29	Kompas
+30	Kompas. Pokazuje północ mapy.
+31	W tym urządzeniu nie znaleziono kompasu. Róża pokazuje północ mapy.
+32	Czerwony grot wskazuje północ. Obracaj się, aż niebieska strzałka wskaże prosto w górę, wtedy idziesz w dobrym kierunku.
+33	Czerwony grot wskazuje północ. Trzymaj telefon płasko przed sobą.
+34	Pokaż mniej
+35	Pokaż więcej
+36	Tymczasowe ograniczenie
+37	{n} miejsc
+38	Dom
+39	Praca
+40	{d} do schronu
+41	{d} w linii prostej do schronu
+42	Dodaj
+43	Nowe miejsce
+44	Szukaj lub wybierz
+45	Poza regionem Västra Götaland
+46	Schrony: otwarty rejestr schronów MCF, Västra Götaland, wersja danych {v}. Aplikacja nie pokazuje, czy schron jest otwarty lub pełny, ponieważ takie dane nie istnieją.
+47	Schron
+48	Zamknij
+49	Miejsca
+50	Pieszo
+51	W linii prostej
+52	Czas marszu
+53	Najbliższy bez ograniczeń
+54	Pokaż drogę
+55	Zapisano
+56	Zapisz
+57	Trasa piesza w aplikacji map w telefonie
+58	Opis trasy
+59	Trasa: dane OpenStreetMap przez trasy piesze FOSSGIS. Zawsze sprawdź drogę na miejscu.
+60	Kierunek
+61	Idź na {dir}, {d} w linii prostej
+62	Wejście
+63	Brak w rejestrze. Szukaj znaku: pomarańczowy kwadrat z niebieskim trójkątem i napisem SKYDDSRUM.
+64	Nieruchomość
+65	Numer schronu
+66	Typ
+67	Specjalny
+68	Alternatywy bez ograniczeń
+69	Pełny lub zamknięty? Idź do następnego
+70	Aplikacja nie pokazuje, czy schron jest otwarty lub pełny. Źródło: rejestr schronów MCF, wersja danych {v}.
+71	Upuszczona pinezka
+72	Zapisz jako …
+73	Anuluj
+74	Najbliższe schrony stąd
+75	Zapisane miejsce
+76	Usuń
+77	Aplikacja zawsze wychodzi od twojej aktualnej pozycji. Zapisane miejsca to rezerwa i sposób, by się przygotować.
+78	Zapisane miejsca
+79	Gminy
+80	{n} schronów
+81	nr
+82	Żaden schron nie pasuje. Rejestr zawiera głównie oznaczenia nieruchomości, np. „{ex}”, a nie adresy ulic.
+83	Usunięto z zapisanych
+84	Zapisano
+85	Miejsce zostało usunięte
+86	Zapisano: {n}
+87	Zapisz jako
+88	Co to za miejsce?
+89	Rodzaj miejsca
+90	Nazwa (opcjonalnie)
+91	Np. Szkoła dziecka 1, Babcia
+92	Masz już zapisany dom. Zostanie zastąpiony tym miejscem.
+93	Masz już zapisaną pracę. Zostanie zastąpiona tym miejscem.
+94	Szukaj adresu
+95	Ulica i numer, miejscowość
+96	Wybierz zamiast tego na mapie
+97	Wyszukiwanie adresów: Photon i OpenStreetMap. Działa tylko z internetem.
+98	Poza VG
+99	Szukam …
+100	Nie znaleziono adresu. Spróbuj z miejscowością, na przykład „Storgatan 5 Alingsås”, albo wybierz na mapie.
+101	Wyszukiwarka adresów nie odpowiada. Sprawdź połączenie lub wybierz na mapie.
+102	Wpisz co najmniej trzy znaki.
+103	Dotknij mapy tam, gdzie jesteś
+104	Dotknij mapy tam, gdzie mieszkasz
+105	Dotknij mapy tam, gdzie pracujesz
+106	Dotknij mapy, aby wybrać miejsce
+107	 na {dir}
+108	Zacznij iść
+109	 wzdłuż {n}
+110	Jesteś przy schronie
+111	Idź dalej prosto
+112	 ulicą {n}
+113	 w {n}
+114	Idź na {dir}
+115	w linii prostej, nie ulicami
+116	Jesteś na miejscu
+117	Za {d} będziesz na miejscu
+118	Za {d}
+119	Zostało {d}, ok. {n} min
+120	Poszedłeś inną drogą
+121	Obliczam nową trasę …
+122	Nowa trasa
+123	Znak schronu
+124	Szukaj tego znaku
+125	Pomarańczowy kwadrat z niebieskim trójkątem i napisem SKYDDSRUM.
+126	Pokaż najbliższy schron
+127	Co spakować?
+128	Odpowiedzi o schronach i alarmach opierają się na informacjach MCF (grudzień 2026). Jeśli masz inne pytania, czytaj więcej na {a} lub {b}.
+129	Czat AI nie jest jeszcze włączony.
+130	Czat AI potrzebuje internetu. Szybkie pytania w zakładce Pytania działają bez sieci.
+131	Nie udało się teraz uzyskać odpowiedzi. Zajrzyj do zakładki Pytania.
+132	Brak kontaktu z usługą AI. Zajrzyj do zakładki Pytania.
+133	Odpowiedzi AI mogą być błędne. W razie zagrożenia: dzwoń pod 112. Twoje pytanie i najbliższe schrony są wysyłane do usługi AI, ale nie twoja dokładna pozycja.
+134	Gmina jest ustalana na podstawie uproszczonych granic gmin, więc pojedyncze schrony przy granicy mogą trafić do niewłaściwej gminy. Dane to dane z rejestru MCF w chwili pobrania, a faktyczny stan schronów może różnić się od rejestru.
+135	Czytanie na głos jest włączone.
+136	Proszę, pomóż mi
+137	Najbliższy schron: {adr}. {d} stąd, ok. {n} min.
+138	Znak to pomarańczowy kwadrat z niebieskim trójkątem.
+139	Najbliższy schron: {adr}, {d} stąd, ok. {n} min.
+140	Ćwiczenie zostało przerwane
+141	ĆWICZENIE
+142	Sygnał:
+143	Pokaż drogę do najbliższego schronu
+144	Kiedy mogę wyjść?
+145	Następny alarm
+146	Zakończ
+147	Zakończ ćwiczenie
+148	Ćwiczenie
+149	Ćwiczenie zakończone
+150	Połączenie zostanie rozpoczęte w aplikacji Telefon.
+151	Nie udało się odczytać danych o schronach.
+152	Włączył się alarm, co mam zrobić?
+153	Idź od razu do schronu lub innego miejsca ochronnego. Nie czekaj na więcej informacji.
+154	Co oznacza sygnał, który słyszę?
+155	<b>VMA (ważny komunikat dla ludności):</b> 7 sekund dźwięku i 14 sekund przerwy przez 2 minuty. Wejdź do budynku, zamknij okna, drzwi i wentylację i słuchaj P4.<br><b>Alarm gotowości:</b> 30 sekund dźwięku i 15 sekund przerwy przez 5 minut. Słuchaj P4.<br><b>Alarm lotniczy:</b> krótkie sygnały przez 1 minutę. Natychmiast szukaj schronienia.<br><b>Odwołanie alarmu:</b> jeden długi sygnał przez 30 sekund.
+156	W pobliżu nie ma schronu.
+157	Idź do innego miejsca ochronnego, na przykład do piwnicy, tunelu lub stacji metra. Nie jesteś przypisany do żadnego konkretnego schronu, korzystasz z najbliższego.
+158	Schron jest pełny, dokąd mam iść?
+159	Poszukaj innego schronu lub innego miejsca ochronnego. Aplikacja pokazuje pobliskie alternatywy pod każdym schronem.
+160	Schron jest zamknięty, co mam zrobić?
+161	W czasie pokoju schrony mogą być zamknięte na klucz lub mieć kod do drzwi. W stanie podwyższonej gotowości właściciel budynku musi je otworzyć. Jeśli jest zamknięty: idź do następnej alternatywy.
+162	Kiedy otwierają się schrony?
+163	Schrony muszą dać się przygotować w ciągu dwóch dni od decyzji o podwyższonej gotowości.
+164	Jestem turystą, czy mogę wejść?
+165	Tak. Schron jest miejscem publicznym. Każdy może w nim szukać schronienia, bez względu na obywatelstwo.
+166	Czy w schronie jest jedzenie?
+167	Nie. Jest woda, ogrzewanie, wentylacja i toalety, ale nie ma jedzenia ani artykułów higienicznych. Weź to, czego potrzebujesz.
+168	Weź między innymi:<ul><li>latarkę i radio</li><li>wodę i jedzenie, którego nie trzeba gotować</li><li>leki, sprzęt pomocniczy i apteczkę</li><li>ciepłe ubrania i ochronniki słuchu</li><li>ważne dokumenty i klucze</li><li>telefon z ładowarką</li></ul>
+169	Czy mogę wziąć swoje zwierzę?
+170	Nie, zwierząt nie wolno zabierać. Kuchenki spirytusowe, łatwopalne płyny i gotowanie też są zabronione. Każda osoba ma około 0,75 m², więc weź tylko to, co niezbędne.
+171	Schron musi wytrzymać co najmniej trzy doby. Sam decydujesz, kiedy wyjść, albo czekasz na sygnał „odwołanie alarmu”.
+172	Jak liczona jest odległość?
+173	Odległość to droga piesza, czyli trasa, którą idziesz ulicami i chodnikami. Jest liczona na podstawie danych mapowych z OpenStreetMap. Najbliższy schron to ten z najkrótszą drogą pieszą. Bez internetu aplikacja nie może policzyć drogi pieszej. Wtedy pokazuje odległość w linii prostej, jakbyś mógł tam polecieć, i obok widnieje napis <b>w linii prostej</b>. Droga, którą idziesz, jest zwykle dłuższa. Dotknij <b>Pokaż drogę</b>, a aplikacja pokaże drogę ulicami.
+174	Jak rozpoznać schron?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Szukaj pomarańczowego kwadratu z niebieskim trójkątem i napisem SKYDDSRUM.</span></div>
+176	Schron jest w budynku, w którym jestem. Jak go znaleźć?
+177	Nie musisz wychodzić. Aplikacja nie ma planów wnętrz budynków, ale zwykle znajdziesz go tak:<ul><li><b>Szukaj znaku</b> SKYDDSRUM (pomarańczowy kwadrat z niebieskim trójkątem). Wisi na budynku i przy drzwiach schronu, czasem ze strzałkami na klatkach schodowych i korytarzach.</li><li><b>Idź w dół.</b> Schrony są najczęściej w piwnicy lub na parterze. Idź schodami, jeśli możesz; winda może stanąć, gdy zabraknie prądu.</li><li><b>Zapytaj kogoś, kto tam pracuje</b>, na przykład dozorcę, recepcję lub nauczyciela.</li><li><b>Spójrz na plan ewakuacji</b> przy schodach i wejściach. Czasem schron jest tam zaznaczony.</li></ul>Jeśli schron jest w innym budynku tej samej szkoły lub kampusu, czasem można tam dojść wewnątrz, korytarzami lub tunelami. Zapytaj personel. Jeśli nie możesz wejść: idź do następnego schronu.
+178	Szkoła
+179	Przedszkole
+180	Rodzina
+181	Czas wolny
+182	Opieka zdrowotna
+183	Inne
+184	Gdzie jesteś?
+185	Wyszukaj adres, pod którym teraz jesteś.
+186	Gdzie mieszkasz?
+187	Wyszukaj swój adres domowy.
+188	Gdzie pracujesz?
+189	Wyszukaj adres pracy lub szkoły.
+190	Wyszukaj adres, na przykład tam, gdzie mieszka ktoś z rodziny.
+191	Gdzie jest najbliższy schron?
+192	Schron jest zamknięty. Co mam zrobić?
+193	Co mam zabrać ze sobą?
+194	Jestem głuchy lub niedosłyszący. Proszę, napisz do mnie albo pokaż.
+195	Słabo widzę. Czy możesz zaprowadzić mnie do schronu?
+196	Poruszam się na wózku. Czy możesz pomóc mi wejść do schronu?
+197	Potrzebuję pomocy, aby znaleźć najbliższy schron.
+198	VMA
+199	Ważny komunikat dla ludności
+200	7 sekund dźwięku, 14 sekund przerwy. Powtarzane przez 2 minuty.
+201	Wejdź do budynku.
+202	Zamknij okna, drzwi i wentylację.
+203	Słuchaj Sveriges Radio P4.
+204	Alarm gotowości
+205	Szwecja jest w stanie najwyższej gotowości
+206	30 sekund dźwięku, 15 sekund przerwy. Powtarzane przez 5 minut.
+207	Jeśli podlegasz obowiązkowi służby wojskowej lub cywilnej: idź od razu do miejsca, które ci wskazano.
+208	Dowiedz się, gdzie jest twój najbliższy schron.
+209	Alarm lotniczy
+210	Szukaj schronienia teraz
+211	Krótkie sygnały przez 1 minutę.
+212	Idź od razu do najbliższego schronu lub innego miejsca ochronnego.
+213	Odwołanie alarmu
+214	Niebezpieczeństwo, przed którym ostrzegano, minęło
+215	Jeden długi, ciągły sygnał przez 30 sekund.
+216	Możesz opuścić schron.
+217	Słuchaj Sveriges Radio P4, aby dowiedzieć się więcej.
+218	Numer alarmowy. Gdy sytuacja jest nagła, a życie, zdrowie, mienie lub środowisko są zagrożone.
+219	Policja, gdy sprawa nie jest nagła. Na przykład aby przekazać informację lub zgłosić przestępstwo.
+220	Porady medyczne przez całą dobę.
+221	Informacje o wypadkach i kryzysach. Gdy chcesz wiedzieć więcej, ale sprawa nie jest nagła.
+222	Mapa: OpenFreeMap, © OpenMapTiles, © współtwórcy OpenStreetMap · Schrony: MCF
+223	Zdjęcie satelitarne: Esri, Maxar, Earthstar Geographics · Nazwy: © OpenStreetMap · Schrony: MCF
+224	Ważne numery telefonów
+225	Mapa schronów
+226	Zakończ nawigację
+227	Zamknij komunikat
+228	Powiększ
+229	Pomniejsz
+230	Pokaż moją pozycję
+231	Zmień warstwę mapy
+232	Upuść pinezkę na środku mapy
+233	Panel ze schronami i zapisanymi miejscami
+234	Szybkie pytania: szybkie odpowiedzi
+235	Czat
+236	Nowy czat
+237	Twoje pytanie
+238	Zapytaj o schrony lub alarmy
+239	Wyślij
+240	Ustawienia
+241	Karta pomocy
+242	Skręć w lewo
+243	Skręć ostro w lewo
+244	Skręć lekko w lewo
+245	Skręć w prawo
+246	Skręć ostro w prawo
+247	Skręć lekko w prawo
+248	Zawróć
+249	Tylko POST.
+250	Ten adres nie może korzystać z serwera.
+251	Serwer nie jest w pełni skonfigurowany (brak klucza lub KV).
+252	Nieprawidłowe żądanie.
+253	Napisz pytanie.
+254	Pytanie jest za długie (maksymalnie 500 znaków).
+255	Zadałeś dziś dużo pytań. Spróbuj jutro albo przeczytaj Pytania i odpowiedzi.
+256	Czat AI osiągnął dzisiejszy limit. Spróbuj jutro.
+257	Nie udało się teraz połączyć z usługą AI.
+258	Usługa AI nie odpowiedziała prawidłowo. Spróbuj później.
+259	Niestety nie mogę na to odpowiedzieć. Więcej na krisinformation.se.
+260	Nie dostałem odpowiedzi. Spróbuj ponownie.

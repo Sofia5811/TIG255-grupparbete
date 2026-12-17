@@ -1,0 +1,261 @@
+0	env. {n} min
+1	à vol d'oiseau
+2	L'abri le plus proche est à {d}.
+3	Si vous n'avez pas le temps d'y aller : rendez-vous dans un autre espace protecteur, par exemple une cave, un tunnel ou une station de métro.
+4	Le registre de la MCF indique une <b>restriction temporaire</b> pour cet abri. Choisissez plutôt l'une des alternatives ci-dessous.
+5	Adresse choisie
+6	Choisi sur la carte
+7	Position de démonstration
+8	Votre position a été modifiée
+9	Retour à votre position GPS
+10	La position précédente est rétablie
+11	La position a été réinitialisée
+12	Les services de localisation ne sont pas disponibles ici
+13	La position est approximative (±{d})
+14	Le partage de position est désactivé pour cette page
+15	Impossible de trouver votre position
+16	La carte n'a pas pu être chargée. La liste des abris les plus proches se trouve sur Accueil.
+17	La carte ne peut pas s'afficher dans ce navigateur. La liste des abris les plus proches se trouve sur Accueil.
+18	 (arrêt)
+19	Carte
+20	Satellite
+21	La carte ne suit plus votre position. Touchez la flèche pour la suivre à nouveau.
+22	La boussole n'a pas reçu l'autorisation. Fermez complètement l'application puis rouvrez-la, et le téléphone redemandera.
+23	Tout droit
+24	Allez vers {dir}
+25	Boussole. Allez vers {dir}.
+26	Le téléphone pointe vers {dir}.
+27	Vous allez dans la bonne direction.
+28	Touchez ici
+29	Boussole
+30	Boussole. Indique le nord de la carte.
+31	Aucune boussole trouvée dans cet appareil. La rose indique le nord de la carte.
+32	La pointe rouge indique le nord. Tournez-vous jusqu'à ce que la flèche bleue pointe vers le haut : vous allez alors dans la bonne direction.
+33	La pointe rouge indique le nord. Tenez le téléphone à plat devant vous.
+34	Afficher moins
+35	Afficher plus
+36	Restriction temporaire
+37	{n} places
+38	Domicile
+39	Travail
+40	{d} jusqu'à un abri
+41	{d} à vol d'oiseau jusqu'à un abri
+42	Ajouter
+43	Nouveau lieu
+44	Rechercher ou choisir
+45	Hors du Västra Götaland
+46	Abris : registre ouvert des abris de la MCF, Västra Götaland, version des données {v}. L'application n'indique pas si un abri est ouvert ou plein, car ces informations n'existent pas.
+47	Abri
+48	Fermer
+49	Places
+50	Trajet à pied
+51	À vol d'oiseau
+52	Temps de marche
+53	Le plus proche sans restriction
+54	Afficher le chemin
+55	Enregistré
+56	Enregistrer
+57	Itinéraire à pied dans l'app de cartes du téléphone
+58	Itinéraire
+59	Itinéraire : données OpenStreetMap via les itinéraires piétons FOSSGIS. Vérifiez toujours le chemin sur place.
+60	Direction
+61	Allez vers {dir}, {d} à vol d'oiseau
+62	Entrée
+63	Absente du registre. Cherchez le panneau : un carré orange avec un triangle bleu et le texte SKYDDSRUM.
+64	Propriété
+65	Numéro de l'abri
+66	Type
+67	Spécial
+68	Alternatives sans restriction
+69	Plein ou fermé ? Allez au suivant
+70	L'application n'indique pas si l'abri est ouvert ou plein. Source : registre des abris de la MCF, version des données {v}.
+71	Épingle déposée
+72	Enregistrer comme …
+73	Annuler
+74	Abris les plus proches d'ici
+75	Lieu enregistré
+76	Supprimer
+77	L'application part toujours de votre position actuelle. Les lieux enregistrés sont une solution de secours et un moyen de se préparer.
+78	Lieux enregistrés
+79	Communes
+80	{n} abris
+81	n°
+82	Aucun abri ne correspond. Le registre contient surtout des désignations cadastrales, p. ex. « {ex} », et non des adresses.
+83	Retiré des enregistrements
+84	Enregistré
+85	Le lieu a été supprimé
+86	{n} est enregistré
+87	Enregistrer comme
+88	Quel est ce lieu ?
+89	Type de lieu
+90	Nom (facultatif)
+91	P. ex. École enfant 1, Mamie
+92	Vous avez déjà un domicile enregistré. Il sera remplacé par ce lieu.
+93	Vous avez déjà un travail enregistré. Il sera remplacé par ce lieu.
+94	Rechercher une adresse
+95	Rue et numéro, ville
+96	Choisir plutôt sur la carte
+97	Recherche d'adresse : Photon et OpenStreetMap. Fonctionne uniquement en ligne.
+98	Hors VG
+99	Recherche …
+100	Aucune adresse trouvée. Essayez avec la ville, par exemple « Storgatan 5 Alingsås », ou choisissez sur la carte.
+101	La recherche d'adresse ne répond pas. Vérifiez la connexion ou choisissez sur la carte.
+102	Saisissez au moins trois caractères.
+103	Touchez la carte à l'endroit où vous êtes
+104	Touchez la carte à l'endroit où vous habitez
+105	Touchez la carte à l'endroit où vous travaillez
+106	Touchez la carte pour choisir un lieu
+107	 vers {dir}
+108	Commencez à marcher
+109	 le long de {n}
+110	Vous êtes arrivé à l'abri
+111	Continuez tout droit
+112	 sur {n}
+113	 dans {n}
+114	Allez vers {dir}
+115	à vol d'oiseau, pas par les rues
+116	Vous êtes arrivé
+117	Dans {d}, vous serez arrivé
+118	Dans {d}
+119	Encore {d}, env. {n} min
+120	Vous avez pris un autre chemin
+121	Calcul d'un nouvel itinéraire …
+122	Nouvel itinéraire
+123	Le panneau des abris
+124	Cherchez ce panneau
+125	Un carré orange avec un triangle bleu et le texte SKYDDSRUM.
+126	Afficher l'abri le plus proche
+127	Que dois-je emporter ?
+128	Les réponses sur les abris et les alarmes s'appuient sur les informations de la MCF (décembre 2026). Pour d'autres questions, lisez la suite sur {a} ou {b}.
+129	Le chat IA n'est pas encore activé.
+130	Le chat IA a besoin d'internet. Les questions rapides de l'onglet Questions fonctionnent hors ligne.
+131	Impossible d'obtenir une réponse pour le moment. Regardez dans l'onglet Questions.
+132	Pas de contact avec le service IA. Regardez dans l'onglet Questions.
+133	Les réponses de l'IA peuvent être fausses. En cas de danger : appelez le 112. Votre question et les abris les plus proches sont envoyés au service IA, mais pas votre position exacte.
+134	La commune est déterminée à partir de limites communales simplifiées, si bien que quelques abris proches d'une limite peuvent être classés dans la mauvaise commune. Les informations sont les données du registre de la MCF au moment du téléchargement, et l'état réel des abris peut différer du registre.
+135	La lecture à voix haute est activée.
+136	Aidez-moi, s'il vous plaît
+137	Abri le plus proche : {adr}. À {d} d'ici, env. {n} min.
+138	Le panneau est un carré orange avec un triangle bleu.
+139	Abri le plus proche : {adr}, à {d}, env. {n} min.
+140	L'exercice est terminé
+141	EXERCICE
+142	Le signal :
+143	Afficher le chemin vers l'abri le plus proche
+144	Quand puis-je sortir ?
+145	Alarme suivante
+146	Terminer
+147	Terminer l'exercice
+148	Exercice
+149	L'exercice est fini
+150	L'appel se lance dans l'application Téléphone.
+151	Impossible de lire les données des abris.
+152	Une alarme retentit, que dois-je faire ?
+153	Rendez-vous directement dans un abri ou un autre espace protecteur. N'attendez pas plus d'informations.
+154	Que signifie le signal que j'entends ?
+155	<b>VMA (message important au public) :</b> 7 secondes de son et 14 secondes de pause pendant 2 minutes. Rentrez à l'intérieur, fermez fenêtres, portes et ventilation et écoutez P4.<br><b>Alarme de mise en alerte :</b> 30 secondes de son et 15 secondes de pause pendant 5 minutes. Écoutez P4.<br><b>Alerte aérienne :</b> signaux courts pendant 1 minute. Mettez-vous à l'abri immédiatement.<br><b>Fin d'alerte :</b> un long signal de 30 secondes.
+156	Il n'y a pas d'abri près de moi.
+157	Allez dans un autre espace protecteur, par exemple une cave, un tunnel ou une station de métro. Vous n'êtes rattaché à aucun abri en particulier : utilisez le plus proche.
+158	L'abri est plein, où dois-je aller ?
+159	Cherchez un autre abri ou un autre espace protecteur. L'application montre des alternatives à proximité sous chaque abri.
+160	L'abri est fermé à clé, que faire ?
+161	En temps de paix, les abris peuvent être fermés à clé ou avoir un code. En cas d'alerte renforcée, le propriétaire doit les ouvrir. S'il est fermé : allez à l'alternative suivante.
+162	Quand les abris ouvrent-ils ?
+163	Les abris doivent pouvoir être prêts dans les deux jours suivant une décision d'alerte renforcée.
+164	Je suis touriste, ai-je le droit d'entrer ?
+165	Oui. L'abri est un lieu public. Tout le monde peut s'y abriter, quelle que soit sa nationalité.
+166	Y a-t-il de la nourriture dans l'abri ?
+167	Non. Il y a de l'eau, du chauffage, de la ventilation et des toilettes, mais pas de nourriture ni de produits d'hygiène. Apportez ce dont vous avez besoin.
+168	Emportez notamment :<ul><li>une lampe de poche et une radio</li><li>de l'eau et de la nourriture qui ne demande pas de cuisson</li><li>médicaments, aides techniques et trousse de premiers secours</li><li>vêtements chauds et protections auditives</li><li>documents importants et clés</li><li>un téléphone avec son chargeur</li></ul>
+169	Puis-je emmener mon animal ?
+170	Non, les animaux ne sont pas admis. Les réchauds, les liquides inflammables et la cuisine sont également interdits. Chaque personne dispose d'environ 0,75 m² : n'emportez que l'essentiel.
+171	L'abri doit tenir au moins trois jours. Vous décidez vous-même quand partir, ou vous attendez le signal de « fin d'alerte ».
+172	Comment la distance est-elle calculée ?
+173	La distance est le trajet à pied, c'est-à-dire le chemin que vous parcourez le long des rues et des chemins piétons. Il est calculé avec les données cartographiques d'OpenStreetMap. L'abri le plus proche est celui qui a le trajet à pied le plus court. Sans internet, l'application ne peut pas calculer le trajet à pied. La distance à vol d'oiseau est alors affichée, une ligne droite comme si vous pouviez voler, avec la mention <b>à vol d'oiseau</b>. Le chemin réel est généralement plus long. Touchez <b>Afficher le chemin</b> et l'application montre le chemin par les rues.
+174	Comment reconnaître un abri ?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Cherchez un carré orange avec un triangle bleu et le texte SKYDDSRUM.</span></div>
+176	L'abri se trouve dans le bâtiment où je suis. Comment le trouver ?
+177	Vous n'avez pas besoin de sortir. L'application n'a pas de plan intérieur des bâtiments, mais voici comment le trouver en général :<ul><li><b>Cherchez le panneau</b> SKYDDSRUM (carré orange avec triangle bleu). Il est placé sur le bâtiment et à la porte de l'abri, parfois avec des flèches dans les escaliers et les couloirs.</li><li><b>Descendez.</b> Les abris sont le plus souvent au sous-sol ou au rez-de-chaussée. Prenez l'escalier si vous le pouvez : l'ascenseur peut s'arrêter en cas de coupure de courant.</li><li><b>Demandez à quelqu'un qui travaille sur place</b>, par exemple le gardien, l'accueil ou un enseignant.</li><li><b>Regardez le plan d'évacuation</b> près des escaliers et des entrées. L'abri y est parfois indiqué.</li></ul>Si l'abri se trouve dans un autre bâtiment de la même école ou du même campus, on peut parfois s'y rendre par l'intérieur, par des couloirs ou des galeries. Demandez au personnel. Si vous ne pouvez pas entrer : allez à l'abri suivant.
+178	École
+179	Crèche
+180	Famille
+181	Loisirs
+182	Soins
+183	Autre
+184	Où êtes-vous ?
+185	Recherchez l'adresse où vous êtes en ce moment.
+186	Où habitez-vous ?
+187	Recherchez votre adresse.
+188	Où travaillez-vous ?
+189	Recherchez l'adresse de votre travail ou de votre école.
+190	Recherchez une adresse, par exemple celle d'un proche.
+191	Où est l'abri le plus proche ?
+192	L'abri est fermé à clé. Que faire ?
+193	Que dois-je emporter avec moi ?
+194	Je suis sourd ou malentendant. Écrivez-moi ou montrez du doigt, s'il vous plaît.
+195	Je vois mal. Pouvez-vous m'accompagner jusqu'à l'abri ?
+196	J'utilise un fauteuil roulant. Pouvez-vous m'aider à entrer dans l'abri ?
+197	J'ai besoin d'aide pour trouver l'abri le plus proche.
+198	VMA
+199	Message important au public
+200	7 secondes de son, 14 secondes de pause. Répété pendant 2 minutes.
+201	Rentrez à l'intérieur.
+202	Fermez fenêtres, portes et ventilation.
+203	Écoutez Sveriges Radio P4.
+204	Alarme de mise en alerte
+205	La Suède est en état d'alerte maximale
+206	30 secondes de son, 15 secondes de pause. Répété pendant 5 minutes.
+207	Si vous êtes soumis au service militaire ou civil : rendez-vous directement à l'endroit qui vous a été indiqué.
+208	Renseignez-vous sur l'emplacement de votre abri le plus proche.
+209	Alerte aérienne
+210	Mettez-vous à l'abri maintenant
+211	Signaux courts pendant 1 minute.
+212	Rendez-vous directement à l'abri le plus proche ou dans un autre espace protecteur.
+213	Fin d'alerte
+214	Le danger qui a déclenché l'alarme est passé
+215	Un long signal continu de 30 secondes.
+216	Vous pouvez quitter l'abri.
+217	Écoutez Sveriges Radio P4 pour plus d'informations.
+218	Numéro d'urgence. Quand c'est urgent et que la vie, la santé, des biens ou l'environnement sont en danger.
+219	La police, quand ce n'est pas urgent. Par exemple pour donner une information ou porter plainte.
+220	Conseils médicaux 24 h/24.
+221	Informations en cas d'accidents et de crises. Quand vous voulez en savoir plus mais que ce n'est pas urgent.
+222	Carte : OpenFreeMap, © OpenMapTiles, © contributeurs d'OpenStreetMap · Abris : MCF
+223	Image satellite : Esri, Maxar, Earthstar Geographics · Noms : © OpenStreetMap · Abris : MCF
+224	Numéros de téléphone importants
+225	Carte des abris
+226	Arrêter le guidage
+227	Fermer le message
+228	Zoom avant
+229	Zoom arrière
+230	Afficher ma position
+231	Changer de fond de carte
+232	Déposer une épingle au centre de la carte
+233	Panneau avec les abris et les lieux enregistrés
+234	Questions rapides : réponses rapides
+235	Chat
+236	Nouveau chat
+237	Votre question
+238	Posez une question sur les abris ou les alarmes
+239	Envoyer
+240	Réglages
+241	Carte d'aide
+242	Tournez à gauche
+243	Tournez franchement à gauche
+244	Tournez légèrement à gauche
+245	Tournez à droite
+246	Tournez franchement à droite
+247	Tournez légèrement à droite
+248	Faites demi-tour
+249	POST uniquement.
+250	Cette adresse n'est pas autorisée à utiliser le serveur.
+251	Le serveur n'est pas entièrement configuré (clé ou KV manquant).
+252	Requête invalide.
+253	Écrivez une question.
+254	La question est trop longue (500 caractères maximum).
+255	Vous avez posé beaucoup de questions aujourd'hui. Réessayez demain ou lisez Questions et réponses.
+256	Le chat IA a atteint la limite du jour. Réessayez demain.
+257	Impossible de joindre le service IA pour le moment.
+258	Le service IA n'a pas répondu comme prévu. Réessayez plus tard.
+259	Je ne peux malheureusement pas répondre à cela. Plus d'informations sur krisinformation.se.
+260	Je n'ai pas reçu de réponse. Réessayez.

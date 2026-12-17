@@ -1,0 +1,261 @@
+0	aprox. {n} min
+1	en línea recta
+2	El refugio más cercano está a {d}.
+3	Si no te da tiempo a llegar: ve a otro espacio protegido, por ejemplo un sótano, un túnel o una estación de metro.
+4	El registro de la MCF indica una <b>restricción temporal</b> para este refugio. Elige mejor una de las alternativas de abajo.
+5	Dirección elegida
+6	Elegido en el mapa
+7	Posición de demostración
+8	Tu posición ha cambiado
+9	De vuelta a tu posición GPS
+10	Ha vuelto la posición anterior
+11	La posición se ha restablecido
+12	Los servicios de ubicación no están disponibles aquí
+13	La posición es aproximada (±{d})
+14	Compartir la ubicación está desactivado para esta página
+15	No se pudo encontrar tu posición
+16	No se pudo cargar el mapa. La lista de refugios más cercanos está en Inicio.
+17	El mapa no se puede mostrar en este navegador. La lista de refugios más cercanos está en Inicio.
+18	 (parada)
+19	Mapa
+20	Satélite
+21	El mapa ya no sigue tu posición. Toca la flecha para seguirla de nuevo.
+22	La brújula no recibió permiso. Cierra la app por completo y vuelve a abrirla, y el teléfono volverá a preguntar.
+23	Todo recto
+24	Ve hacia {dir}
+25	Brújula. Ve hacia {dir}.
+26	El teléfono apunta hacia {dir}.
+27	Vas en la dirección correcta.
+28	Toca aquí
+29	Brújula
+30	Brújula. Muestra el norte del mapa.
+31	No se encontró ninguna brújula en este dispositivo. La rosa muestra el norte del mapa.
+32	La punta roja señala el norte. Gira hasta que la flecha azul apunte hacia arriba: entonces vas en la dirección correcta.
+33	La punta roja señala el norte. Sujeta el teléfono en horizontal delante de ti.
+34	Mostrar menos
+35	Mostrar más
+36	Restricción temporal
+37	{n} plazas
+38	Casa
+39	Trabajo
+40	{d} hasta un refugio
+41	{d} en línea recta hasta un refugio
+42	Añadir
+43	Nuevo lugar
+44	Busca o elige
+45	Fuera de Västra Götaland
+46	Refugios: registro abierto de refugios de la MCF, Västra Götaland, versión de datos {v}. La app no muestra si un refugio está abierto o lleno, porque esa información no existe.
+47	Refugio
+48	Cerrar
+49	Plazas
+50	A pie
+51	En línea recta
+52	Tiempo a pie
+53	El más cercano sin restricción
+54	Mostrar el camino
+55	Guardado
+56	Guardar
+57	Ruta a pie en la app de mapas del teléfono
+58	Indicaciones
+59	Ruta: datos de OpenStreetMap mediante las rutas a pie de FOSSGIS. Comprueba siempre el camino en el lugar.
+60	Dirección
+61	Ve hacia {dir}, {d} en línea recta
+62	Entrada
+63	No figura en el registro. Busca la señal: un cuadrado naranja con un triángulo azul y el texto SKYDDSRUM.
+64	Finca
+65	Número de refugio
+66	Tipo
+67	Especial
+68	Alternativas sin restricción
+69	¿Lleno o cerrado? Ve al siguiente
+70	La app no muestra si el refugio está abierto o lleno. Fuente: registro de refugios de la MCF, versión de datos {v}.
+71	Chincheta colocada
+72	Guardar como …
+73	Cancelar
+74	Refugios más cercanos desde aquí
+75	Lugar guardado
+76	Eliminar
+77	La app siempre parte de tu posición actual. Los lugares guardados son una reserva y una forma de prepararse.
+78	Lugares guardados
+79	Municipios
+80	{n} refugios
+81	n.º
+82	Ningún refugio coincide. El registro contiene sobre todo designaciones catastrales, p. ej. «{ex}», no direcciones.
+83	Eliminado de guardados
+84	Guardado
+85	El lugar se ha eliminado
+86	{n} está guardado
+87	Guardar como
+88	¿Qué es este lugar?
+89	Tipo de lugar
+90	Nombre (opcional)
+91	P. ej. Colegio hijo 1, Abuela
+92	Ya tienes una casa guardada. Se sustituirá por este lugar.
+93	Ya tienes un trabajo guardado. Se sustituirá por este lugar.
+94	Buscar dirección
+95	Calle y número, localidad
+96	Elegir en el mapa
+97	Búsqueda de direcciones: Photon y OpenStreetMap. Solo funciona con conexión.
+98	Fuera de VG
+99	Buscando …
+100	No se encontró ninguna dirección. Prueba con la localidad, por ejemplo «Storgatan 5 Alingsås», o elige en el mapa.
+101	La búsqueda de direcciones no responde. Comprueba la conexión o elige en el mapa.
+102	Escribe al menos tres caracteres.
+103	Toca el mapa donde estás
+104	Toca el mapa donde vives
+105	Toca el mapa donde trabajas
+106	Toca el mapa para elegir un lugar
+107	 hacia {dir}
+108	Empieza a caminar
+109	 por {n}
+110	Has llegado al refugio
+111	Sigue todo recto
+112	 por {n}
+113	 hacia {n}
+114	Ve hacia {dir}
+115	en línea recta, no por las calles
+116	Has llegado
+117	En {d} habrás llegado
+118	En {d}
+119	Quedan {d}, aprox. {n} min
+120	Has tomado otro camino
+121	Calculando una nueva ruta …
+122	Nueva ruta
+123	La señal de refugio
+124	Busca esta señal
+125	Un cuadrado naranja con un triángulo azul y el texto SKYDDSRUM.
+126	Mostrar el refugio más cercano
+127	¿Qué debo llevar?
+128	Las respuestas sobre refugios y alarmas se basan en información de la MCF (diciembre de 2026). Si tienes otras preguntas, lee más en {a} o {b}.
+129	El chat de IA todavía no está activado.
+130	El chat de IA necesita internet. Las preguntas rápidas de la pestaña Preguntas funcionan sin conexión.
+131	No se pudo obtener respuesta ahora mismo. Mira en la pestaña Preguntas.
+132	Sin contacto con el servicio de IA. Mira en la pestaña Preguntas.
+133	Las respuestas de la IA pueden ser erróneas. En caso de peligro: llama al 112. Tu pregunta y los refugios más cercanos se envían al servicio de IA, pero no tu posición exacta.
+134	El municipio se determina con límites municipales simplificados, así que algunos refugios cerca de un límite pueden quedar en el municipio equivocado. Los datos son los del registro de la MCF en el momento de la descarga, y el estado real de los refugios puede diferir del registro.
+135	La lectura en voz alta está activada.
+136	Ayúdame, por favor
+137	Refugio más cercano: {adr}. A {d} de aquí, aprox. {n} min.
+138	La señal es un cuadrado naranja con un triángulo azul.
+139	Refugio más cercano: {adr}, a {d}, aprox. {n} min.
+140	El simulacro ha terminado
+141	SIMULACRO
+142	La señal:
+143	Mostrar el camino al refugio más cercano
+144	¿Cuándo puedo salir?
+145	Siguiente alarma
+146	Terminar
+147	Terminar el simulacro
+148	Simulacro
+149	El simulacro ha finalizado
+150	La llamada se inicia en la app de teléfono del móvil.
+151	No se pudieron leer los datos de los refugios.
+152	Suena una alarma, ¿qué debo hacer?
+153	Ve directamente a un refugio o a otro espacio protegido. No esperes más información.
+154	¿Qué significa la señal que oigo?
+155	<b>VMA (aviso importante a la población):</b> 7 segundos de sonido y 14 segundos de pausa durante 2 minutos. Entra en un edificio, cierra ventanas, puertas y ventilación y escucha P4.<br><b>Alarma de alerta:</b> 30 segundos de sonido y 15 segundos de pausa durante 5 minutos. Escucha P4.<br><b>Alarma aérea:</b> señales cortas durante 1 minuto. Busca refugio de inmediato.<br><b>Fin del peligro:</b> una señal larga de 30 segundos.
+156	No hay ningún refugio cerca de mí.
+157	Ve a otro espacio protegido, por ejemplo un sótano, un túnel o una estación de metro. No tienes asignado ningún refugio concreto: usa el que esté más cerca.
+158	El refugio está lleno, ¿adónde voy?
+159	Busca otro refugio u otro espacio protegido. La app muestra alternativas cercanas debajo de cada refugio.
+160	El refugio está cerrado con llave, ¿qué hago?
+161	En tiempo de paz, los refugios pueden estar cerrados con llave o tener código de acceso. En estado de alerta elevada, el propietario debe abrirlos. Si está cerrado: ve a la siguiente alternativa.
+162	¿Cuándo abren los refugios?
+163	Los refugios deben poder prepararse en un plazo de dos días tras una decisión de alerta elevada.
+164	Soy turista, ¿puedo entrar?
+165	Sí. El refugio es un lugar público. Cualquiera puede refugiarse allí, sea cual sea su nacionalidad.
+166	¿Hay comida en el refugio?
+167	No. Hay agua, calefacción, ventilación y aseos, pero no comida ni productos de higiene. Lleva lo que necesites.
+168	Lleva, entre otras cosas:<ul><li>linterna y radio</li><li>agua y comida que no haya que cocinar</li><li>medicamentos, ayudas técnicas y botiquín</li><li>ropa de abrigo y protección auditiva</li><li>documentos importantes y llaves</li><li>móvil con cargador</li></ul>
+169	¿Puedo llevar a mi mascota?
+170	No, no se admiten mascotas. Tampoco se permiten hornillos, líquidos inflamables ni cocinar. Cada persona tiene unos 0,75 m², así que lleva solo lo imprescindible.
+171	El refugio debe aguantar al menos tres días. Tú decides cuándo salir, o esperas la señal de «fin del peligro».
+172	¿Cómo se calcula la distancia?
+173	La distancia es el recorrido a pie, es decir, el camino que haces por calles y caminos peatonales. Se calcula con datos de mapas de OpenStreetMap. El refugio más cercano es el que tiene el recorrido a pie más corto. Sin internet, la app no puede calcular el recorrido a pie. Entonces se muestra la distancia en línea recta, como si pudieras volar, y al lado pone <b>en línea recta</b>. El camino que recorres suele ser más largo. Toca <b>Mostrar el camino</b> y la app te muestra el camino por las calles.
+174	¿Cómo reconozco un refugio?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Busca un cuadrado naranja con un triángulo azul y el texto SKYDDSRUM.</span></div>
+176	El refugio está en el edificio donde estoy. ¿Cómo lo encuentro?
+177	No necesitas salir. La app no tiene planos interiores de los edificios, pero así sueles encontrarlo:<ul><li><b>Busca la señal</b> SKYDDSRUM (cuadrado naranja con triángulo azul). Está en el edificio y en la puerta del refugio, a veces con flechas en escaleras y pasillos.</li><li><b>Baja.</b> Los refugios suelen estar en el sótano o en la planta baja. Usa la escalera si puedes; el ascensor puede pararse si se va la luz.</li><li><b>Pregunta a alguien que trabaje allí</b>, por ejemplo el conserje, la recepción o un profesor.</li><li><b>Mira el plano de evacuación</b> junto a escaleras y entradas. A veces el refugio aparece marcado.</li></ul>Si el refugio está en otro edificio del mismo colegio o campus, a veces se puede llegar por dentro, por pasillos o galerías. Pregunta al personal. Si no puedes entrar: ve al siguiente refugio.
+178	Colegio
+179	Guardería
+180	Familia
+181	Ocio
+182	Salud
+183	Otro
+184	¿Dónde estás?
+185	Busca la dirección donde estás ahora mismo.
+186	¿Dónde vives?
+187	Busca tu dirección.
+188	¿Dónde trabajas?
+189	Busca la dirección de tu trabajo o colegio.
+190	Busca una dirección, por ejemplo donde vive un familiar.
+191	¿Dónde está el refugio más cercano?
+192	El refugio está cerrado con llave. ¿Qué hago?
+193	¿Qué debo llevarme?
+194	Soy sordo o tengo pérdida auditiva. Escríbeme o señala, por favor.
+195	Veo mal. ¿Puedes acompañarme al refugio?
+196	Uso silla de ruedas. ¿Puedes ayudarme a entrar en el refugio?
+197	Necesito ayuda para encontrar el refugio más cercano.
+198	VMA
+199	Aviso importante a la población
+200	7 segundos de sonido, 14 segundos de pausa. Se repite durante 2 minutos.
+201	Entra en un edificio.
+202	Cierra ventanas, puertas y ventilación.
+203	Escucha Sveriges Radio P4.
+204	Alarma de alerta
+205	Suecia está en máxima alerta
+206	30 segundos de sonido, 15 segundos de pausa. Se repite durante 5 minutos.
+207	Si tienes obligación de servicio militar o civil: ve directamente al lugar que te hayan indicado.
+208	Averigua dónde está tu refugio más cercano.
+209	Alarma aérea
+210	Busca refugio ahora
+211	Señales cortas durante 1 minuto.
+212	Ve directamente al refugio más cercano o a otro espacio protegido.
+213	Fin del peligro
+214	El peligro por el que sonó la alarma ha pasado
+215	Una señal larga y continua de 30 segundos.
+216	Puedes salir del refugio.
+217	Escucha Sveriges Radio P4 para más información.
+218	Número de emergencias. Cuando es urgente y la vida, la salud, los bienes o el medio ambiente están en peligro.
+219	La policía, cuando no es urgente. Por ejemplo, para dar un aviso o denunciar un delito.
+220	Consejo sanitario las 24 horas.
+221	Información sobre accidentes y crisis. Cuando quieres saber más pero no es urgente.
+222	Mapa: OpenFreeMap, © OpenMapTiles, © colaboradores de OpenStreetMap · Refugios: MCF
+223	Imagen de satélite: Esri, Maxar, Earthstar Geographics · Nombres: © OpenStreetMap · Refugios: MCF
+224	Números de teléfono importantes
+225	Mapa de refugios
+226	Terminar la navegación
+227	Cerrar el mensaje
+228	Acercar
+229	Alejar
+230	Mostrar mi posición
+231	Cambiar capa del mapa
+232	Colocar una chincheta en el centro del mapa
+233	Panel con refugios y lugares guardados
+234	Preguntas rápidas: respuestas rápidas
+235	Chat
+236	Nuevo chat
+237	Tu pregunta
+238	Pregunta sobre refugios o alarmas
+239	Enviar
+240	Ajustes
+241	Tarjeta de ayuda
+242	Gira a la izquierda
+243	Gira bruscamente a la izquierda
+244	Gira ligeramente a la izquierda
+245	Gira a la derecha
+246	Gira bruscamente a la derecha
+247	Gira ligeramente a la derecha
+248	Da la vuelta
+249	Solo POST.
+250	Esta dirección no puede usar el servidor.
+251	El servidor no está configurado del todo (falta la clave o KV).
+252	Solicitud no válida.
+253	Escribe una pregunta.
+254	La pregunta es demasiado larga (máximo 500 caracteres).
+255	Has hecho muchas preguntas hoy. Inténtalo de nuevo mañana o lee Preguntas y respuestas.
+256	El chat de IA ha alcanzado el límite de hoy. Inténtalo de nuevo mañana.
+257	No se pudo contactar con el servicio de IA ahora mismo.
+258	El servicio de IA no respondió como debía. Inténtalo más tarde.
+259	Lo siento, no puedo responder a eso. Más información en krisinformation.se.
+260	No recibí ninguna respuesta. Inténtalo de nuevo.

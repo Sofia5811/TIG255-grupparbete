@@ -1,0 +1,261 @@
+0	oko {n} min
+1	zračna linija
+2	Najbliže sklonište je udaljeno {d}.
+3	Ako ne stigneš do njega na vrijeme: idi u drugi zaštićeni prostor, na primjer podrum, tunel ili stanicu podzemne željeznice.
+4	Registar MCF-a navodi <b>privremeno ograničenje</b> za ovo sklonište. Najbolje izaberi jednu od alternativa ispod.
+5	Izabrana adresa
+6	Izabrano na karti
+7	Demo lokacija
+8	Tvoja lokacija je promijenjena
+9	Nazad na tvoju GPS lokaciju
+10	Prethodna lokacija je vraćena
+11	Lokacija je vraćena na početnu
+12	Usluga lokacije ovdje nije dostupna
+13	Lokacija je približna (±{d})
+14	Dijeljenje lokacije je isključeno za ovu stranicu
+15	Nije moguće pronaći tvoju lokaciju
+16	Karta se nije mogla učitati. Lista najbližih skloništa nalazi se na Početnoj.
+17	Karta se ne može prikazati u ovom pregledniku. Lista najbližih skloništa nalazi se na Početnoj.
+18	 (stajalište)
+19	Karta
+20	Satelit
+21	Karta više ne prati tvoju lokaciju. Dodirni strelicu da ponovo prati.
+22	Kompas nije dobio dozvolu. Potpuno zatvori aplikaciju i ponovo je otvori, pa će telefon ponovo pitati.
+23	Pravo
+24	Idi prema: {dir}
+25	Kompas. Idi prema: {dir}.
+26	Telefon pokazuje prema: {dir}.
+27	Ideš u pravom smjeru.
+28	Dodirni ovdje
+29	Kompas
+30	Kompas. Pokazuje sjever karte.
+31	U ovom uređaju nije pronađen kompas. Ruža pokazuje sjever karte.
+32	Crveni vrh pokazuje sjever. Okreći se dok plava strelica ne pokaže pravo gore, tada ideš u pravom smjeru.
+33	Crveni vrh pokazuje sjever. Drži telefon vodoravno ispred sebe.
+34	Prikaži manje
+35	Prikaži više
+36	Privremeno ograničenje
+37	{n} mjesta
+38	Kuća
+39	Posao
+40	{d} do skloništa
+41	{d} zračne linije do skloništa
+42	Dodaj
+43	Novo mjesto
+44	Traži ili izaberi
+45	Izvan regije Västra Götaland
+46	Skloništa: otvoreni registar skloništa MCF-a, Västra Götaland, verzija podataka {v}. Aplikacija ne prikazuje da li je sklonište otvoreno ili puno, jer ti podaci ne postoje.
+47	Sklonište
+48	Zatvori
+49	Mjesta
+50	Pješice
+51	Zračna linija
+52	Vrijeme hoda
+53	Najbliže bez ograničenja
+54	Prikaži put
+55	Sačuvano
+56	Sačuvaj
+57	Pješačka ruta u aplikaciji za karte na telefonu
+58	Upute za put
+59	Ruta: podaci OpenStreetMapa preko FOSSGIS pješačkih ruta. Uvijek provjeri put na licu mjesta.
+60	Smjer
+61	Idi prema: {dir}, {d} zračne linije
+62	Ulaz
+63	Nije u registru. Traži znak: narandžasti kvadrat s plavim trouglom i tekstom SKYDDSRUM.
+64	Nekretnina
+65	Broj skloništa
+66	Vrsta
+67	Posebno
+68	Alternative bez ograničenja
+69	Puno ili zatvoreno? Idi do sljedećeg
+70	Aplikacija ne prikazuje da li je sklonište otvoreno ili puno. Izvor: registar skloništa MCF-a, verzija podataka {v}.
+71	Postavljena oznaka
+72	Sačuvaj kao …
+73	Otkaži
+74	Najbliža skloništa odavde
+75	Sačuvano mjesto
+76	Ukloni
+77	Aplikacija uvijek polazi od tvoje trenutne lokacije. Sačuvana mjesta su rezerva i način da se pripremiš.
+78	Sačuvana mjesta
+79	Općine
+80	{n} skloništa
+81	br.
+82	Nijedno sklonište ne odgovara. Registar uglavnom sadrži katastarske oznake, npr. „{ex}“, a ne ulične adrese.
+83	Uklonjeno iz sačuvanih
+84	Sačuvano
+85	Mjesto je uklonjeno
+86	{n} je sačuvano
+87	Sačuvaj kao
+88	Kakvo je ovo mjesto?
+89	Vrsta mjesta
+90	Naziv (neobavezno)
+91	Npr. Škola dijete 1, Baka
+92	Već imaš sačuvanu kuću. Bit će zamijenjena ovim mjestom.
+93	Već imaš sačuvan posao. Bit će zamijenjen ovim mjestom.
+94	Traži adresu
+95	Ulica i broj, mjesto
+96	Radije izaberi na karti
+97	Pretraga adresa: Photon i OpenStreetMap. Radi samo uz internet.
+98	Izvan VG
+99	Tražim …
+100	Adresa nije pronađena. Pokušaj s mjestom, na primjer „Storgatan 5 Alingsås“, ili izaberi na karti.
+101	Pretraga adresa ne odgovara. Provjeri vezu ili izaberi na karti.
+102	Upiši najmanje tri znaka.
+103	Dodirni kartu tamo gdje se nalaziš
+104	Dodirni kartu tamo gdje živiš
+105	Dodirni kartu tamo gdje radiš
+106	Dodirni kartu da izabereš mjesto
+107	 prema: {dir}
+108	Kreni pješice
+109	 duž {n}
+110	Stigao si do skloništa
+111	Nastavi pravo
+112	 ulicom {n}
+113	 u {n}
+114	Idi prema: {dir}
+115	zračna linija, ne ulicama
+116	Stigao si
+117	Za {d} stižeš
+118	Za {d}
+119	Još {d}, oko {n} min
+120	Krenuo si drugim putem
+121	Računam novi put …
+122	Novi put
+123	Znak skloništa
+124	Traži ovaj znak
+125	Narandžasti kvadrat s plavim trouglom i tekstom SKYDDSRUM.
+126	Prikaži najbliže sklonište
+127	Šta da spakujem?
+128	Odgovori o skloništima i uzbunama zasnovani su na informacijama MCF-a (decembar 2026). Ako imaš druga pitanja, pročitaj više na {a} ili {b}.
+129	AI čet još nije uključen.
+130	AI čet treba internet. Brza pitanja na kartici Pitanja rade bez mreže.
+131	Trenutno nije moguće dobiti odgovor. Pogledaj na kartici Pitanja.
+132	Nema veze s AI uslugom. Pogledaj na kartici Pitanja.
+133	AI odgovori mogu biti pogrešni. U opasnosti: nazovi 112. Tvoje pitanje i najbliža skloništa šalju se AI usluzi, ali ne i tvoja tačna lokacija.
+134	Općina se određuje pomoću pojednostavljenih granica općina, pa pojedina skloništa blizu granice mogu biti svrstana u pogrešnu općinu. Podaci su podaci iz registra MCF-a u trenutku preuzimanja, a stvarno stanje skloništa može se razlikovati od registra.
+135	Čitanje naglas je uključeno.
+136	Molim te, pomozi mi
+137	Najbliže sklonište: {adr}. {d} odavde, oko {n} min.
+138	Znak je narandžasti kvadrat s plavim trouglom.
+139	Najbliže sklonište: {adr}, udaljeno {d}, oko {n} min.
+140	Vježba je prekinuta
+141	VJEŽBA
+142	Signal:
+143	Prikaži put do najbližeg skloništa
+144	Kada smijem izaći?
+145	Sljedeća uzbuna
+146	Završi
+147	Završi vježbu
+148	Vježba
+149	Vježba je gotova
+150	Poziv se pokreće u telefonskoj aplikaciji na telefonu.
+151	Nije moguće učitati podatke o skloništima.
+152	Oglasila se uzbuna, šta da radim?
+153	Idi odmah u sklonište ili drugi zaštićeni prostor. Ne čekaj više informacija.
+154	Šta znači signal koji čujem?
+155	<b>VMA (važno obavještenje javnosti):</b> 7 sekundi zvuka i 14 sekundi pauze tokom 2 minute. Uđi unutra, zatvori prozore, vrata i ventilaciju i slušaj P4.<br><b>Uzbuna pripravnosti:</b> 30 sekundi zvuka i 15 sekundi pauze tokom 5 minuta. Slušaj P4.<br><b>Zračna uzbuna:</b> kratki signali tokom 1 minute. Odmah potraži zaklon.<br><b>Prestanak opasnosti:</b> jedan dugi signal od 30 sekundi.
+156	U blizini nema skloništa.
+157	Idi u drugi zaštićeni prostor, na primjer podrum, tunel ili stanicu podzemne željeznice. Ne pripadaš nekom određenom skloništu, nego koristiš ono koje je najbliže.
+158	Sklonište je puno, kuda da idem?
+159	Potraži drugo sklonište ili drugi zaštićeni prostor. Aplikacija ispod svakog skloništa prikazuje alternative u blizini.
+160	Sklonište je zaključano, šta da radim?
+161	U miru skloništa smiju biti zaključana ili imati šifru na vratima. U stanju povećane pripravnosti vlasnik zgrade mora ih otvoriti. Ako je zaključano: idi do sljedeće alternative.
+162	Kada se skloništa otvaraju?
+163	Skloništa moraju moći biti pripremljena u roku od dva dana nakon odluke o povećanoj pripravnosti.
+164	Ja sam turista, smijem li ući?
+165	Da. Sklonište je javno mjesto. Svako smije tamo potražiti zaklon, bez obzira na državljanstvo.
+166	Ima li hrane u skloništu?
+167	Ne. Tamo ima vode, grijanja, ventilacije i toaleta, ali nema hrane ni higijenskih proizvoda. Ponesi ono što ti treba.
+168	Ponesi, između ostalog:<ul><li>baterijsku lampu i radio</li><li>vodu i hranu koju ne treba kuhati</li><li>lijekove, pomagala i prvu pomoć</li><li>toplu odjeću i zaštitu za uši</li><li>važne dokumente i ključeve</li><li>mobitel s punjačem</li></ul>
+169	Smijem li povesti kućnog ljubimca?
+170	Ne, kućni ljubimci ne smiju ući. Špiritni kuhali, zapaljive tečnosti i kuhanje također nisu dozvoljeni. Svaka osoba ima oko 0,75 m², zato ponesi samo najnužnije.
+171	Sklonište mora izdržati najmanje tri dana. Sam odlučuješ kada ćeš izaći, ili čekaš signal „prestanak opasnosti“.
+172	Kako se računa udaljenost?
+173	Udaljenost je pješački put, odnosno put kojim ideš ulicama i pješačkim stazama. Računa se pomoću podataka karte iz OpenStreetMapa. Najbliže sklonište je ono do kojeg je pješački put najkraći. Bez interneta aplikacija ne može izračunati pješački put. Tada se prikazuje zračna linija, prava linija kao da možeš doletjeti, a pored piše <b>zračna linija</b>. Put kojim ideš obično je duži. Dodirni <b>Prikaži put</b> i aplikacija će prikazati put ulicama.
+174	Kako da prepoznam sklonište?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Traži narandžasti kvadrat s plavim trouglom i tekstom SKYDDSRUM.</span></div>
+176	Sklonište je u zgradi u kojoj sam. Kako da ga nađem?
+177	Ne moraš izlaziti. Aplikacija nema kartu unutrašnjosti zgrada, ali ovako ga obično nađeš:<ul><li><b>Traži znak</b> SKYDDSRUM (narandžasti kvadrat s plavim trouglom). Nalazi se na zgradi i na vratima skloništa, ponekad sa strelicama na stepeništu i u hodnicima.</li><li><b>Idi dolje.</b> Skloništa su najčešće u podrumu ili u prizemlju. Idi stepenicama ako možeš; lift može stati ako nestane struje.</li><li><b>Pitaj nekoga ko tamo radi</b>, na primjer domara, recepciju ili nastavnika.</li><li><b>Pogledaj plan evakuacije</b> kod stepenica i ulaza. Ponekad je sklonište tamo označeno.</li></ul>Ako je sklonište u drugoj zgradi iste škole ili kampusa, ponekad se do njega može doći unutra kroz hodnike ili podzemne prolaze. Pitaj osoblje. Ako ne možeš ući: idi do sljedećeg skloništa.
+178	Škola
+179	Vrtić
+180	Porodica
+181	Slobodno vrijeme
+182	Zdravstvo
+183	Drugo
+184	Gdje si?
+185	Potraži adresu na kojoj si upravo sada.
+186	Gdje živiš?
+187	Potraži svoju kućnu adresu.
+188	Gdje radiš?
+189	Potraži adresu posla ili škole.
+190	Potraži adresu, na primjer gdje živi neki rođak.
+191	Gdje je najbliže sklonište?
+192	Sklonište je zaključano. Šta da radim?
+193	Šta da ponesem?
+194	Ne čujem ili slabo čujem. Molim te, napiši mi ili pokaži.
+195	Slabo vidim. Možeš li me odvesti do skloništa?
+196	Koristim invalidska kolica. Možeš li mi pomoći da uđem u sklonište?
+197	Trebam pomoć da pronađem najbliže sklonište.
+198	VMA
+199	Važno obavještenje javnosti
+200	7 sekundi zvuka, 14 sekundi pauze. Ponavlja se tokom 2 minute.
+201	Uđi unutra.
+202	Zatvori prozore, vrata i ventilaciju.
+203	Slušaj Sveriges Radio P4.
+204	Uzbuna pripravnosti
+205	Švedska je u najvišoj pripravnosti
+206	30 sekundi zvuka, 15 sekundi pauze. Ponavlja se tokom 5 minuta.
+207	Ako si vojni obveznik ili imaš civilnu obavezu: idi odmah na mjesto o kojem si obaviješten.
+208	Saznaj gdje je tvoje najbliže sklonište.
+209	Zračna uzbuna
+210	Potraži zaklon odmah
+211	Kratki signali tokom 1 minute.
+212	Idi odmah do najbližeg skloništa ili drugog zaštićenog prostora.
+213	Prestanak opasnosti
+214	Opasnost zbog koje je oglašena uzbuna je prošla
+215	Jedan dugi neprekidni signal od 30 sekundi.
+216	Možeš napustiti sklonište.
+217	Slušaj Sveriges Radio P4 za više informacija.
+218	Broj za hitne slučajeve. Kada je hitno i kada su život, zdravlje, imovina ili okoliš u opasnosti.
+219	Policija, kada nije hitno. Na primjer da daš dojavu ili prijaviš krivično djelo.
+220	Zdravstveni savjeti 24 sata dnevno.
+221	Informacije o nesrećama i krizama. Kada želiš znati više, ali nije hitno.
+222	Karta: OpenFreeMap, © OpenMapTiles, © saradnici OpenStreetMapa · Skloništa: MCF
+223	Satelitski snimak: Esri, Maxar, Earthstar Geographics · Nazivi: © OpenStreetMap · Skloništa: MCF
+224	Važni brojevi telefona
+225	Karta skloništa
+226	Završi navigaciju
+227	Zatvori poruku
+228	Uvećaj
+229	Umanji
+230	Prikaži moju lokaciju
+231	Promijeni sloj karte
+232	Postavi oznaku na sredinu karte
+233	Panel sa skloništima i sačuvanim mjestima
+234	Brza pitanja: brzi odgovori
+235	Čet
+236	Novi čet
+237	Tvoje pitanje
+238	Pitaj o skloništima ili uzbunama
+239	Pošalji
+240	Postavke
+241	Kartica za pomoć
+242	Skreni lijevo
+243	Skreni oštro lijevo
+244	Skreni blago lijevo
+245	Skreni desno
+246	Skreni oštro desno
+247	Skreni blago desno
+248	Okreni se nazad
+249	Samo POST.
+250	Ova adresa ne smije koristiti server.
+251	Server nije do kraja podešen (nedostaje ključ ili KV).
+252	Neispravan zahtjev.
+253	Napiši pitanje.
+254	Pitanje je predugo (najviše 500 znakova).
+255	Danas si postavio mnogo pitanja. Pokušaj ponovo sutra ili pročitaj Pitanja i odgovori.
+256	AI čet je dostigao današnje ograničenje. Pokušaj ponovo sutra.
+257	Trenutno nije moguće doći do AI usluge.
+258	AI usluga nije odgovorila kako treba. Pokušaj ponovo kasnije.
+259	Nažalost, na to ne mogu odgovoriti. Pročitaj više na krisinformation.se.
+260	Nisam dobio odgovor. Pokušaj ponovo.

@@ -1,0 +1,261 @@
+0	ca. {n} Min.
+1	Luftlinie
+2	Der nächste Schutzraum ist {d} entfernt.
+3	Schaffst du es nicht rechtzeitig dorthin: Geh in einen anderen schützenden Raum, zum Beispiel einen Keller, einen Tunnel oder eine U-Bahn-Station.
+4	Das Register der MCF gibt für diesen Schutzraum eine <b>vorübergehende Einschränkung</b> an. Wähle am besten eine der Alternativen unten.
+5	Gewählte Adresse
+6	Auf der Karte gewählt
+7	Demo-Standort
+8	Dein Standort wurde geändert
+9	Zurück zu deinem GPS-Standort
+10	Der vorherige Standort ist wieder da
+11	Der Standort wurde zurückgesetzt
+12	Ortungsdienste sind hier nicht verfügbar
+13	Der Standort ist ungefähr (±{d})
+14	Die Standortfreigabe ist für diese Seite ausgeschaltet
+15	Dein Standort konnte nicht gefunden werden
+16	Die Karte konnte nicht geladen werden. Die Liste der nächsten Schutzräume findest du unter Start.
+17	Die Karte kann in diesem Browser nicht angezeigt werden. Die Liste der nächsten Schutzräume findest du unter Start.
+18	 (Haltestelle)
+19	Karte
+20	Satellit
+21	Die Karte folgt deinem Standort nicht mehr. Tippe auf den Pfeil, um wieder zu folgen.
+22	Der Kompass hat keine Berechtigung erhalten. Schließe die App ganz und öffne sie wieder, dann fragt das Telefon erneut.
+23	Geradeaus
+24	Richtung {dir}
+25	Kompass. Geh Richtung {dir}.
+26	Das Telefon zeigt Richtung {dir}.
+27	Du gehst in die richtige Richtung.
+28	Hier tippen
+29	Kompass
+30	Kompass. Zeigt den Norden der Karte.
+31	In diesem Gerät wurde kein Kompass gefunden. Die Rose zeigt den Norden der Karte.
+32	Die rote Spitze zeigt nach Norden. Dreh dich, bis der blaue Pfeil gerade nach oben zeigt, dann gehst du in die richtige Richtung.
+33	Die rote Spitze zeigt nach Norden. Halte das Telefon flach vor dich.
+34	Weniger anzeigen
+35	Mehr anzeigen
+36	Vorübergehende Einschränkung
+37	{n} Plätze
+38	Zuhause
+39	Arbeit
+40	{d} zum Schutzraum
+41	{d} Luftlinie zum Schutzraum
+42	Hinzufügen
+43	Neuer Ort
+44	Suchen oder wählen
+45	Außerhalb von Västra Götaland
+46	Schutzräume: offenes Schutzraumregister der MCF, Västra Götaland, Datenversion {v}. Die App zeigt nicht, ob ein Schutzraum offen oder voll ist, weil es diese Angaben nicht gibt.
+47	Schutzraum
+48	Schließen
+49	Plätze
+50	Fußweg
+51	Luftlinie
+52	Gehzeit
+53	Nächster ohne Einschränkung
+54	Weg anzeigen
+55	Gespeichert
+56	Speichern
+57	Fußweg in der Karten-App des Telefons
+58	Wegbeschreibung
+59	Route: OpenStreetMap-Daten über FOSSGIS-Fußrouten. Prüfe den Weg immer vor Ort.
+60	Richtung
+61	Geh Richtung {dir}, {d} Luftlinie
+62	Eingang
+63	Steht nicht im Register. Achte auf das Schild: ein oranges Quadrat mit einem blauen Dreieck und dem Text SKYDDSRUM.
+64	Grundstück
+65	Schutzraumnummer
+66	Typ
+67	Spezial
+68	Alternativen ohne Einschränkung
+69	Voll oder geschlossen? Geh zum nächsten
+70	Die App zeigt nicht, ob der Schutzraum offen oder voll ist. Quelle: Schutzraumregister der MCF, Datenversion {v}.
+71	Gesetzte Stecknadel
+72	Speichern als …
+73	Abbrechen
+74	Nächste Schutzräume von hier
+75	Gespeicherter Ort
+76	Entfernen
+77	Die App geht immer von deinem aktuellen Standort aus. Gespeicherte Orte sind eine Reserve und eine Möglichkeit, sich vorzubereiten.
+78	Gespeicherte Orte
+79	Gemeinden
+80	{n} Schutzräume
+81	Nr.
+82	Kein Schutzraum passt. Das Register enthält meist Grundstücksbezeichnungen, z. B. „{ex}“, keine Straßenadressen.
+83	Aus den gespeicherten entfernt
+84	Gespeichert
+85	Der Ort wurde entfernt
+86	{n} ist gespeichert
+87	Speichern als
+88	Was ist das für ein Ort?
+89	Art des Ortes
+90	Name (optional)
+91	Z. B. Schule Kind 1, Oma
+92	Du hast schon ein Zuhause gespeichert. Es wird durch diesen Ort ersetzt.
+93	Du hast schon eine Arbeit gespeichert. Sie wird durch diesen Ort ersetzt.
+94	Adresse suchen
+95	Straße und Nummer, Ort
+96	Stattdessen auf der Karte wählen
+97	Adresssuche: Photon und OpenStreetMap. Funktioniert nur mit Internet.
+98	Außerhalb VG
+99	Suche …
+100	Keine Adresse gefunden. Versuch es mit Ort, zum Beispiel „Storgatan 5 Alingsås“, oder wähle auf der Karte.
+101	Die Adresssuche antwortet nicht. Prüfe die Verbindung oder wähle auf der Karte.
+102	Gib mindestens drei Zeichen ein.
+103	Tippe auf der Karte dorthin, wo du bist
+104	Tippe auf der Karte dorthin, wo du wohnst
+105	Tippe auf der Karte dorthin, wo du arbeitest
+106	Tippe auf die Karte, um einen Ort zu wählen
+107	 Richtung {dir}
+108	Losgehen
+109	 entlang {n}
+110	Du bist am Schutzraum angekommen
+111	Geradeaus weitergehen
+112	 auf {n}
+113	 in {n}
+114	Geh Richtung {dir}
+115	Luftlinie, nicht entlang der Straßen
+116	Du bist angekommen
+117	In {d} bist du da
+118	In {d}
+119	Noch {d}, ca. {n} Min.
+120	Du bist einen anderen Weg gegangen
+121	Neuer Weg wird berechnet …
+122	Neuer Weg
+123	Das Schutzraumschild
+124	Achte auf dieses Schild
+125	Ein oranges Quadrat mit einem blauen Dreieck und dem Text SKYDDSRUM.
+126	Nächsten Schutzraum zeigen
+127	Was soll ich einpacken?
+128	Die Antworten zu Schutzräumen und Alarmen beruhen auf Informationen der MCF (Dezember 2026). Hast du andere Fragen, lies mehr auf {a} oder {b}.
+129	Der KI-Chat ist noch nicht eingeschaltet.
+130	Der KI-Chat braucht Internet. Die Schnellfragen unter dem Reiter Fragen funktionieren ohne Netz.
+131	Gerade konnte keine Antwort geholt werden. Schau unter dem Reiter Fragen nach.
+132	Keine Verbindung zum KI-Dienst. Schau unter dem Reiter Fragen nach.
+133	KI-Antworten können falsch sein. Bei Gefahr: 112 anrufen. Deine Frage und die nächsten Schutzräume werden an den KI-Dienst geschickt, aber nicht dein genauer Standort.
+134	Die Gemeinde wird mit vereinfachten Gemeindegrenzen bestimmt, daher können einzelne Schutzräume nahe einer Grenze der falschen Gemeinde zugeordnet sein. Die Angaben sind die Registerdaten der MCF zum Zeitpunkt des Abrufs, und der tatsächliche Zustand der Schutzräume kann vom Register abweichen.
+135	Vorlesen ist eingeschaltet.
+136	Bitte hilf mir
+137	Nächster Schutzraum: {adr}. {d} von hier, ca. {n} Min.
+138	Das Schild ist ein oranges Quadrat mit einem blauen Dreieck.
+139	Nächster Schutzraum: {adr}, {d} entfernt, ca. {n} Min.
+140	Die Übung ist beendet
+141	ÜBUNG
+142	Das Signal:
+143	Weg zum nächsten Schutzraum zeigen
+144	Wann darf ich hinausgehen?
+145	Nächster Alarm
+146	Beenden
+147	Übung beenden
+148	Übung
+149	Die Übung ist fertig
+150	Der Anruf wird in der Telefon-App des Telefons gestartet.
+151	Die Schutzraumdaten konnten nicht gelesen werden.
+152	Ein Alarm ertönt, was soll ich tun?
+153	Geh direkt zu einem Schutzraum oder einem anderen schützenden Raum. Warte nicht auf weitere Informationen.
+154	Was bedeutet das Signal, das ich höre?
+155	<b>VMA (wichtige Mitteilung an die Öffentlichkeit):</b> 7 Sekunden Ton und 14 Sekunden Pause, 2 Minuten lang. Geh nach drinnen, schließe Fenster, Türen und Lüftung und hör P4.<br><b>Bereitschaftsalarm:</b> 30 Sekunden Ton und 15 Sekunden Pause, 5 Minuten lang. Hör P4.<br><b>Fliegeralarm:</b> kurze Signale, 1 Minute lang. Such sofort Schutz.<br><b>Entwarnung:</b> ein langes Signal, 30 Sekunden lang.
+156	In meiner Nähe gibt es keinen Schutzraum.
+157	Geh in einen anderen schützenden Raum, zum Beispiel einen Keller, einen Tunnel oder eine U-Bahn-Station. Du gehörst zu keinem bestimmten Schutzraum, sondern nutzt den nächstgelegenen.
+158	Der Schutzraum ist voll, wohin soll ich gehen?
+159	Such einen anderen Schutzraum oder einen anderen schützenden Raum. Die App zeigt unter jedem Schutzraum Alternativen in der Nähe.
+160	Der Schutzraum ist abgeschlossen, was tue ich?
+161	In Friedenszeiten dürfen Schutzräume abgeschlossen sein oder einen Türcode haben. Bei erhöhter Bereitschaft muss der Eigentümer sie öffnen. Ist er abgeschlossen: Geh zur nächsten Alternative.
+162	Wann öffnen die Schutzräume?
+163	Die Schutzräume müssen innerhalb von zwei Tagen nach einem Beschluss über erhöhte Bereitschaft hergerichtet werden können.
+164	Ich bin Tourist, darf ich hinein?
+165	Ja. Der Schutzraum ist ein öffentlicher Ort. Jeder darf dort Schutz suchen, unabhängig von der Staatsangehörigkeit.
+166	Gibt es Essen im Schutzraum?
+167	Nein. Es gibt Wasser, Wärme, Lüftung und Toiletten, aber kein Essen und keine Hygieneartikel. Nimm mit, was du brauchst.
+168	Nimm unter anderem mit:<ul><li>Taschenlampe und Radio</li><li>Wasser und Essen, das nicht gekocht werden muss</li><li>Medikamente, Hilfsmittel und Erste-Hilfe-Material</li><li>warme Kleidung und Gehörschutz</li><li>wichtige Dokumente und Schlüssel</li><li>Handy mit Ladegerät</li></ul>
+169	Darf ich mein Haustier mitnehmen?
+170	Nein, Haustiere dürfen nicht mit. Spirituskocher, brennbare Flüssigkeiten und Kochen sind ebenfalls nicht erlaubt. Jede Person hat etwa 0,75 m², nimm also nur das Nötigste mit.
+171	Der Schutzraum muss mindestens drei Tage lang funktionieren. Du entscheidest selbst, wann du ihn verlässt, oder wartest auf das Signal „Entwarnung“.
+172	Wie wird die Entfernung berechnet?
+173	Die Entfernung ist der Fußweg, also der Weg, den du entlang von Straßen und Fußwegen gehst. Er wird mit Kartendaten von OpenStreetMap berechnet. Der nächste Schutzraum ist der mit dem kürzesten Fußweg. Ohne Internet kann die App den Fußweg nicht berechnen. Dann wird die Luftlinie gezeigt, eine gerade Linie, als könntest du dorthin fliegen, und daneben steht <b>Luftlinie</b>. Der Weg, den du gehst, ist meist länger als die Luftlinie. Tippe auf <b>Weg anzeigen</b>, dann zeigt die App den Weg entlang der Straßen.
+174	Wie erkenne ich einen Schutzraum?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Achte auf ein oranges Quadrat mit einem blauen Dreieck und dem Text SKYDDSRUM.</span></div>
+176	Der Schutzraum ist in dem Gebäude, in dem ich bin. Wie finde ich ihn?
+177	Du musst nicht hinausgehen. Die App hat keine Innenkarte der Gebäude, aber so findest du ihn meistens:<ul><li><b>Achte auf das Schild</b> SKYDDSRUM (oranges Quadrat mit blauem Dreieck). Es hängt am Gebäude und an der Tür zum Schutzraum, manchmal mit Pfeilen in Treppenhäusern und Fluren.</li><li><b>Geh nach unten.</b> Schutzräume liegen meist im Keller oder im Erdgeschoss. Nimm die Treppe, wenn du kannst; der Aufzug kann stehen bleiben, wenn der Strom ausfällt.</li><li><b>Frag jemanden, der dort arbeitet</b>, zum Beispiel Hausmeister, Rezeption oder Lehrkräfte.</li><li><b>Schau auf den Fluchtplan</b> an Treppen und Eingängen. Manchmal ist der Schutzraum dort eingezeichnet.</li></ul>Liegt der Schutzraum in einem anderen Gebäude derselben Schule oder desselben Campus, kommt man manchmal drinnen durch Flure oder Verbindungsgänge dorthin. Frag das Personal. Kommst du nicht hinein: Geh zum nächsten Schutzraum.
+178	Schule
+179	Kita
+180	Familie
+181	Freizeit
+182	Gesundheit
+183	Anderes
+184	Wo bist du?
+185	Such die Adresse, an der du gerade bist.
+186	Wo wohnst du?
+187	Such deine Wohnadresse.
+188	Wo arbeitest du?
+189	Such die Adresse deiner Arbeit oder Schule.
+190	Such eine Adresse, zum Beispiel wo ein Verwandter wohnt.
+191	Wo ist der nächste Schutzraum?
+192	Der Schutzraum ist abgeschlossen. Was tue ich?
+193	Was soll ich mitnehmen?
+194	Ich bin gehörlos oder schwerhörig. Bitte schreib mir oder zeig darauf.
+195	Ich sehe schlecht. Kannst du mich zum Schutzraum begleiten?
+196	Ich nutze einen Rollstuhl. Kannst du mir in den Schutzraum helfen?
+197	Ich brauche Hilfe, um den nächsten Schutzraum zu finden.
+198	VMA
+199	Wichtige Mitteilung an die Öffentlichkeit
+200	7 Sekunden Ton, 14 Sekunden Pause. Wird 2 Minuten lang wiederholt.
+201	Geh nach drinnen.
+202	Schließe Fenster, Türen und Lüftung.
+203	Hör Sveriges Radio P4.
+204	Bereitschaftsalarm
+205	Schweden ist in höchster Bereitschaft
+206	30 Sekunden Ton, 15 Sekunden Pause. Wird 5 Minuten lang wiederholt.
+207	Bist du wehrpflichtig oder zivildienstpflichtig: Geh direkt zu dem Ort, den man dir mitgeteilt hat.
+208	Find heraus, wo dein nächster Schutzraum ist.
+209	Fliegeralarm
+210	Jetzt Schutz suchen
+211	Kurze Signale, 1 Minute lang.
+212	Geh direkt zum nächsten Schutzraum oder einem anderen schützenden Raum.
+213	Entwarnung
+214	Die Gefahr, vor der gewarnt wurde, ist vorbei
+215	Ein langes ununterbrochenes Signal, 30 Sekunden lang.
+216	Du kannst den Schutzraum verlassen.
+217	Hör Sveriges Radio P4 für weitere Informationen.
+218	Notruf. Wenn es dringend ist und Leben, Gesundheit, Eigentum oder Umwelt in Gefahr sind.
+219	Die Polizei, wenn es nicht dringend ist. Zum Beispiel für Hinweise oder um eine Straftat anzuzeigen.
+220	Medizinische Beratung rund um die Uhr.
+221	Informationen bei Unfällen und Krisen. Wenn du mehr wissen willst, es aber nicht dringend ist.
+222	Karte: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende · Schutzräume: MCF
+223	Satellitenbild: Esri, Maxar, Earthstar Geographics · Namen: © OpenStreetMap · Schutzräume: MCF
+224	Wichtige Telefonnummern
+225	Karte der Schutzräume
+226	Navigation beenden
+227	Meldung schließen
+228	Vergrößern
+229	Verkleinern
+230	Meinen Standort zeigen
+231	Kartenebene wechseln
+232	Stecknadel in der Kartenmitte setzen
+233	Bereich mit Schutzräumen und gespeicherten Orten
+234	Schnelle Fragen: schnelle Antworten
+235	Chat
+236	Neuer Chat
+237	Deine Frage
+238	Frag nach Schutzräumen oder Alarmen
+239	Senden
+240	Einstellungen
+241	Hilfekarte
+242	Links abbiegen
+243	Scharf links abbiegen
+244	Leicht links abbiegen
+245	Rechts abbiegen
+246	Scharf rechts abbiegen
+247	Leicht rechts abbiegen
+248	Umkehren
+249	Nur POST.
+250	Diese Adresse darf den Server nicht nutzen.
+251	Der Server ist nicht fertig eingerichtet (Schlüssel oder KV fehlt).
+252	Ungültige Anfrage.
+253	Schreib eine Frage.
+254	Die Frage ist zu lang (höchstens 500 Zeichen).
+255	Du hast heute viele Fragen gestellt. Versuch es morgen wieder oder lies Fragen und Antworten.
+256	Der KI-Chat hat das heutige Limit erreicht. Versuch es morgen wieder.
+257	Der KI-Dienst ist gerade nicht erreichbar.
+258	Der KI-Dienst hat nicht wie erwartet geantwortet. Versuch es später wieder.
+259	Darauf kann ich leider nicht antworten. Mehr auf krisinformation.se.
+260	Ich habe keine Antwort bekommen. Versuch es noch einmal.

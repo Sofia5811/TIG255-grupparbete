@@ -1,0 +1,261 @@
+0	qiyaastii {n} daqiiqo
+1	xariiq toos ah
+2	Gabbaadka ugu dhow wuxuu u jiraa {d}.
+3	Haddii aadan waqtigeeda gaari karin: tag meel kale oo ilaalin leh, tusaale ahaan qol dhulka hoostiisa ah, tunnel ama saldhig tareenka dhulka hoostiisa mara.
+4	Diiwaanka MCF wuxuu sheegayaa <b>xaddidaad ku meel gaar ah</b> oo saaran gabbaadkan. Fadlan dooro mid ka mid ah beddellada hoose.
+5	Cinwaanka la doortay
+6	Lagu doortay khariidadda
+7	Goob tijaabo ah
+8	Goobtaada waa la beddelay
+9	Ku noqo goobtaada GPS
+10	Goobtii hore waa soo noqotay
+11	Goobta dib ayaa loo dejiyay
+12	Adeegga goobta halkan lagama heli karo
+13	Goobtu waa qiyaas (±{d})
+14	La wadaagista goobta waa ka damisan tahay boggan
+15	Goobtaada lama helin
+16	Khariidadda lama soo dejin karin. Liiska gabbaadyada ugu dhow wuxuu ku jiraa Bogga hore.
+17	Khariidadda laguma muujin karo browser-kan. Liiska gabbaadyada ugu dhow wuxuu ku jiraa Bogga hore.
+18	 (joogsi)
+19	Khariidad
+20	Dayax-gacmeed
+21	Khariidaddu mar dambe ma raacayso goobtaada. Taabo fallaarta si ay mar kale u raacdo.
+22	Jiheeyuhu ogolaansho ma helin. Gebi ahaanba xir app-ka oo mar kale fur, taleefankuna mar kale ayuu ku weydiin doonaa.
+23	Toos u soco
+24	U soco dhinaca {dir}
+25	Jiheeye. U soco dhinaca {dir}.
+26	Taleefanku wuxuu u jeedaa dhinaca {dir}.
+27	Jihada saxda ah ayaad u socotaa.
+28	Halkan taabo
+29	Jiheeye
+30	Jiheeye. Wuxuu muujinayaa waqooyiga khariidadda.
+31	Qalabkan jiheeye laguma helin. Ubaxa jihadu wuxuu muujinayaa waqooyiga khariidadda.
+32	Caarada cas waxay u jeeddaa waqooyi. Isku rog ilaa fallaarta buluuggu ay toos kor ugu jeeddo, markaas jihada saxda ah ayaad u socotaa.
+33	Caarada cas waxay u jeeddaa waqooyi. Taleefanka si siman hortaada ugu hay.
+34	Muuji wax yar
+35	Muuji wax badan
+36	Xaddidaad ku meel gaar ah
+37	{n} boos
+38	Guriga
+39	Shaqada
+40	{d} ilaa gabbaad
+41	{d} xariiq toos ah ilaa gabbaad
+42	Ku dar
+43	Meel cusub
+44	Raadi ama dooro
+45	Ka baxsan Västra Götaland
+46	Gabbaadyada: diiwaanka furan ee gabbaadyada MCF, Västra Götaland, nooca xogta {v}. App-ku ma muujiyo in gabbaadku furan yahay ama buuxo, sababtoo ah xogtaasi ma jirto.
+47	Gabbaad
+48	Xir
+49	Boosas
+50	Lugta
+51	Xariiq toos ah
+52	Waqtiga socodka
+53	Kan ugu dhow ee aan xaddidaad lahayn
+54	Muuji jidka
+55	Waa la keydiyay
+56	Keydi
+57	Jidka lugta ee app-ka khariidadda taleefanka
+58	Tilmaamaha jidka
+59	Jidka: xogta OpenStreetMap iyada oo loo marayo jidadka lugta ee FOSSGIS. Had iyo jeer goobta ku hubi jidka.
+60	Jihada
+61	U soco dhinaca {dir}, {d} xariiq toos ah
+62	Albaabka laga galo
+63	Kuma jiro diiwaanka. Raadi calaamadda: afargeesle oranji ah oo leh saddex-xagal buluug ah iyo qoraalka SKYDDSRUM.
+64	Hantida
+65	Lambarka gabbaadka
+66	Nooca
+67	Gaar ah
+68	Beddello aan xaddidaad lahayn
+69	Buuxa ama xiran? U gudub kan xiga
+70	App-ku ma muujiyo in gabbaadku furan yahay ama buuxo. Isha: diiwaanka gabbaadyada MCF, nooca xogta {v}.
+71	Biin la dhigay
+72	U keydi sida …
+73	Jooji
+74	Gabbaadyada ugu dhow halkan
+75	Meel la keydiyay
+76	Tirtir
+77	App-ku had iyo jeer wuxuu ka bilaabaa goobtaada hadda. Meelaha la keydiyay waa kayd iyo hab lagu diyaargaroobo.
+78	Meelaha la keydiyay
+79	Degmooyinka
+80	{n} gabbaad
+81	lambar
+82	Gabbaad u dhigma lama helin. Diiwaanku inta badan wuxuu ka kooban yahay magacyada hantida, tusaale ahaan “{ex}”, ee ma aha cinwaanno waddo.
+83	Waa laga saaray kuwa la keydiyay
+84	Waa la keydiyay
+85	Meesha waa la tirtiray
+86	{n} waa la keydiyay
+87	U keydi sida
+88	Waa maxay meeshani?
+89	Nooca meesha
+90	Magac (ikhtiyaari)
+91	Tusaale: Iskuulka ilmaha 1, Ayeeyo
+92	Waxaad horay u keydsatay guri. Waxaa lagu beddeli doonaa meeshan.
+93	Waxaad horay u keydsatay shaqo. Waxaa lagu beddeli doonaa meeshan.
+94	Raadi cinwaan
+95	Waddada iyo lambarka, magaalada
+96	Halkii taas khariidadda ka dooro
+97	Raadinta cinwaanka: Photon iyo OpenStreetMap. Waxay shaqeysaa oo kaliya marka internet jiro.
+98	Ka baxsan VG
+99	Waa la raadinayaa …
+100	Cinwaan lama helin. Isku day adiga oo ku daraya magaalada, tusaale ahaan “Storgatan 5 Alingsås”, ama khariidadda ka dooro.
+101	Raadinta cinwaanku ma jawaabayso. Hubi xiriirka ama khariidadda ka dooro.
+102	Qor ugu yaraan saddex xaraf.
+103	Khariidadda ka taabo meesha aad joogto
+104	Khariidadda ka taabo meesha aad degan tahay
+105	Khariidadda ka taabo meesha aad ka shaqeyso
+106	Taabo khariidadda si aad u doorato meel
+107	 dhinaca {dir}
+108	Bilow socodka
+109	 adiga oo maraya {n}
+110	Waxaad gaartay gabbaadka
+111	Toos u sii soco
+112	 {n}
+113	 gal {n}
+114	U soco dhinaca {dir}
+115	xariiq toos ah, ee ma aha waddooyinka
+116	Waad timid
+117	{d} kadib ayaad gaaraysaa
+118	{d} kadib
+119	{d} ayaa haray, qiyaastii {n} daqiiqo
+120	Jid kale ayaad qaadday
+121	Jid cusub ayaa la xisaabinayaa …
+122	Jid cusub
+123	Calaamadda gabbaadka
+124	Raadi calaamaddan
+125	Afargeesle oranji ah oo leh saddex-xagal buluug ah iyo qoraalka SKYDDSRUM.
+126	Muuji gabbaadka ugu dhow
+127	Maxaan qaataa?
+128	Jawaabaha ku saabsan gabbaadyada iyo qeylo-dhaannada waxay ku saleysan yihiin macluumaadka MCF (Disembar 2026). Haddii aad qabto su'aalo kale, wax badan ka akhri {a} ama {b}.
+129	Wada-sheekaysiga AI weli lama shidin.
+130	Wada-sheekaysiga AI wuxuu u baahan yahay internet. Su'aalaha degdegga ah ee qaybta Su'aalo waxay shaqeeyaan internet la'aan.
+131	Hadda jawaab lama heli karo. Eeg qaybta Su'aalo.
+132	Xiriir lalama laha adeegga AI. Eeg qaybta Su'aalo.
+133	Jawaabaha AI way khaldami karaan. Khatar marka ay jirto: wac 112. Su'aashaada iyo gabbaadyada ugu dhow waxaa loo diraa adeegga AI, laakiin goobtaada saxda ah lama diro.
+134	Degmada waxaa lagu go'aamiyaa xuduudo degmo oo la fududeeyay, sidaas darteed gabbaadyo yar oo xuduud u dhow ayaa laga yaabaa in degmo khaldan lagu daro. Xogtu waa xogta diiwaanka MCF waqtiga la soo dejiyay, xaaladda dhabta ah ee gabbaadyaduna way ka duwanaan kartaa diiwaanka.
+135	Kor u akhrintu waa shidan tahay.
+136	Fadlan i caawi
+137	Gabbaadka ugu dhow: {adr}. {d} halkan ka fog, qiyaastii {n} daqiiqo.
+138	Calaamaddu waa afargeesle oranji ah oo leh saddex-xagal buluug ah.
+139	Gabbaadka ugu dhow: {adr}, {d} u jira, qiyaastii {n} daqiiqo.
+140	Tababarka waa la joojiyay
+141	TABABAR
+142	Calaamadda:
+143	Muuji jidka loo maro gabbaadka ugu dhow
+144	Goorma ayaan dibadda u bixi karaa?
+145	Qeylo-dhaanka xiga
+146	Dhammee
+147	Dhammee tababarka
+148	Tababar
+149	Tababarku waa dhammaaday
+150	Wicitaanka waxaa lagu bilaabayaa app-ka taleefanka ee qalabkaaga.
+151	Xogta gabbaadyada lama akhrin karin.
+152	Qeylo-dhaan ayaa dhacaysa, maxaan sameeyaa?
+153	Si toos ah u tag gabbaad ama meel kale oo ilaalin leh. Ha sugin macluumaad dheeraad ah.
+154	Maxay ka dhigan tahay calaamadda aan maqlayo?
+155	<b>VMA (fariin muhiim ah oo dadweynaha loogu talagalay):</b> 7 ilbiriqsi cod ah iyo 14 ilbiriqsi nasasho muddo 2 daqiiqo ah. Gal gudaha, xir daaqadaha, albaabada iyo hawo-mareenka, dhegaysona P4.<br><b>Qeylo-dhaanka diyaargarowga:</b> 30 ilbiriqsi cod ah iyo 15 ilbiriqsi nasasho muddo 5 daqiiqo ah. Dhegayso P4.<br><b>Qeylo-dhaanka duullaanka cirka:</b> calaamado gaagaaban muddo 1 daqiiqo ah. Isla markiiba gabbaad raadso.<br><b>Khatartu way dhammaatay:</b> hal calaamad dheer oo 30 ilbiriqsi ah.
+156	Gabbaad iiga dhow ma jiro.
+157	Tag meel kale oo ilaalin leh, tusaale ahaan qol dhulka hoostiisa ah, tunnel ama saldhig tareenka dhulka hoostiisa mara. Ma lihid gabbaad gaar ah oo laguu qoondeeyay, ee isticmaal kan ugu dhow.
+158	Gabbaadku waa buuxaa, xaggee aadaa?
+159	Raadi gabbaad kale ama meel kale oo ilaalin leh. App-ku wuxuu muujiyaa beddello u dhow gabbaad kasta hoostiisa.
+160	Gabbaadku waa quful yahay, maxaan sameeyaa?
+161	Waqtiga nabadda gabbaadyadu waxay noqon karaan kuwo quful ah ama leh koodh albaab. Marka diyaargarowga la kordhiyo, milkiilaha dhismaha waa inuu furaa. Haddii uu quful yahay: u gudub beddelka xiga.
+162	Goorma ayay gabbaadyadu furmaan?
+163	Gabbaadyada waa in la diyaarin karaa muddo laba maalmood gudahood ah kadib go'aanka diyaargarowga la kordhiyay.
+164	Waxaan ahay dalxiise, ma la ii oggol yahay inaan galo?
+165	Haa. Gabbaadku waa meel dadweyne. Qof kasta wuu ka gabbaadsan karaa halkaas, iyada oo aan loo eegin dhalashadiisa.
+166	Gabbaadka cunto ma ku jirtaa?
+167	Maya. Waxaa ku jira biyo, kulayl, hawo-mareen iyo musqulo, laakiin cunto iyo alaab nadaafadeed midna ma jiraan. Keen waxa aad u baahan tahay.
+168	Qaado, waxyaabo kale ka mid ah:<ul><li>tooj iyo raadiye</li><li>biyo iyo cunto aan u baahnayn karis</li><li>daawooyin, qalab caawimaad iyo gargaarka degdegga ah</li><li>dhar diiran iyo ilaaliyaha dhegaha</li><li>dukumentiyo muhiim ah iyo furayaal</li><li>taleefan gacmeed iyo dabeyl</li></ul>
+169	Ma qaadan karaa xayawaankayga?
+170	Maya, xayawaannada guriga lama oggola. Sidoo kale lama oggola dabka khamriga ku shaqeeya, dareeraha gubanaya iyo cunto karis. Qof kasta wuxuu leeyahay qiyaastii 0,75 m², sidaas darteed keen oo kaliya waxa lagama maarmaanka ah.
+171	Gabbaadku waa inuu u adkeysan karaa ugu yaraan saddex maalmood. Adiga ayaa go'aansanaya goorta aad baxayso, ama sug calaamadda “khatartu way dhammaatay”.
+172	Sidee loo xisaabiyaa masaafada?
+173	Masaafadu waa jidka lugta, taas oo ah jidka aad ku socoto waddooyinka iyo jidadka lugta. Waxaa lagu xisaabiyaa xogta khariidadda OpenStreetMap. Gabbaadka ugu dhow waa kan leh jidka lugta ee ugu gaaban. Internet la'aan app-ku ma xisaabin karo jidka lugta. Markaas waxaa la muujiyaa xariiq toos ah, sidii adiga oo u duuli kara, agteedana waxaa ku qoran <b>xariiq toos ah</b>. Jidka aad socoto badanaa wuu ka dheer yahay. Taabo <b>Muuji jidka</b> app-kuna wuxuu kuu muujinayaa jidka waddooyinka.
+174	Sideen u aqoonsadaa gabbaad?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Raadi afargeesle oranji ah oo leh saddex-xagal buluug ah iyo qoraalka SKYDDSRUM.</span></div>
+176	Gabbaadku wuxuu ku jiraa dhismaha aan joogo. Sideen u helaa?
+177	Uma baahnid inaad dibadda u baxdo. App-ku ma laha khariidad gudaha dhismayaasha ah, laakiin sidan ayaad badanaa ku heshaa:<ul><li><b>Raadi calaamadda</b> SKYDDSRUM (afargeesle oranji ah oo leh saddex-xagal buluug ah). Waxay ku taal dhismaha iyo albaabka gabbaadka, mararka qaarkood fallaaro ayaa ku jira jaranjarooyinka iyo marinnada.</li><li><b>Hoos u dhaadhac.</b> Gabbaadyadu inta badan waxay ku yaallaan dhulka hoostiisa ama dabaqa hoose. Qaado jaranjarada haddii aad awoodo; wiishku wuu istaagi karaa haddii korontadu go'do.</li><li><b>Weydii qof halkaas ka shaqeeya</b>, tusaale ahaan ilaaliyaha dhismaha, soo dhaweynta ama macallin.</li><li><b>Eeg qorshaha ka bixitaanka degdegga ah</b> ee ku yaal jaranjarooyinka iyo albaabada laga galo. Mararka qaarkood gabbaadka halkaas ayaa lagu calaamadeeyay.</li></ul>Haddii gabbaadku ku jiro dhismo kale oo isla dugsigaas ama xarunta jaamacadda ah, mararka qaarkood waxaa lagu gaari karaa gudaha iyada oo loo marayo marinnada ama tunnellada. Weydii shaqaalaha. Haddii aadan geli karin: u gudub gabbaadka xiga.
+178	Iskuul
+179	Xannaano
+180	Qoys
+181	Waqti firaaqo
+182	Daryeel caafimaad
+183	Kale
+184	Xaggee joogtaa?
+185	Raadi cinwaanka aad hadda joogto.
+186	Xaggee degan tahay?
+187	Raadi cinwaanka gurigaaga.
+188	Xaggee ka shaqeysaa?
+189	Raadi cinwaanka shaqada ama iskuulka.
+190	Raadi cinwaan, tusaale ahaan meesha uu qaraabo degan yahay.
+191	Xaggee ku yaal gabbaadka ugu dhow?
+192	Gabbaadku waa quful yahay. Maxaan sameeyaa?
+193	Maxaan sii qaataa?
+194	Waxaan ahay dhego la' ama maqal yar. Fadlan ii qor ama farta ku muuji.
+195	Aragtidaydu way liidataa. Ma i geyn kartaa gabbaadka?
+196	Waxaan isticmaalaa kursiga naafada. Ma i caawin kartaa inaan galo gabbaadka?
+197	Waxaan u baahanahay caawimaad si aan u helo gabbaadka ugu dhow.
+198	VMA
+199	Fariin muhiim ah oo dadweynaha loogu talagalay
+200	7 ilbiriqsi cod, 14 ilbiriqsi nasasho. Waa lagu celiyaa muddo 2 daqiiqo ah.
+201	Gal gudaha.
+202	Xir daaqadaha, albaabada iyo hawo-mareenka.
+203	Dhegayso Sveriges Radio P4.
+204	Qeylo-dhaanka diyaargarowga
+205	Iswiidhan waxay ku jirtaa diyaargarowga ugu sarreeya
+206	30 ilbiriqsi cod, 15 ilbiriqsi nasasho. Waa lagu celiyaa muddo 5 daqiiqo ah.
+207	Haddii aad waajib ku tahay adeegga ciidanka ama adeegga madaniga: si toos ah u tag meesha laguu sheegay.
+208	Ogow meesha uu ku yaal gabbaadkaaga ugu dhow.
+209	Qeylo-dhaanka duullaanka cirka
+210	Hadda gabbaad raadso
+211	Calaamado gaagaaban muddo 1 daqiiqo ah.
+212	Si toos ah u tag gabbaadka ugu dhow ama meel kale oo ilaalin leh.
+213	Khatartu way dhammaatay
+214	Khatarta qeylo-dhaanka loo dhawaaqay way dhammaatay
+215	Hal calaamad dheer oo aan kala go'in muddo 30 ilbiriqsi ah.
+216	Waad ka bixi kartaa gabbaadka.
+217	Dhegayso Sveriges Radio P4 si aad macluumaad dheeraad ah u hesho.
+218	Lambarka gurmadka degdegga ah. Marka ay degdeg tahay oo nolosha, caafimaadka, hantida ama deegaanku khatar ku jiraan.
+219	Booliska, marka aysan degdeg ahayn. Tusaale ahaan si aad xog u bixiso ama dembi u soo sheegto.
+220	La-talin caafimaad 24-ka saacadood.
+221	Macluumaad ku saabsan shilalka iyo xaaladaha qalalaasaha. Marka aad rabto inaad wax badan ogaato laakiin aysan degdeg ahayn.
+222	Khariidad: OpenFreeMap, © OpenMapTiles, © ka-qaybgalayaasha OpenStreetMap · Gabbaadyada: MCF
+223	Sawirka dayax-gacmeedka: Esri, Maxar, Earthstar Geographics · Magacyada: © OpenStreetMap · Gabbaadyada: MCF
+224	Lambarro taleefan oo muhiim ah
+225	Khariidadda gabbaadyada
+226	Jooji hagidda jidka
+227	Xir fariinta
+228	Soo dhawee
+229	Fogee
+230	Muuji goobtayda
+231	Beddel lakabka khariidadda
+232	Dhig biin bartamaha khariidadda
+233	Guddi leh gabbaadyada iyo meelaha la keydiyay
+234	Su'aalo degdeg ah: jawaabo degdeg ah
+235	Chat
+236	Chat cusub
+237	Su'aashaada
+238	Wax ka weydii gabbaadyada ama qeylo-dhaannada
+239	Dir
+240	Dejinta
+241	Kaarka caawimaadda
+242	Bidix u leexo
+243	Si xoog leh bidix ugu leexo
+244	Wax yar bidix u leexo
+245	Midig u leexo
+246	Si xoog leh midig ugu leexo
+247	Wax yar midig u leexo
+248	Dib u noqo
+249	POST oo kaliya.
+250	Cinwaankan looma oggola inuu isticmaalo server-ka.
+251	Server-ka si buuxda looma dejin (furaha ama KV ayaa maqan).
+252	Codsi aan sax ahayn.
+253	Qor su'aal.
+254	Su'aashu aad bay u dheer tahay (ugu badnaan 500 xaraf).
+255	Maanta su'aalo badan ayaad weydiisay. Berri isku day mar kale, ama akhri Su'aalo iyo jawaabo.
+256	Wada-sheekaysiga AI wuxuu gaaray xadka maanta. Berri isku day mar kale.
+257	Hadda lama gaari karo adeegga AI.
+258	Adeegga AI uma jawaabin sidii loo filayay. Mar dambe isku day.
+259	Nasiib darro taas kama jawaabi karo. Wax badan ka akhri krisinformation.se.
+260	Jawaab ma helin. Isku day mar kale.
