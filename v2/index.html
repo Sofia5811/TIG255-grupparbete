@@ -139,6 +139,14 @@ a{color:var(--blue)}
 .fab button:last-child{border-bottom:0}
 .fab button[hidden]{display:none}
 #fLoc.on svg{fill:currentColor}
+/* kompass uppe till vänster: röd spets = norr, blå pil = åt vilket håll vägen går */
+#kompass{position:absolute;left:12px;top:calc(74px + env(safe-area-inset-top));z-index:800;width:76px;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;transition:top .25s,opacity .2s}
+#kompass svg{width:76px;height:76px;display:block;filter:drop-shadow(0 2px 5px #0004)}
+#kompass .kTxt{font-size:12px;font-weight:700;line-height:1;background:var(--card);color:var(--ink);border-radius:9px;padding:4px 7px;box-shadow:0 1px 5px #0003;white-space:nowrap}
+#kompass .kTxt:empty{display:none}
+#kompass #kPil path{transition:fill .2s}#kompass.rak #kPil path{fill:#188038}
+#route.on~#kompass{top:calc(158px + env(safe-area-inset-top))}
+.begr.on~#kompass,.mode.on~#kompass{opacity:0;pointer-events:none}
 #attr{display:none!important;position:absolute;left:0;top:0;z-index:801;font-size:10px;background:#fffd;color:#333;padding:2px 6px;border-radius:0 6px 0 0;max-width:75%;transform:translateY(-100%);transition:top .28s}
 #attr[hidden]{display:none}
 .steps{margin:6px 0 0;padding:0;list-style:none;background:var(--bg);border-radius:14px}
@@ -244,6 +252,14 @@ details[open] summary::after{transform:rotate(-135deg)}
   <button id="fLayer" aria-label="Byt kartlager" hidden><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
   <button id="fPin" aria-label="Släpp knappnål i kartans mitt"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg></button>
  </div>
+ <button id="kompass" aria-label="Kompass"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <g id="kRose"><circle cx="50" cy="50" r="45" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+   <path d="M22 22l4 4M78 22l-4 4M22 78l4-4M78 78l-4-4" stroke="var(--mut)" stroke-width="1.5" stroke-linecap="round"/>
+   <path d="M50 0 57 10H43z" fill="#d93025"/>
+   <g id="kBok" font-family="system-ui,sans-serif" font-size="15" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="var(--ink)"><text x="50" y="20" fill="#d93025">N</text><text x="80" y="50">Ö</text><text x="50" y="80">S</text><text x="20" y="50">V</text></g></g>
+  <circle id="kPrick" cx="50" cy="50" r="4" fill="var(--mut)"/>
+  <g id="kPil" style="display:none"><path d="M50 29 61 54 53.5 50.5V71h-7V50.5L39 54z" fill="#1a73e8" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>
+ </svg><span class="kTxt" id="kTxt"></span></button>
  <div id="sheet" aria-label="Ark med skyddsrum och sparade platser">
   <div class="sh-head" id="shHead"><div class="grab"></div><button id="shToggle" aria-label="Visa mer"><svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
   </div>
@@ -560,11 +576,12 @@ function initMap(){if(mapReady)return;if(typeof maplibregl==='undefined'){$('#ma
  map.on('contextmenu',e=>dropPin(e.lngLat));
  // drar du i kartan slutar den följa dig; pilknappen slår på det igen
  map.on('dragstart',()=>{if(nav&&nav.follow)setFollow(false)});
+ map.on('rotate',kUpd);
  // nyp-zoom: behåll din zoomnivå medan kartan följer dig
  map.on('zoomend',e=>{if(nav&&e.originalEvent)nav.z=map.getZoom()});
  // om kartbilderna inte går att hämta: visa kommunkartan igen
  let tileErr=0;map.on('error',e=>{if(e&&(e.sourceId==='v')&&++tileErr===6&&styleReady){map.setLayoutProperty('kom-fill','visibility','visible');map.setLayoutProperty('kom-line','visibility','visible')}});
- placeUser();refreshPins();renderSheet();
+ placeUser();refreshPins();renderSheet();kUpd();
 }
 function mkEl(html,onclick){const e=document.createElement('div');e.innerHTML=html;const c=e.firstElementChild;if(onclick){c.style.cursor='pointer';c.addEventListener('click',ev=>{ev.stopPropagation();onclick()})}return c}
 function circlePoly(lat,lon,r){const c=[],n=48,dl=r/111320,dn=r/(111320*Math.cos(lat*Math.PI/180));for(let k=0;k<=n;k++){const a=k/n*2*Math.PI;c.push([lon+dn*Math.cos(a),lat+dl*Math.sin(a)])}return {type:'Feature',geometry:{type:'Polygon',coordinates:[c]}}}
@@ -598,7 +615,7 @@ function headingFrom(e){if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.we
  if(!(e.absolute||e.type==='deviceorientationabsolute')||typeof e.alpha!=='number'||e.alpha==null)return null;
  // riktningen som telefonens överkant pekar åt
  return (360-e.alpha)%360}
-function onOrient(e){let h=headingFrom(e);if(h==null||isNaN(h))return;
+function onOrient(e){let h=headingFrom(e);if(h==null||isNaN(h))return;kUpd();
  if(e.type==='deviceorientationabsolute')window.removeEventListener('deviceorientation',onOrient,true);
  const so=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
  h=((h+so)%360+360)%360;hasCompass=true;
@@ -609,11 +626,36 @@ function onOrient(e){let h=headingFrom(e);if(h==null||isNaN(h))return;
  if(nav&&nav.follow&&mapReady&&Date.now()-(nav.rt||0)>350&&Math.abs(((h-map.getBearing()+540)%360)-180)>8){nav.rt=Date.now();nav.b=h;navCenter(false,300)}}
 function askCompass(){if(compassOn)return;compassOn=true;const go=()=>{window.addEventListener('deviceorientationabsolute',onOrient,true);window.addEventListener('deviceorientation',onOrient,true)};
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else compassOn=false}).catch(()=>{compassOn=false});else go()}catch(e){}}
+// Kompassen i kartans hörn. Med telefonens kompass visar den riktiga väderstreck, även när GPS:en är av.
+// Utan kompass (dator) visar den kartans norr. Under vägvisning pekar den blå pilen åt det håll vägen går.
+let kRaf=0,kAng=null;
+function kUpd(){if(!kRaf)kRaf=requestAnimationFrame(kDraw)}
+function kDraw(){kRaf=0;const el=$('#kompass');if(!el)return;
+ const comp=hasCompass&&smH!=null,ref=comp?smH:(mapReady?map.getBearing():0);
+ // vrid alltid den kortaste vägen, så att rosen inte snurrar ett helt varv vid 359° → 0°
+ if(kAng==null)kAng=-ref;else kAng+=((-ref-kAng)%360+540)%360-180;
+ $('#kRose').setAttribute('transform',`rotate(${kAng.toFixed(1)} 50 50)`);
+ // bokstäverna står alltid rättvända
+ $$('#kBok text').forEach(t=>t.setAttribute('transform',`rotate(${(-kAng).toFixed(1)} ${t.getAttribute('x')} ${t.getAttribute('y')})`));
+ const tg=nav?routeBearing():null,pil=$('#kPil');
+ pil.style.display=tg==null?'none':'';$('#kPrick').style.display=tg==null?'':'none';
+ let lbl;
+ if(tg!=null){const rel=((tg-ref)%360+360)%360;pil.setAttribute('transform',`rotate(${rel.toFixed(1)} 50 50)`);
+  const rak=comp&&(rel<20||rel>340);el.classList.toggle('rak',rak);
+  lbl=rak?'Rakt fram':'Gå åt '+streck(tg,1);
+  el.setAttribute('aria-label',`Kompass. Gå åt ${streck(tg)}.`+(comp?` Telefonen pekar åt ${streck(ref)}.`+(rak?' Du går åt rätt håll.':''):''))}
+ else{el.classList.remove('rak');lbl=comp?streck(ref,1)+' '+Math.round(ref)+'°':'';
+  el.setAttribute('aria-label',comp?`Kompass. Telefonen pekar åt ${streck(ref)}.`:'Kompass. Visar kartans norr.')}
+ const t=$('#kTxt');if(t.textContent!==lbl)t.textContent=lbl}
+$('#kompass').onclick=()=>{askCompass();
+ // utan kompass: vrid tillbaka kartan så att norr är uppåt
+ if(!hasCompass&&mapReady&&!(nav&&nav.follow)&&Math.abs(map.getBearing())>1){map.easeTo({bearing:0,duration:500});return}
+ setTimeout(()=>toast(!hasCompass?'Hittar ingen kompass i den här enheten. Rosen visar kartans norr.':nav?'Röd spets pekar mot norr. Vrid dig tills den blå pilen pekar rakt upp, då går du åt rätt håll.':'Röd spets pekar mot norr. Håll telefonen plant framför dig.'),hasCompass?0:900)};
 
 // ---------- ark (sheet) ----------
 const sheet=$('#sheet');let snaps={},cur='peek';
 function calcSnaps(){const H=$('#v-hem').clientHeight;const T=$('.maptop').offsetHeight;snaps={full:T,half:Math.round(H*0.45),peek:H-124};sheet.style.height=(H-T)+'px'}
-function setSnap(n){cur=n;sheet.style.transform=`translateY(${snaps[n]}px)`;$('#shBody').style.paddingBottom=(snaps[n]-snaps.full+40)+'px';$('#attr').style.top=(snaps[n]+2)+'px';$('#fab').style.display=n==='full'?'none':'flex';
+function setSnap(n){cur=n;sheet.style.transform=`translateY(${snaps[n]}px)`;$('#shBody').style.paddingBottom=(snaps[n]-snaps.full+40)+'px';$('#attr').style.top=(snaps[n]+2)+'px';$('#fab').style.display=n==='full'?'none':'flex';$('#kompass').style.display=n==='full'?'none':'flex';
  const t=$('#shToggle');t.querySelector('svg').style.transform=n==='full'?'rotate(180deg)':'';t.setAttribute('aria-label',n==='full'?'Visa mindre':'Visa mer')}
 $('#shToggle').onclick=()=>setSnap(cur==='peek'?'half':cur==='half'?'full':'peek');
 {let wl=0;$('#shHead').addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-wl<350)return;wl=Date.now();setSnap(e.deltaY<0?(cur==='peek'?'half':'full'):(cur==='full'?'half':'peek'))},{passive:false})}
@@ -762,12 +804,17 @@ function finishPick(ll){const k=pickMode;pickMode=null;$('#mode').classList.remo
 $('#modeX').onclick=()=>{pickMode=null;$('#mode').classList.remove('on');setSnap('half')};
 // vägvisning (rak linje, ingen gatudata)
 const plain=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
+// väderstreck för en riktning i grader (0 = norr)
+const STRECK=['norr','nordost','öster','sydost','söder','sydväst','väster','nordväst'],KORT=['N','NO','Ö','SO','S','SV','V','NV'];
+const streck=(deg,k)=>(k?KORT:STRECK)[Math.round(((deg%360)+360)%360/45)%8];
 function stepTxt(st){const m=st.maneuver,n=st.name?esc(st.name):'';
+ // väderstrecket gör att man kan följa beskrivningen med kompassen även utan GPS
+ const at=typeof m.bearing_after==='number'&&m.type!=='arrive'?' åt '+streck(m.bearing_after):'';
  const mod={left:'vänster','sharp left':'skarpt vänster','slight left':'svagt vänster',right:'höger','sharp right':'skarpt höger','slight right':'svagt höger',uturn:'tillbaka'}[m.modifier];
- if(m.type==='depart')return 'Börja gå'+(n?' längs '+n:'');
+ if(m.type==='depart')return 'Börja gå'+at+(n?' längs '+n:'');
  if(m.type==='arrive')return 'Du är framme vid skyddsrummet';
- if(!mod||m.modifier==='straight')return 'Fortsätt rakt fram'+(n?' på '+n:'');
- return 'Sväng '+mod+(n?' in på '+n:'')}
+ if(!mod||m.modifier==='straight')return 'Fortsätt rakt fram'+(n?' på '+n:'')+(at?','+at:'');
+ return 'Sväng '+mod+(n?' in på '+n:'')+(at?','+at:'')}
 // Vägvisning: zoomar in på dig, följer din position och visar nästa sväng
 // närmaste punkt på rutten (bara framåt, så att man inte hoppar bakåt)
 function routeCi(){const c=nav&&nav.coords;if(!c)return 0;let bi=nav.ci||0,bd=1e9;for(let k=Math.max(0,bi-3);k<Math.min(c.length,bi+80);k++){const d=dist(pos.lat,pos.lon,c[k][1],c[k][0]);if(d<bd){bd=d;bi=k}}nav.off=bd;return nav.ci=bi}
@@ -800,7 +847,7 @@ function routeTrim(){const c=nav&&nav.coords;if(!c||c.length<2)return;const ci=n
  // binder ihop din prick med vägen om du står en bit ifrån den
  const rest=[best.q,...c.slice(best.k+1)];
  setSrc('route',routeFC(rest,[pos.lon,pos.lat]))}
-function navUpdate(){if(!nav)return;const s=S(nav.i);
+function navUpdate(){if(!nav)return;const s=S(nav.i);kUpd();
  if(!nav.steps){const d=dist(pos.lat,pos.lon,s.lat,s.lon);setSrc('route',FC([{type:'Feature',properties:{dash:true},geometry:{type:'LineString',coordinates:[[pos.lon,pos.lat],[s.lon,s.lat]]}}]));$('#rTxt').textContent=`Gå mot ${bearing(pos.lat,pos.lon,s.lat,s.lon)} · ${fmtD(d)}`;$('#rSub').textContent=`ca ${mins(d)} min · fågelvägen, inte gatorna`;return}
  const st=nav.steps;
  routeCi();
@@ -832,7 +879,7 @@ async function reroute(i){const s=S(i);nav.rr=true;nav.rrt=Date.now();$('#rTxt')
    Object.assign(nav,{steps:st,coords:c,cur:1,ci:0,off:0,said:null,si:st.map(x=>{const l=x.maneuver.location;let bi=0,bd=1e9;c.forEach((p,k)=>{const d=dist(l[1],l[0],p[1],p[0]);if(d<bd){bd=d;bi=k}});return bi})});
    routeTrim();if(a11y.see)speak('Ny väg');if(sheetMode.t==='shelter'&&sheetMode.i===i)renderSheet()}}catch(e){}
  if(nav){nav.rr=false;navUpdate()}}
-function clearRoute(){const had=!!nav;nav=null;$('#fLoc').classList.remove('on');if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))'}
+function clearRoute(){const had=!!nav;nav=null;$('#fLoc').classList.remove('on');if(had)refreshPins();routeInfo=null;if(routeLine){setSrc('route',EMPTY);routeLine=null}if(had&&mapReady)map.easeTo({bearing:0,pitch:camPitch(),padding:{top:0,bottom:0,left:0,right:0},duration:500});$('#route').classList.remove('on');$('#fab').style.top='calc(74px + env(safe-area-inset-top))';kUpd()}
 $('#rClose').onclick=()=>{clearRoute();hideBegr();setSnap('half')};
 
 // ---------- frågor och svar ----------
