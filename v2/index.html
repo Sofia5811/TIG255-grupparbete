@@ -78,6 +78,8 @@ a{color:var(--blue)}
 @keyframes flash{0%,40%,80%{opacity:0}20%,60%{opacity:.75}100%{opacity:0}}
 .bigtext #shBody,.bigtext .scrollv,.bigtext .notif{zoom:1.15}
 [dir=rtl] .li span,[dir=rtl] .lbl,[dir=rtl] .warn,[dir=rtl] .card p,[dir=rtl] .foot,[dir=rtl] .notif,[dir=rtl] .ans{unicode-bidi:plaintext}
+/* Arabiska och persiska: layouten ligger kvar som på svenska, bara texten går från höger till vänster */
+html.rtltext body :not(svg,svg *){unicode-bidi:plaintext}
 .num-card{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:16px;margin-top:12px;text-decoration:none;color:var(--ink)}
 .num-card b{display:block;font-size:28px;line-height:1.1;letter-spacing:.01em}
 .num-card span{font-size:15px;color:var(--mut)}
@@ -1024,7 +1026,7 @@ let lang=store.get('sr_lang','sv');if(!I18N[lang])lang='sv';
 let a11y=Object.assign({hear:false,see:false,wheel:false},store.get('sr_a11y',{}));
 const T=k=>{const i=KEYS.indexOf(k);return (I18N[lang]||I18N.sv)[i]??I18N.sv[i]};
 const a11yOn=()=>a11y.hear||a11y.see||a11y.wheel;
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=RTL.includes(lang)?'rtl':'ltr';$$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));renderSettings();if(mapReady&&sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir='ltr';document.documentElement.classList.toggle('rtltext',RTL.includes(lang));$$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));renderSettings();if(mapReady&&sheetMode.t==='home'){const y=$('#shBody').scrollTop;renderSheet();$('#shBody').scrollTop=y}}
 function applyA11y(){document.documentElement.classList.toggle('bigtext',a11y.see);store.set('sr_a11y',a11y)}
 // Uppläsning. l = språkkod i appen; utan l läses texten på svenska (larm, vägbeskrivning och hjälpkort är på svenska).
 // Serbokroatiska har sällan en egen röst: då används kroatisk, bosnisk eller serbisk röst, den som finns.
