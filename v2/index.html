@@ -181,7 +181,7 @@ html.rtltext body :not(svg,svg *){unicode-bidi:plaintext}
 .search{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:0 12px;height:46px;color:var(--mut)}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;height:100%}
 .sh-body{overflow-y:auto;padding:0 16px 32px;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#sheet:not(.full) .sh-body{overflow-y:hidden}
+#sheet.peek .sh-body{overflow-y:hidden}
 .sec{font-size:15px;font-weight:700;color:var(--mut);margin:16px 2px 6px;display:flex;justify-content:space-between;align-items:center}
 .search.addr{height:56px;margin-top:12px;border:2px solid var(--line)}.search.addr:focus-within{border-color:var(--blue)}.search.addr input{font-size:18px}
 #addrMsg{font-weight:500;margin:10px 2px 0}
@@ -687,12 +687,12 @@ $('#kompass').onclick=()=>{askCompass();
 // ---------- ark (sheet) ----------
 const sheet=$('#sheet');let snaps={},cur='peek';
 function calcSnaps(){const H=$('#v-hem').clientHeight;const T=$('.maptop').offsetHeight;snaps={full:T,half:Math.round(H*0.45),peek:H-124};sheet.style.height=(H-T)+'px'}
-function setSnap(n){cur=n;sheet.classList.toggle('full',n==='full');sheet.style.transform=`translateY(${snaps[n]}px)`;$('#shBody').style.paddingBottom=(snaps[n]-snaps.full+40)+'px';$('#attr').style.top=(snaps[n]+2)+'px';$('#fab').style.display=n==='full'?'none':'flex';$('#kompass').style.display=n==='full'?'none':'flex';
+function setSnap(n){cur=n;sheet.classList.toggle('full',n==='full');sheet.classList.toggle('peek',n==='peek');sheet.style.transform=`translateY(${snaps[n]}px)`;$('#shBody').style.paddingBottom=(snaps[n]-snaps.full+40)+'px';$('#attr').style.top=(snaps[n]+2)+'px';$('#fab').style.display=n==='full'?'none':'flex';$('#kompass').style.display=n==='full'?'none':'flex';
  const t=$('#shToggle');t.querySelector('svg').style.transform=n==='full'?'rotate(180deg)':'';t.setAttribute('aria-label',tr(n==='full'?'Visa mindre':'Visa mer'))}
 $('#shToggle').onclick=()=>setSnap(cur==='peek'?'half':cur==='half'?'full':'peek');
 {let wl=0;$('#shHead').addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-wl<350)return;wl=Date.now();setSnap(e.deltaY<0?(cur==='peek'?'half':'full'):(cur==='full'?'half':'peek'))},{passive:false})}
-// Dra i arket. Handtaget drar alltid. Innehållet drar arket först (som Apple Kartor):
-// uppåt tills arket är helt uppe, sedan skrollar innehållet. Nedåt fälls arket ner när innehållet är skrollat till toppen.
+// Dra i arket. Handtaget drar alltid. När arket är hopfällt drar innehållet upp arket i stället för att skrolla.
+// Halvvägs och helt uppe skrollar innehållet som vanligt. Nedåt fälls arket ner när innehållet är skrollat till toppen.
 const shDrag=(()=>{let y0=null,t0=0,start=0,moved=false,ly=0,lt=0,v=0;
  const begin=y=>{y0=y;start=snaps[cur];moved=false;t0=lt=Date.now();ly=y;v=0;sheet.classList.add('drag')};
  const move=y=>{if(y0==null)return;const dy=y-y0,n=Date.now();if(Math.abs(dy)>5)moved=true;if(n>lt){v=.7*((y-ly)/(n-lt))+.3*v;ly=y;lt=n}sheet.style.transform=`translateY(${Math.max(snaps.full,start+dy)}px)`};
@@ -713,10 +713,10 @@ const shDrag=(()=>{let y0=null,t0=0,start=0,moved=false,ly=0,lt=0,v=0;
  b.addEventListener('touchmove',e=>{if(mode==='skip'||e.touches.length>1)return;const t=e.touches[0],y=t.clientY,dx=t.clientX-x0,dy=y-y0,down=y>last;last=y;
   if(mode===null){if(Math.abs(dy)<6&&Math.abs(dx)<6)return;
    if(Math.abs(dx)>Math.abs(dy))mode='skip';
-   else if(cur!=='full'||(dy>0&&b.scrollTop<=0)){mode='sheet';shDrag.begin(y0)}
+   else if(cur==='peek'||(dy>0&&b.scrollTop<=0)){mode='sheet';shDrag.begin(y0)}
    else mode='scroll'}
-  // skrollar man ner till toppen i helt uppfällt läge och fortsätter dra nedåt tar arket över
-  if(mode==='scroll'&&cur==='full'&&b.scrollTop<=0&&down){mode='sheet';shDrag.begin(y)}
+  // skrollar man ner till toppen och fortsätter dra nedåt tar arket över
+  if(mode==='scroll'&&cur!=='peek'&&b.scrollTop<=0&&down){mode='sheet';shDrag.begin(y)}
   if(mode==='sheet'){if(e.cancelable)e.preventDefault();eat=true;shDrag.move(y)}},{passive:false});
  const fin=e=>{if(mode==='sheet')shDrag.end(last,false);mode=null};
  b.addEventListener('touchend',fin);b.addEventListener('touchcancel',fin);
