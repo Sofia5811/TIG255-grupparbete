@@ -451,7 +451,11 @@ function toast(t,act){const e=$('#toast');e.textContent=t;e.classList.toggle('ac
 // ---------- flikar ----------
 function show(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
  if(v==='hem'){initMap();if(mapReady)setTimeout(()=>{map.resize();calcSnaps();setSnap(cur)},30)}}
-$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+// Hem-knappen nollställer kartan som krysset gör: stänger kort och vägvisning och centrerar kartan på din position
+function goHome(){if(!mapReady)return;abortAddr();hideBegr();if(dropMk){dropMk.remove();dropMk=null}selected=null;clearRoute();refreshPins();
+ sheetMode={t:'home'};renderSheet();$('#shBody').scrollTop=0;calcSnaps();setSnap('half');
+ map.easeTo({center:[pos.lon,pos.lat],zoom:15.5,bearing:0,pitch:camPitch(),offset:[0,Math.round((snaps.half-$('#v-hem').clientHeight)/2)],duration:600})}
+$$('.tabs button').forEach(b=>b.onclick=()=>{show(b.dataset.v);if(b.dataset.v==='hem')goHome()});
 
 // ---------- hem ----------
 function renderHome(){
