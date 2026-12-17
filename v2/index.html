@@ -488,8 +488,8 @@ function tryGps(manual){if(!navigator.geolocation){if(manual)toast('Platstjänst
  if(watchId!=null)try{navigator.geolocation.clearWatch(watchId)}catch(e){}
  firstFix=true;
  try{watchId=navigator.geolocation.watchPosition(g=>{const la=g.coords.latitude,lo=g.coords.longitude;if(!firstFix&&pos.src==='gps'&&dist(pos.lat,pos.lon,la,lo)<4)return;acc=g.coords.accuracy;setPos({lat:g.coords.latitude,lon:g.coords.longitude},'gps');
-   if(g.coords.heading!=null&&!isNaN(g.coords.heading)&&g.coords.speed>0.7&&!hasCompass){userBearing=g.coords.heading;gpsHdT=Date.now();placeUser()}
-   else if(!hasCompass&&userBearing!=null&&Date.now()-gpsHdT>10000){userBearing=null;placeUser()}
+   if(g.coords.heading!=null&&!isNaN(g.coords.heading)&&g.coords.speed>0.7&&!hasCompass){userBearing=g.coords.heading;gpsHdT=Date.now();placeUser();kUpd()}
+   else if(!hasCompass&&userBearing!=null&&Date.now()-gpsHdT>10000){userBearing=null;placeUser();kUpd()}
    if(firstFix&&mapReady&&!nav){map.flyTo({center:[pos.lon,pos.lat],zoom:acc>300?15:16,duration:800});if(acc>150)toast('Positionen är ungefärlig (±'+fmtD(acc)+')')}firstFix=false},
   err=>{if(manual)toast(err.code===1?'Platsdelning är avstängd för den här sidan':'Kunde inte hitta din position')},
   {enableHighAccuracy:true,timeout:20000,maximumAge:5000})}catch(e){if(manual)toast('Platstjänsten är inte tillgänglig här')}}
@@ -625,13 +625,16 @@ function onOrient(e){let h=headingFrom(e);if(h==null||isNaN(h))return;kUpd();
  // under vägvisning vrids kartan efter hur du håller telefonen
  if(nav&&nav.follow&&mapReady&&Date.now()-(nav.rt||0)>350&&Math.abs(((h-map.getBearing()+540)%360)-180)>8){nav.rt=Date.now();nav.b=h;navCenter(false,300)}}
 function askCompass(){if(compassOn)return;compassOn=true;const go=()=>{window.addEventListener('deviceorientationabsolute',onOrient,true);window.addEventListener('deviceorientation',onOrient,true)};
- try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else compassOn=false}).catch(()=>{compassOn=false});else go()}catch(e){}}
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else{compassOn=false;toast('Kompassen fick inte tillstånd. Stäng appen helt och öppna den igen, så frågar telefonen på nytt.')}kUpd()}).catch(()=>{compassOn=false});else go()}catch(e){}}
 // Kompassen i kartans hörn. Med telefonens kompass visar den riktiga väderstreck, även när GPS:en är av.
 // Utan kompass (dator) visar den kartans norr. Under vägvisning pekar den blå pilen åt det håll vägen går.
 let kRaf=0,kAng=null;
 function kUpd(){if(!kRaf)kRaf=requestAnimationFrame(kDraw)}
 function kDraw(){kRaf=0;const el=$('#kompass');if(!el)return;
- const comp=hasCompass&&smH!=null,ref=comp?smH:(mapReady?map.getBearing():0);
+ // 1) telefonens kompass, 2) GPS-riktningen när du går, 3) kartans vridning
+ const comp=hasCompass&&smH!=null,gps=!comp&&userBearing!=null,ref=comp?smH:gps?userBearing:(mapReady?map.getBearing():0);
+ // iPhone: kompassen startar först när man har tryckt och tillåtit den
+ const behov=!hasCompass&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
  // vrid alltid den kortaste vägen, så att rosen inte snurrar ett helt varv vid 359° → 0°
  if(kAng==null)kAng=-ref;else kAng+=((-ref-kAng)%360+540)%360-180;
  $('#kRose').setAttribute('transform',`rotate(${kAng.toFixed(1)} 50 50)`);
@@ -641,10 +644,10 @@ function kDraw(){kRaf=0;const el=$('#kompass');if(!el)return;
  pil.style.display=tg==null?'none':'';$('#kPrick').style.display=tg==null?'':'none';
  let lbl;
  if(tg!=null){const rel=((tg-ref)%360+360)%360;pil.setAttribute('transform',`rotate(${rel.toFixed(1)} 50 50)`);
-  const rak=comp&&(rel<20||rel>340);el.classList.toggle('rak',rak);
+  const rak=(comp||gps)&&(rel<20||rel>340);el.classList.toggle('rak',rak);
   lbl=rak?'Rakt fram':'Gå åt '+streck(tg,1);
   el.setAttribute('aria-label',`Kompass. Gå åt ${streck(tg)}.`+(comp?` Telefonen pekar åt ${streck(ref)}.`+(rak?' Du går åt rätt håll.':''):''))}
- else{el.classList.remove('rak');lbl=comp?streck(ref,1)+' '+Math.round(ref)+'°':'';
+ else{el.classList.remove('rak');lbl=comp||gps?streck(ref,1)+' '+Math.round(ref)+'°':behov?'Tryck här':'';
   el.setAttribute('aria-label',comp?`Kompass. Telefonen pekar åt ${streck(ref)}.`:'Kompass. Visar kartans norr.')}
  const t=$('#kTxt');if(t.textContent!==lbl)t.textContent=lbl}
 $('#kompass').onclick=()=>{askCompass();
