@@ -1,0 +1,261 @@
+0	n. {n} min
+1	linnuntietä
+2	Lähin väestönsuoja on {d} päässä.
+3	Jos et ehdi sinne: mene toiseen suojaavaan tilaan, esimerkiksi kellariin, tunneliin tai metroasemalle.
+4	MCF:n rekisterissä tällä väestönsuojalla on <b>tilapäinen rajoitus</b>. Valitse mieluummin jokin alla olevista vaihtoehdoista.
+5	Valittu osoite
+6	Valittu kartalta
+7	Esittelysijainti
+8	Sijaintisi on muuttunut
+9	Takaisin GPS-sijaintiisi
+10	Edellinen sijainti on palautettu
+11	Sijainti on palautettu
+12	Sijaintipalvelu ei ole käytettävissä täällä
+13	Sijainti on likimääräinen (±{d})
+14	Sijainnin jakaminen on poissa käytöstä tällä sivulla
+15	Sijaintiasi ei löytynyt
+16	Karttaa ei voitu ladata. Lähimpien väestönsuojien luettelo on Koti-välilehdellä.
+17	Karttaa ei voi näyttää tässä selaimessa. Lähimpien väestönsuojien luettelo on Koti-välilehdellä.
+18	 (pysäkki)
+19	Kartta
+20	Satelliitti
+21	Kartta ei enää seuraa sijaintiasi. Napauta nuolta seurataksesi taas.
+22	Kompassi ei saanut lupaa. Sulje sovellus kokonaan ja avaa se uudelleen, niin puhelin kysyy uudestaan.
+23	Suoraan eteenpäin
+24	Mene {dir}
+25	Kompassi. Mene {dir}.
+26	Puhelin osoittaa {dir}.
+27	Kuljet oikeaan suuntaan.
+28	Napauta tästä
+29	Kompassi
+30	Kompassi. Näyttää kartan pohjoisen.
+31	Tästä laitteesta ei löytynyt kompassia. Ruusu näyttää kartan pohjoisen.
+32	Punainen kärki osoittaa pohjoiseen. Käänny, kunnes sininen nuoli osoittaa suoraan ylös, silloin kuljet oikeaan suuntaan.
+33	Punainen kärki osoittaa pohjoiseen. Pidä puhelinta vaakatasossa edessäsi.
+34	Näytä vähemmän
+35	Näytä lisää
+36	Tilapäinen rajoitus
+37	{n} paikkaa
+38	Koti
+39	Työ
+40	{d} väestönsuojalle
+41	{d} linnuntietä väestönsuojalle
+42	Lisää
+43	Uusi paikka
+44	Hae tai valitse
+45	Västra Götalandin ulkopuolella
+46	Väestönsuojat: MCF:n avoin väestönsuojarekisteri, Västra Götaland, dataversio {v}. Sovellus ei näytä, onko väestönsuoja auki vai täynnä, koska näitä tietoja ei ole.
+47	Väestönsuoja
+48	Sulje
+49	Paikat
+50	Kävelymatka
+51	Linnuntie
+52	Kävelyaika
+53	Lähin ilman rajoitusta
+54	Näytä reitti
+55	Tallennettu
+56	Tallenna
+57	Kävelyreitti puhelimen karttasovelluksessa
+58	Reittiohjeet
+59	Reitti: OpenStreetMap-tiedot FOSSGIS-kävelyreittien kautta. Tarkista reitti aina paikan päällä.
+60	Suunta
+61	Mene {dir}, {d} linnuntietä
+62	Sisäänkäynti
+63	Ei rekisterissä. Etsi kylttiä: oranssi neliö, jossa sininen kolmio ja teksti SKYDDSRUM.
+64	Kiinteistö
+65	Väestönsuojan numero
+66	Tyyppi
+67	Erityinen
+68	Vaihtoehdot ilman rajoitusta
+69	Täynnä tai suljettu? Mene seuraavaan
+70	Sovellus ei näytä, onko väestönsuoja auki vai täynnä. Lähde: MCF:n väestönsuojarekisteri, dataversio {v}.
+71	Pudotettu nasta
+72	Tallenna nimellä …
+73	Peruuta
+74	Lähimmät väestönsuojat täältä
+75	Tallennettu paikka
+76	Poista
+77	Sovellus lähtee aina nykyisestä sijainnistasi. Tallennetut paikat ovat varalla ja tapa valmistautua.
+78	Tallennetut paikat
+79	Kunnat
+80	{n} väestönsuojaa
+81	nro
+82	Mikään väestönsuoja ei täsmää. Rekisterissä on enimmäkseen kiinteistötunnuksia, esim. ”{ex}”, ei katuosoitteita.
+83	Poistettu tallennetuista
+84	Tallennettu
+85	Paikka on poistettu
+86	{n} on tallennettu
+87	Tallenna nimellä
+88	Mikä paikka on?
+89	Paikan tyyppi
+90	Nimi (valinnainen)
+91	Esim. Lapsi 1 koulu, Mummo
+92	Sinulla on jo koti tallennettuna. Se korvataan tällä paikalla.
+93	Sinulla on jo työpaikka tallennettuna. Se korvataan tällä paikalla.
+94	Hae osoitetta
+95	Katu ja numero, paikkakunta
+96	Valitse mieluummin kartalta
+97	Osoitehaku: Photon ja OpenStreetMap. Toimii vain verkossa.
+98	VG:n ulkopuolella
+99	Haetaan …
+100	Osoitetta ei löytynyt. Kokeile paikkakunnan kanssa, esimerkiksi ”Storgatan 5 Alingsås”, tai valitse kartalta.
+101	Osoitehaku ei vastaa. Tarkista yhteys tai valitse kartalta.
+102	Kirjoita vähintään kolme merkkiä.
+103	Napauta karttaa siinä, missä olet
+104	Napauta karttaa siinä, missä asut
+105	Napauta karttaa siinä, missä työskentelet
+106	Napauta karttaa valitaksesi paikan
+107	 {dir}
+108	Lähde kävelemään
+109	 pitkin {n}
+110	Olet perillä väestönsuojalla
+111	Jatka suoraan
+112	 kadulla {n}
+113	 kadulle {n}
+114	Mene {dir}
+115	linnuntietä, ei katuja pitkin
+116	Olet perillä
+117	{d} päästä olet perillä
+118	{d} päästä
+119	{d} jäljellä, n. {n} min
+120	Olet kulkenut eri reittiä
+121	Lasketaan uutta reittiä …
+122	Uusi reitti
+123	Väestönsuojan kyltti
+124	Etsi tätä kylttiä
+125	Oranssi neliö, jossa sininen kolmio ja teksti SKYDDSRUM.
+126	Näytä lähin väestönsuoja
+127	Mitä pakkaan mukaan?
+128	Vastaukset väestönsuojista ja hälytyksistä perustuvat MCF:n tietoihin (joulukuu 2026). Jos sinulla on muita kysymyksiä, lue lisää osoitteesta {a} tai {b}.
+129	Tekoälychat ei ole vielä käytössä.
+130	Tekoälychat tarvitsee internetin. Pikakysymykset Kysymykset-välilehdellä toimivat ilman verkkoa.
+131	Vastausta ei saatu juuri nyt. Katso Kysymykset-välilehteä.
+132	Ei yhteyttä tekoälypalveluun. Katso Kysymykset-välilehteä.
+133	Tekoälyn vastaukset voivat olla vääriä. Vaarassa: soita 112. Kysymyksesi ja lähimmät väestönsuojat lähetetään tekoälypalveluun, mutta ei tarkkaa sijaintiasi.
+134	Kunta määritetään yksinkertaistettujen kuntarajojen avulla, joten yksittäiset väestönsuojat rajan lähellä voivat päätyä väärään kuntaan. Tiedot ovat MCF:n rekisteritietoja hakuhetkellä, ja väestönsuojien todellinen kunto voi poiketa rekisteristä.
+135	Ääneen lukeminen on päällä.
+136	Auta minua, kiitos
+137	Lähin väestönsuoja: {adr}. {d} täältä, n. {n} min.
+138	Kyltti on oranssi neliö, jossa on sininen kolmio.
+139	Lähin väestönsuoja: {adr}, {d} päässä, n. {n} min.
+140	Harjoitus on lopetettu
+141	HARJOITUS
+142	Merkki:
+143	Näytä reitti lähimpään väestönsuojaan
+144	Milloin saan mennä ulos?
+145	Seuraava hälytys
+146	Lopeta
+147	Lopeta harjoitus
+148	Harjoitus
+149	Harjoitus on valmis
+150	Puhelu aloitetaan puhelimen omassa puhelinsovelluksessa.
+151	Väestönsuojatietoja ei voitu lukea.
+152	Hälytys soi, mitä minun pitää tehdä?
+153	Mene suoraan väestönsuojaan tai muuhun suojaavaan tilaan. Älä odota lisätietoja.
+154	Mitä kuulemani merkki tarkoittaa?
+155	<b>VMA (tärkeä tiedote yleisölle):</b> 7 sekuntia ääntä ja 14 sekuntia taukoa 2 minuutin ajan. Mene sisälle, sulje ikkunat, ovet ja ilmanvaihto ja kuuntele P4:ää.<br><b>Valmiushälytys:</b> 30 sekuntia ääntä ja 15 sekuntia taukoa 5 minuutin ajan. Kuuntele P4:ää.<br><b>Ilmahälytys:</b> lyhyitä merkkejä 1 minuutin ajan. Hakeudu heti suojaan.<br><b>Vaara ohi:</b> yksi pitkä merkki 30 sekunnin ajan.
+156	Lähelläni ei ole väestönsuojaa.
+157	Mene toiseen suojaavaan tilaan, esimerkiksi kellariin, tunneliin tai metroasemalle. Et kuulu mihinkään tiettyyn väestönsuojaan, vaan käytät lähintä.
+158	Väestönsuoja on täynnä, minne menen?
+159	Etsi toinen väestönsuoja tai muu suojaava tila. Sovellus näyttää lähellä olevia vaihtoehtoja jokaisen väestönsuojan alla.
+160	Väestönsuoja on lukossa, mitä teen?
+161	Rauhan aikana väestönsuojat saavat olla lukossa tai niissä voi olla ovikoodi. Kohotetussa valmiudessa kiinteistön omistajan on avattava ne. Jos se on lukossa: mene seuraavaan vaihtoehtoon.
+162	Milloin väestönsuojat avautuvat?
+163	Väestönsuojat on voitava saattaa käyttökuntoon kahden vuorokauden kuluessa päätöksestä kohotetusta valmiudesta.
+164	Olen turisti, saanko tulla sisään?
+165	Kyllä. Väestönsuoja on julkinen paikka. Kuka tahansa saa hakeutua sinne suojaan kansalaisuudesta riippumatta.
+166	Onko väestönsuojassa ruokaa?
+167	Ei. Siellä on vettä, lämpöä, ilmanvaihto ja vessat, mutta ei ruokaa eikä hygieniatarvikkeita. Ota mukaan, mitä tarvitset.
+168	Ota mukaan muun muassa:<ul><li>taskulamppu ja radio</li><li>vettä ja ruokaa, jota ei tarvitse valmistaa</li><li>lääkkeet, apuvälineet ja ensiaputarvikkeet</li><li>lämpimät vaatteet ja kuulosuojaimet</li><li>tärkeät asiakirjat ja avaimet</li><li>puhelin ja laturi</li></ul>
+169	Saanko ottaa lemmikkini mukaan?
+170	Ei, lemmikit eivät saa tulla mukaan. Myös spriikeittimet, palavat nesteet ja ruoanlaitto ovat kiellettyjä. Jokaisella on noin 0,75 m², joten ota mukaan vain välttämätön.
+171	Väestönsuojan on kestettävä vähintään kolme vuorokautta. Päätät itse, milloin lähdet, tai odotat ”vaara ohi” -merkkiä.
+172	Miten etäisyys lasketaan?
+173	Etäisyys on kävelymatka eli reitti, jonka kuljet katuja ja kävelyteitä pitkin. Se lasketaan OpenStreetMapin karttatiedoilla. Lähin väestönsuoja on se, jonne on lyhin kävelymatka. Ilman internetiä sovellus ei voi laskea kävelymatkaa. Silloin näytetään linnuntie, suora viiva kuin voisit lentää perille, ja vieressä lukee <b>linnuntietä</b>. Kulkemasi reitti on yleensä pidempi. Napauta <b>Näytä reitti</b>, niin sovellus näyttää reitin katuja pitkin.
+174	Miten tunnistan väestönsuojan?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Etsi oranssia neliötä, jossa on sininen kolmio ja teksti SKYDDSRUM.</span></div>
+176	Väestönsuoja on talossa, jossa olen. Miten löydän sen?
+177	Sinun ei tarvitse mennä ulos. Sovelluksessa ei ole rakennusten sisäkarttoja, mutta yleensä löydät sen näin:<ul><li><b>Etsi kylttiä</b> SKYDDSRUM (oranssi neliö ja sininen kolmio). Se on talon seinässä ja väestönsuojan ovella, joskus nuolten kanssa porraskäytävissä ja käytävillä.</li><li><b>Mene alaspäin.</b> Väestönsuojat ovat yleensä kellarissa tai pohjakerroksessa. Käytä portaita, jos voit; hissi voi pysähtyä, jos sähköt katkeavat.</li><li><b>Kysy joltakulta, joka työskentelee siellä</b>, esimerkiksi talonmieheltä, vastaanotosta tai opettajalta.</li><li><b>Katso poistumisopastetta</b> portaiden ja sisäänkäyntien luona. Joskus väestönsuoja on merkitty siihen.</li></ul>Jos väestönsuoja on toisessa rakennuksessa samalla koululla tai kampuksella, sinne pääsee joskus sisäkautta käytäviä tai tunneleita pitkin. Kysy henkilökunnalta. Jos et pääse sisään: mene seuraavaan väestönsuojaan.
+178	Koulu
+179	Päiväkoti
+180	Perhe
+181	Vapaa-aika
+182	Hoito
+183	Muu
+184	Missä olet?
+185	Hae osoite, jossa olet juuri nyt.
+186	Missä asut?
+187	Hae kotiosoitteesi.
+188	Missä työskentelet?
+189	Hae työpaikan tai koulun osoite.
+190	Hae osoite, esimerkiksi sukulaisen kotiosoite.
+191	Missä on lähin väestönsuoja?
+192	Väestönsuoja on lukossa. Mitä teen?
+193	Mitä otan mukaan?
+194	Olen kuuro tai huonokuuloinen. Kirjoita minulle tai osoita.
+195	Näen huonosti. Voitko saattaa minut väestönsuojaan?
+196	Käytän pyörätuolia. Voitko auttaa minut väestönsuojaan?
+197	Tarvitsen apua lähimmän väestönsuojan löytämiseen.
+198	VMA
+199	Tärkeä tiedote yleisölle
+200	7 sekuntia ääntä, 14 sekuntia taukoa. Toistetaan 2 minuutin ajan.
+201	Mene sisälle.
+202	Sulje ikkunat, ovet ja ilmanvaihto.
+203	Kuuntele Sveriges Radion P4:ää.
+204	Valmiushälytys
+205	Ruotsi on korkeimmassa valmiudessa
+206	30 sekuntia ääntä, 15 sekuntia taukoa. Toistetaan 5 minuutin ajan.
+207	Jos olet asevelvollinen tai siviilipalvelusvelvollinen: mene suoraan paikkaan, josta olet saanut ilmoituksen.
+208	Selvitä, missä lähin väestönsuojasi on.
+209	Ilmahälytys
+210	Hakeudu suojaan nyt
+211	Lyhyitä merkkejä 1 minuutin ajan.
+212	Mene suoraan lähimpään väestönsuojaan tai muuhun suojaavaan tilaan.
+213	Vaara ohi
+214	Vaara, josta hälytettiin, on ohi
+215	Yksi pitkä yhtäjaksoinen merkki 30 sekunnin ajan.
+216	Voit poistua väestönsuojasta.
+217	Kuuntele Sveriges Radion P4:ää saadaksesi lisätietoja.
+218	Hätänumero. Kun on kiire ja henki, terveys, omaisuus tai ympäristö on vaarassa.
+219	Poliisi, kun asia ei ole kiireellinen. Esimerkiksi vihjeen antamiseen tai rikoksen ilmoittamiseen.
+220	Terveysneuvontaa ympäri vuorokauden.
+221	Tietoa onnettomuuksista ja kriiseistä. Kun haluat tietää lisää, mutta asia ei ole kiireellinen.
+222	Kartta: OpenFreeMap, © OpenMapTiles, © OpenStreetMapin tekijät · Väestönsuojat: MCF
+223	Satelliittikuva: Esri, Maxar, Earthstar Geographics · Nimet: © OpenStreetMap · Väestönsuojat: MCF
+224	Tärkeät puhelinnumerot
+225	Väestönsuojien kartta
+226	Lopeta reittiopastus
+227	Sulje viesti
+228	Lähennä
+229	Loitonna
+230	Näytä sijaintini
+231	Vaihda karttatasoa
+232	Pudota nasta kartan keskelle
+233	Paneeli, jossa väestönsuojat ja tallennetut paikat
+234	Pikakysymykset: pikavastaukset
+235	Chat
+236	Uusi chat
+237	Kysymyksesi
+238	Kysy väestönsuojista tai hälytyksistä
+239	Lähetä
+240	Asetukset
+241	Apukortti
+242	Käänny vasemmalle
+243	Käänny jyrkästi vasemmalle
+244	Käänny loivasti vasemmalle
+245	Käänny oikealle
+246	Käänny jyrkästi oikealle
+247	Käänny loivasti oikealle
+248	Käänny takaisin
+249	Vain POST.
+250	Tämä osoite ei saa käyttää palvelinta.
+251	Palvelinta ei ole määritetty valmiiksi (avain tai KV puuttuu).
+252	Virheellinen pyyntö.
+253	Kirjoita kysymys.
+254	Kysymys on liian pitkä (enintään 500 merkkiä).
+255	Olet esittänyt tänään paljon kysymyksiä. Yritä huomenna uudelleen tai lue Kysymykset ja vastaukset.
+256	Tekoälychat on saavuttanut tämän päivän rajan. Yritä huomenna uudelleen.
+257	Tekoälypalveluun ei saatu yhteyttä juuri nyt.
+258	Tekoälypalvelu ei vastannut odotetusti. Yritä myöhemmin uudelleen.
+259	Valitettavasti en voi vastata siihen. Lue lisää osoitteesta krisinformation.se.
+260	En saanut vastausta. Yritä uudelleen.

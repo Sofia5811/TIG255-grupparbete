@@ -1,0 +1,261 @@
+0	approx. {n} min
+1	straight line
+2	The nearest shelter is {d} away.
+3	If you can't get there in time: go to another protective space, for example a basement, a tunnel or an underground station.
+4	MCF's register lists a <b>temporary restriction</b> for this shelter. Please choose one of the alternatives below.
+5	Chosen address
+6	Chosen on the map
+7	Demo position
+8	Your position has changed
+9	Back to your GPS position
+10	Your previous position is back
+11	The position has been reset
+12	Location services are not available here
+13	The position is approximate (±{d})
+14	Location sharing is turned off for this page
+15	Could not find your position
+16	The map could not be loaded. The list of nearest shelters is on Home.
+17	The map could not be shown in this browser. The list of nearest shelters is on Home.
+18	 (stop)
+19	Map
+20	Satellite
+21	The map no longer follows your position. Tap the arrow to follow again.
+22	The compass was not given permission. Close the app completely and open it again, and the phone will ask again.
+23	Straight ahead
+24	Go {dir}
+25	Compass. Go {dir}.
+26	The phone is pointing {dir}.
+27	You are going the right way.
+28	Tap here
+29	Compass
+30	Compass. Shows the map's north.
+31	No compass found in this device. The rose shows the map's north.
+32	The red tip points north. Turn until the blue arrow points straight up, then you are going the right way.
+33	The red tip points north. Hold the phone flat in front of you.
+34	Show less
+35	Show more
+36	Temporary restriction
+37	{n} places
+38	Home
+39	Work
+40	{d} to a shelter
+41	{d} straight line to a shelter
+42	Add
+43	New place
+44	Search or choose
+45	Outside Västra Götaland
+46	Shelters: MCF's open shelter register, Västra Götaland, data version {v}. The app does not show whether a shelter is open or full, because that information does not exist.
+47	Shelter
+48	Close
+49	Places
+50	Walking distance
+51	Straight line
+52	Walking time
+53	Nearest without restriction
+54	Show the way
+55	Saved
+56	Save
+57	Walking route in the phone's map app
+58	Directions
+59	Route: OpenStreetMap data via FOSSGIS walking routes. Always check the way on site.
+60	Direction
+61	Go {dir}, {d} in a straight line
+62	Entrance
+63	Not in the register. Look for the sign: an orange square with a blue triangle and the text SKYDDSRUM.
+64	Property
+65	Shelter number
+66	Type
+67	Special
+68	Alternatives without restriction
+69	Full or closed? Go to the next one
+70	The app does not show whether the shelter is open or full. Source: MCF's shelter register, data version {v}.
+71	Dropped pin
+72	Pin as …
+73	Cancel
+74	Nearest shelters from here
+75	Saved place
+76	Remove
+77	The app always starts from your current position. Saved places are a backup and a way to prepare.
+78	Saved places
+79	Municipalities
+80	{n} shelters
+81	no.
+82	No shelter matches. The register mostly contains property designations, e.g. “{ex}”, not street addresses.
+83	Removed from saved
+84	Saved
+85	The place has been removed
+86	{n} is saved
+87	Pin as
+88	What is the place?
+89	Type of place
+90	Name (optional)
+91	E.g. Child 1 school, Grandma
+92	You already have a home saved. It will be replaced by this place.
+93	You already have a workplace saved. It will be replaced by this place.
+94	Search address
+95	Street and number, town
+96	Choose on the map instead
+97	Address search: Photon and OpenStreetMap. Only works online.
+98	Outside VG
+99	Searching …
+100	No address found. Try adding the town, for example “Storgatan 5 Alingsås”, or choose on the map.
+101	The address search is not responding. Check your connection or choose on the map.
+102	Type at least three characters.
+103	Tap the map where you are
+104	Tap the map where you live
+105	Tap the map where you work
+106	Tap the map to choose a place
+107	 heading {dir}
+108	Start walking
+109	 along {n}
+110	You have arrived at the shelter
+111	Continue straight ahead
+112	 on {n}
+113	 onto {n}
+114	Go {dir}
+115	straight line, not along the streets
+116	You have arrived
+117	In {d} you will arrive
+118	In {d}
+119	{d} left, approx. {n} min
+120	You have taken a different way
+121	Calculating a new route …
+122	New route
+123	The shelter sign
+124	Look for this sign
+125	An orange square with a blue triangle and the text SKYDDSRUM.
+126	Show nearest shelter
+127	What should I pack?
+128	The answers about shelters and alarms are based on information from MCF (December 2026). If you have other questions, read more at {a} or {b}.
+129	The AI chat is not switched on yet.
+130	The AI chat needs internet. Quick questions under the Questions tab work offline.
+131	Could not get an answer right now. Look under the Questions tab.
+132	No contact with the AI service. Look under the Questions tab.
+133	AI answers can be wrong. In danger: call 112. Your question and the nearest shelters are sent to the AI service, but not your exact position.
+134	The municipality is determined using simplified municipal borders, so a few shelters near a border may end up in the wrong municipality. The information is MCF's register data at the time of download, and the actual condition of the shelters may differ from the register.
+135	Read-aloud is on.
+136	Please help me
+137	Nearest shelter: {adr}. {d} from here, approx. {n} min.
+138	The sign is an orange square with a blue triangle.
+139	Nearest shelter: {adr}, {d} away, approx. {n} min.
+140	The drill has ended
+141	DRILL
+142	The signal:
+143	Show the way to the nearest shelter
+144	When can I go outside?
+145	Next alarm
+146	Finish
+147	End the drill
+148	Drill
+149	The drill is complete
+150	The call is started in the phone's own phone app.
+151	Could not read the shelter data.
+152	An alarm is sounding, what should I do?
+153	Go directly to a shelter or another protective space. Do not wait for more information.
+154	What does the signal I hear mean?
+155	<b>VMA (Important Public Announcement):</b> 7 seconds of sound and 14 seconds of pause for 2 minutes. Go indoors, close windows, doors and ventilation and listen to P4.<br><b>Preparedness alarm:</b> 30 seconds of sound and 15 seconds of pause for 5 minutes. Listen to P4.<br><b>Air raid alarm:</b> short signals for 1 minute. Seek shelter immediately.<br><b>All clear:</b> one long signal for 30 seconds.
+156	There is no shelter near me.
+157	Go to another protective space, for example a basement, a tunnel or an underground station. You do not belong to any particular shelter; use the one that is closest.
+158	The shelter is full, where should I go?
+159	Look for another shelter or another protective space. The app shows nearby alternatives under each shelter.
+160	The shelter is locked, what do I do?
+161	In peacetime, shelters may be locked or have a door code. In a state of heightened alert, the property owner must open them. If it is locked: go to the next alternative.
+162	When do the shelters open?
+163	It must be possible to get the shelters ready within two days of a decision on heightened alert.
+164	I'm a tourist, am I allowed in?
+165	Yes. A shelter is a public place. Anyone may seek shelter there, regardless of citizenship.
+166	Is there food in the shelter?
+167	No. There is water, heating, ventilation and toilets, but no food and no hygiene products. Bring what you need.
+168	Among other things, bring:<ul><li>a torch and a radio</li><li>water and food that does not need cooking</li><li>medicines, aids and first aid</li><li>warm clothes and ear protection</li><li>important documents and keys</li><li>a mobile phone with a charger</li></ul>
+169	Can I bring my pet?
+170	No, pets are not allowed. Camping stoves, flammable liquids and cooking are not allowed either. Each person has about 0.75 m², so only bring what is necessary.
+171	The shelter must be able to hold out for at least three days. You decide yourself when to leave, or wait for the “all clear” signal.
+172	How is the distance calculated?
+173	The distance is the walking distance, that is the way you walk along streets and footpaths. It is calculated with map data from OpenStreetMap. The nearest shelter is the one with the shortest walking distance. Without internet the app cannot calculate the walking distance. Then the straight-line distance is shown, as if you could fly there, and it says <b>straight line</b> next to it. The way you walk is usually longer than the straight line. Tap <b>Show the way</b> and the app shows the way along the streets.
+174	How do I recognise a shelter?
+175	<div class="signrow"><span class="sign" aria-hidden="true"></span><span>Look for an orange square with a blue triangle and the text SKYDDSRUM.</span></div>
+176	The shelter is in the building I am in. How do I find it?
+177	You don't need to go outside. The app has no indoor map of buildings, but this is how you usually find it:<ul><li><b>Look for the sign</b> SKYDDSRUM (an orange square with a blue triangle). It is on the building and at the door to the shelter, sometimes with arrows in stairwells and corridors.</li><li><b>Go down.</b> Shelters are usually in the basement or on the ground floor. Take the stairs if you can; the lift may stop if the power goes out.</li><li><b>Ask someone who works there</b>, for example a caretaker, the reception or a teacher.</li><li><b>Look at the evacuation plan</b> by stairs and entrances. Sometimes the shelter is marked there.</li></ul>If the shelter is in another building on the same school or campus, it is sometimes possible to get there indoors through corridors or tunnels. Ask the staff. If you can't get in: go to the next shelter.
+178	School
+179	Preschool
+180	Family
+181	Leisure
+182	Healthcare
+183	Other
+184	Where are you?
+185	Search for the address where you are right now.
+186	Where do you live?
+187	Search for your home address.
+188	Where do you work?
+189	Search for the address of your work or school.
+190	Search for an address, for example where a relative lives.
+191	Where is the nearest shelter?
+192	The shelter is locked. What do I do?
+193	What should I bring?
+194	I am deaf or hard of hearing. Please write to me or point.
+195	I have low vision. Can you walk me to the shelter?
+196	I use a wheelchair. Can you help me into the shelter?
+197	I need help finding the nearest shelter.
+198	VMA
+199	Important Public Announcement
+200	7 seconds of sound, 14 seconds of pause. Repeated for 2 minutes.
+201	Go indoors.
+202	Close windows, doors and ventilation.
+203	Listen to Sveriges Radio P4.
+204	Preparedness alarm
+205	Sweden is on the highest state of alert
+206	30 seconds of sound, 15 seconds of pause. Repeated for 5 minutes.
+207	If you are a conscript or have civil defence duty: go directly to the place you have been told.
+208	Find out where your nearest shelter is.
+209	Air raid alarm
+210	Seek shelter now
+211	Short signals for 1 minute.
+212	Go directly to the nearest shelter or another protective space.
+213	All clear
+214	The danger that the alarm was about is over
+215	One long continuous signal for 30 seconds.
+216	You can leave the shelter.
+217	Listen to Sveriges Radio P4 for more information.
+218	Emergency number. When it is urgent and life, health, property or the environment is in danger.
+219	The police, when it is not urgent. For example to give a tip or report a crime.
+220	Healthcare advice around the clock.
+221	Information about accidents and crises. When you want to know more but it is not urgent.
+222	Map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors · Shelters: MCF
+223	Satellite image: Esri, Maxar, Earthstar Geographics · Names: © OpenStreetMap · Shelters: MCF
+224	Important phone numbers
+225	Map of shelters
+226	End navigation
+227	Close the message
+228	Zoom in
+229	Zoom out
+230	Show my position
+231	Change map layer
+232	Drop a pin in the middle of the map
+233	Panel with shelters and saved places
+234	Quick questions: quick answers
+235	Chat
+236	New chat
+237	Your question
+238	Ask about shelters or alarms
+239	Send
+240	Settings
+241	Help card
+242	Turn left
+243	Turn sharp left
+244	Turn slightly left
+245	Turn right
+246	Turn sharp right
+247	Turn slightly right
+248	Turn back
+249	POST only.
+250	This address is not allowed to use the server.
+251	The server is not fully set up (key or KV missing).
+252	Invalid request.
+253	Write a question.
+254	The question is too long (at most 500 characters).
+255	You have asked many questions today. Try again tomorrow, or read Questions and answers.
+256	The AI chat has reached today's limit. Try again tomorrow.
+257	Could not reach the AI service right now.
+258	The AI service did not respond as expected. Try again later.
+259	Unfortunately I can't answer that. Read more at krisinformation.se.
+260	I didn't get an answer. Try again.
