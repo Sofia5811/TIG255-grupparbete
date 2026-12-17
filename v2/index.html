@@ -692,7 +692,6 @@ function homeSheet(){const nn=nearestW(pos.lat,pos.lon,3),k=kommunAt(pos.lat,pos
  <div class="sec">${T('near_sec')}</div>${a11y.wheel?`<div class="warn" style="margin:0 0 8px">${T('wheel_none')}</div>`:''}<div class="list">${listRows(nn)}</div>
  <div class="card" style="background:var(--bg)"><div class="row">${ic('pin','color:var(--blue)')}<div style="flex:1"><div class="lbl">${T('pos_lbl')}</div><div style="font-weight:700;font-size:17px">${esc(k||'Utanför Västra Götaland')} ${posChip()}</div></div>${pos.src==='manual'&&posHist.length?`<button class="btn" data-go="undopos" style="min-height:40px;padding:0 12px;background:var(--card)">${undoLbl()}</button>`:''}<button class="btn" data-go="pos" style="min-height:40px;padding:0 12px;background:var(--card)">${T('change')}</button></div></div>
  <div class="sec">${T('saved_sec')}</div>${savedRow()}
- <button class="big" data-go="alarm" style="margin-top:22px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <p class="foot">Skyddsrum: MCF:s öppna skyddsrumsregister, Västra Götaland, dataversion <span class="dv"></span>. Appen visar inte om ett skyddsrum är öppet eller fullt, eftersom de uppgifterna inte finns.${online?'<br>'+esc($('#attr').textContent):''}</p>`}
 function shelterSheet(i){const s=S(i),d=dist(pos.lat,pos.lon,s.lat,s.lon),isSaved=saved.some(p=>p.nr===s.nr);
  // gångväg: från vägbeskrivningen om den finns, annars från gångavstånden
@@ -1004,11 +1003,13 @@ function renderSettings(){
  <div class="card"><div class="lbl">${T('a11y_h')}</div>${A11Y.map(([k,icn])=>`<button class="swrow" role="switch" aria-checked="${a11y[k]}" data-a="${k}">${icn}<span style="flex:1;min-width:0"><b>${T(k)}</b><small>${T(k+'_d')}</small></span><span class="sw"></span></button>`).join('')}
   ${a11y.wheel?`<div class="warn">${T('wheel_none')}</div>`:''}
   <button class="btn pri full" data-help style="margin-top:12px">${T('help_btn')}</button></div>
+ <button class="big" data-drill style="margin:0 0 12px;background:var(--blueBg);box-shadow:0 4px 14px #123d7a55;flex-direction:column;gap:2px;padding:12px 16px"><span style="display:flex;align-items:center;gap:10px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>${T('drill')}</span><span style="font-size:15px;font-weight:500;opacity:.9">${T('drill_sub')}</span></button>
  <div class="card"><div class="lbl">${T('err_h')}</div>
   <p style="margin:6px 0 0;font-size:15px">Kommun bestäms med förenklade kommungränser, så enstaka skyddsrum nära en gräns kan hamna i fel kommun. Uppgifterna är MCF:s registerdata vid hämtningen, och skyddsrummens faktiska skick kan skilja sig från registret.</p></div>`;
  b.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>{lang=e.dataset.lang;store.set('sr_lang',lang);applyLang()});
  b.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const k=e.dataset.a;a11y[k]=!a11y[k];applyA11y();const y=b.scrollTop;applyLang();$('#setBody').scrollTop=y;if(k==='see'&&a11y.see)speak('Uppläsning är på.')});
- b.querySelector('[data-help]').onclick=showHelp}
+ b.querySelector('[data-help]').onclick=showHelp;
+ b.querySelector('[data-drill]').onclick=startAlarm}
 const HELP={hear:['Jag är döv eller hör dåligt. Skriv till mig eller peka.','I am deaf or hard of hearing. Please write or point.'],
  see:['Jag ser dåligt. Kan du följa mig till skyddsrummet?','I have low vision. Can you walk me to the shelter?'],
  wheel:['Jag använder rullstol. Kan du hjälpa mig in i skyddsrummet?','I use a wheelchair. Can you help me into the shelter?'],
